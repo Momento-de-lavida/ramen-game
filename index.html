@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>일상생활 이야기 순서 & 재구성 게임 시리즈</title>
+  <title>일상생활 이야기 순서 & 재구성 훈련 시스템</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap');
 
@@ -25,7 +25,6 @@
 
     * {
       box-sizing: border-box;
-      user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -39,10 +38,158 @@
       flex-direction: column;
     }
 
+    /* Buttons */
+    .btn {
+      font-family: 'Jua', sans-serif;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+    }
+    .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.12); }
+    .btn-white { background: white; color: var(--primary-dark); border: 1px solid var(--border); }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--secondary); color: white; }
+    .btn-secondary:hover { background: var(--secondary-dark); }
+    .btn-accent { background: var(--accent); color: var(--text); }
+    .btn-danger { background: var(--error); color: white; }
+    .btn-sm { padding: 6px 12px; font-size: 0.92rem; border-radius: 10px; }
+
+    /* ==================== START SCREEN (STUDENT SELECTOR) ==================== */
+    #start-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      max-width: 960px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .welcome-hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .welcome-hero h1 {
+      font-family: 'Jua', sans-serif;
+      font-size: 2.2rem;
+      color: var(--primary-dark);
+      margin: 8px 0;
+    }
+    .welcome-hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .add-student-box {
+      background: white;
+      padding: 18px 22px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 28px;
+      width: 100%;
+      max-width: 680px;
+      border: 2px solid var(--border);
+    }
+
+    .input-field {
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-family: 'Noto Sans KR', sans-serif;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+    }
+    .input-field:focus { border-color: var(--primary); }
+
+    .students-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+      width: 100%;
+    }
+
+    .student-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 3px solid var(--border);
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+    }
+    .student-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    .student-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #FFF2DC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .student-name {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.45rem;
+      color: var(--text);
+      margin: 0;
+    }
+    .student-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .delete-student-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #ADB5BD;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px;
+    }
+    .delete-student-btn:hover { color: var(--error); }
+
+    /* ==================== GAME SCREEN ==================== */
+    #game-screen {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
     header {
       background: linear-gradient(135deg, #FF9F1C, #FF7B29);
       color: white;
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -56,81 +203,43 @@
       align-items: center;
       gap: 12px;
     }
-
     .title-wrap h1 {
       font-family: 'Jua', sans-serif;
       margin: 0;
-      font-size: 1.55rem;
-      letter-spacing: 0.5px;
+      font-size: 1.45rem;
+    }
+    .active-student-badge {
+      background: rgba(255,255,255,0.22);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .header-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
       align-items: center;
-    }
-
-    .btn {
-      font-family: 'Jua', sans-serif;
-      border: none;
-      border-radius: 14px;
-      padding: 10px 18px;
-      font-size: 1.05rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
-    }
-
-    .btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 rgba(0,0,0,0.12);
-    }
-
-    .btn-white {
-      background: white;
-      color: var(--primary-dark);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-secondary {
-      background: var(--secondary);
-      color: white;
-    }
-
-    .btn-secondary:hover {
-      background: var(--secondary-dark);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: var(--text);
     }
 
     .topic-bar {
       background: #FFFFFF;
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       border-bottom: 2px solid var(--border);
     }
 
     .topic-label {
       font-family: 'Jua', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--primary-dark);
       margin-right: 4px;
     }
@@ -140,30 +249,25 @@
       background: #FFF9ED;
       border: 2px solid var(--border);
       color: var(--text);
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 16px;
-      font-size: 1.05rem;
+      font-size: 1rem;
       cursor: pointer;
       transition: all 0.18s;
     }
-
-    .topic-btn:hover {
-      border-color: var(--primary);
-    }
-
+    .topic-btn:hover { border-color: var(--primary); }
     .topic-btn.active {
       background: var(--secondary);
       border-color: var(--secondary-dark);
       color: white;
-      transform: scale(1.04);
-      box-shadow: 0 4px 10px rgba(78, 205, 196, 0.35);
+      transform: scale(1.03);
     }
 
     .stage-nav {
       display: flex;
       justify-content: center;
-      gap: 10px;
-      padding: 14px 16px;
+      gap: 8px;
+      padding: 12px 16px;
       background: #FFF2DC;
       border-bottom: 2px solid var(--border);
       flex-wrap: wrap;
@@ -174,32 +278,22 @@
       background: white;
       border: 2px solid var(--border);
       color: var(--muted);
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 20px;
-      font-size: 1.05rem;
+      font-size: 1rem;
       cursor: pointer;
       transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
-
     .stage-tab.active {
       background: var(--primary);
       border-color: var(--primary);
       color: white;
-      transform: scale(1.04);
-      box-shadow: 0 4px 12px rgba(255, 138, 61, 0.3);
     }
-
     .stage-tab.completed {
       border-color: var(--success);
       color: var(--secondary-dark);
     }
-
-    .stage-tab.active.completed {
-      color: white;
-    }
+    .stage-tab.active.completed { color: white; }
 
     main {
       flex: 1;
@@ -209,14 +303,8 @@
       padding: 20px;
     }
 
-    .stage-panel {
-      display: none;
-      animation: fadeIn 0.3s ease;
-    }
-
-    .stage-panel.active {
-      display: block;
-    }
+    .stage-panel { display: none; animation: fadeIn 0.25s ease; }
+    .stage-panel.active { display: block; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
@@ -226,8 +314,8 @@
     .instruction-banner {
       background: white;
       border-radius: 18px;
-      padding: 16px 22px;
-      margin-bottom: 20px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow);
       border-left: 6px solid var(--primary);
       display: flex;
@@ -236,39 +324,38 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-
     .instruction-text h2 {
       font-family: 'Jua', sans-serif;
       margin: 0 0 4px 0;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       color: var(--primary-dark);
     }
+    .instruction-text p { margin: 0; font-size: 0.98rem; color: var(--text); }
 
-    .instruction-text p {
-      margin: 0;
-      font-size: 1rem;
-      color: var(--text);
+    .attempt-pill {
+      background: #FFF2DC;
+      border: 2px solid var(--accent);
+      padding: 6px 14px;
+      border-radius: 14px;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
     }
 
     .slots-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
-
-    @media (max-width: 820px) {
-      .slots-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+    @media (max-width: 820px) { .slots-grid { grid-template-columns: repeat(2, 1fr); } }
 
     .slot-box {
       background: #FFFDF9;
       border: 3px dashed #D5C7B8;
       border-radius: 18px;
-      min-height: 210px;
-      padding: 10px;
+      min-height: 200px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -277,12 +364,7 @@
       transition: all 0.2s;
       cursor: pointer;
     }
-
-    .slot-box.drag-over {
-      background: #FFF0D9;
-      border-color: var(--primary);
-      transform: scale(1.02);
-    }
+    .slot-box.drag-over { background: #FFF0D9; border-color: var(--primary); transform: scale(1.02); }
 
     .slot-badge {
       position: absolute;
@@ -291,82 +373,48 @@
       background: var(--accent);
       color: var(--text);
       font-family: 'Jua', sans-serif;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       z-index: 5;
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
 
-    .slot-placeholder {
-      color: #B5A89B;
-      font-family: 'Jua', sans-serif;
-      font-size: 1.1rem;
-      text-align: center;
-    }
+    .slot-placeholder { color: #B5A89B; font-family: 'Jua', sans-serif; font-size: 1.05rem; text-align: center; }
 
     .pool-section {
       background: #F4ECE1;
       border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 20px;
+      padding: 14px;
+      margin-bottom: 18px;
     }
-
-    .pool-title {
-      font-family: 'Jua', sans-serif;
-      font-size: 1.15rem;
-      margin: 0 0 12px 6px;
-      color: #5C5046;
-    }
+    .pool-title { font-family: 'Jua', sans-serif; font-size: 1.1rem; margin: 0 0 10px 6px; color: #5C5046; }
 
     .cards-pool {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
-
-    @media (max-width: 900px) {
-      .cards-pool {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
+    @media (max-width: 900px) { .cards-pool { grid-template-columns: repeat(3, 1fr); } }
 
     .story-card {
       background: white;
       border-radius: 14px;
-      padding: 6px;
+      padding: 5px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.08);
       border: 3px solid transparent;
       cursor: grab;
       transition: transform 0.15s, border-color 0.2s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       width: 100%;
     }
-
-    .story-card:hover {
-      transform: translateY(-3px);
-    }
-
-    .story-card.selected {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.25);
-    }
-
-    .story-card.correct {
-      border-color: var(--success);
-      background: #F0FDFB;
-    }
-
-    .story-card.wrong {
-      border-color: var(--error);
-      animation: shake 0.4s;
-    }
+    .story-card:hover { transform: translateY(-3px); }
+    .story-card.selected { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.25); }
+    .story-card.correct { border-color: var(--success); background: #F0FDFB; }
+    .story-card.wrong { border-color: var(--error); animation: shake 0.4s; }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -374,7 +422,6 @@
       75% { transform: translateX(6px); }
     }
 
-    /* 6-panel grid cropping (3 columns x 2 rows) with slight zoom to trim outer comic margin */
     .card-art {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -389,27 +436,23 @@
     .action-bar {
       display: flex;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       margin-top: 10px;
     }
 
+    /* Stage 2 */
     .announcer-box {
       background: white;
       border-radius: 22px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: var(--shadow);
       display: grid;
       grid-template-columns: 1.15fr 1fr;
-      gap: 24px;
+      gap: 22px;
       align-items: center;
     }
-
-    @media (max-width: 780px) {
-      .announcer-box {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 780px) { .announcer-box { grid-template-columns: 1fr; } }
 
     .announcer-visual {
       width: 100%;
@@ -422,97 +465,58 @@
       background-repeat: no-repeat;
     }
 
-    .announcer-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    .announcer-controls { display: flex; flex-direction: column; gap: 12px; }
     .scene-counter {
       font-family: 'Jua', sans-serif;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       color: var(--primary-dark);
       background: #FFF2DC;
       padding: 6px 14px;
       border-radius: 12px;
-      display: inline-block;
       width: fit-content;
     }
-
     .student-input {
       width: 100%;
-      padding: 14px;
-      font-size: 1.15rem;
+      padding: 12px 14px;
+      font-size: 1.1rem;
       font-family: 'Noto Sans KR', sans-serif;
       border: 2px solid var(--border);
       border-radius: 14px;
       outline: none;
-      transition: border-color 0.2s;
     }
-
-    .student-input:focus {
-      border-color: var(--primary);
-    }
+    .student-input:focus { border-color: var(--primary); }
 
     .hint-box {
       background: #F8F9FA;
       border-radius: 14px;
-      padding: 14px;
-      min-height: 64px;
+      padding: 12px;
+      min-height: 60px;
       border: 2px dashed #DEE2E6;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
     }
-
-    .keyword-chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .keyword-chips { display: flex; gap: 8px; flex-wrap: wrap; }
     .keyword-chip {
       background: var(--accent);
       color: var(--text);
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 20px;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
+    .answer-sentence { font-family: 'Jua', sans-serif; font-size: 1.3rem; color: var(--secondary-dark); }
 
-    .answer-sentence {
-      font-family: 'Jua', sans-serif;
-      font-size: 1.35rem;
-      color: var(--secondary-dark);
-    }
-
-    .difficulty-bar {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
+    /* Stage 3 */
     .flip-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
+    @media (max-width: 820px) { .flip-grid { grid-template-columns: repeat(2, 1fr); } }
 
-    @media (max-width: 820px) {
-      .flip-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .flip-card {
-      perspective: 1000px;
-      height: 235px;
-      cursor: pointer;
-    }
-
+    .flip-card { perspective: 1000px; height: 230px; cursor: pointer; }
     .flip-inner {
       position: relative;
       width: 100%;
@@ -520,10 +524,7 @@
       transition: transform 0.55s;
       transform-style: preserve-3d;
     }
-
-    .flip-card.flipped .flip-inner {
-      transform: rotateY(180deg);
-    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
 
     .flip-front, .flip-back {
       position: absolute;
@@ -539,7 +540,6 @@
       background: white;
       border: 3px solid var(--border);
     }
-
     .flip-back {
       transform: rotateY(180deg);
       background: linear-gradient(135deg, #4ECDC4, #33A89F);
@@ -549,129 +549,96 @@
       text-align: center;
       border-color: var(--secondary-dark);
     }
+    .flip-back .q-mark { font-family: 'Jua', sans-serif; font-size: 3.8rem; line-height: 1; margin-bottom: 6px; }
+    .flip-caption { font-family: 'Jua', sans-serif; font-size: 1rem; text-align: center; color: var(--text); margin-top: 6px; }
 
-    .flip-back .q-mark {
-      font-family: 'Jua', sans-serif;
-      font-size: 4rem;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    .flip-caption {
-      font-family: 'Jua', sans-serif;
-      font-size: 1.02rem;
-      text-align: center;
-      color: var(--text);
-      margin-top: 6px;
-    }
-
+    /* Stage 4 */
     .chef-box {
       background: white;
       border-radius: 22px;
-      padding: 28px;
+      padding: 24px;
       box-shadow: var(--shadow);
       text-align: center;
     }
-
     .topic-pill {
       display: inline-block;
       background: var(--primary);
       color: white;
       font-family: 'Jua', sans-serif;
-      font-size: 1.6rem;
-      padding: 10px 28px;
+      font-size: 1.5rem;
+      padding: 8px 26px;
       border-radius: 30px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(255, 138, 61, 0.3);
+      margin-bottom: 18px;
     }
-
     .connectors-row {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
-
     .connector-chip {
       background: #FFF2DC;
       border: 2px solid var(--accent);
       color: var(--text);
       font-family: 'Jua', sans-serif;
-      font-size: 1.25rem;
-      padding: 10px 20px;
-      border-radius: 16px;
+      font-size: 1.15rem;
+      padding: 8px 16px;
+      border-radius: 14px;
       cursor: pointer;
-      transition: all 0.15s;
     }
-
-    .connector-chip.used {
-      background: var(--success);
-      border-color: var(--success);
-      color: white;
-      transform: scale(1.05);
-    }
-
-    .connector-arrow {
-      font-size: 1.3rem;
-      color: var(--muted);
-      font-weight: bold;
-    }
+    .connector-chip.used { background: var(--success); border-color: var(--success); color: white; }
+    .connector-arrow { font-size: 1.2rem; color: var(--muted); font-weight: bold; }
 
     .story-textarea {
       width: 100%;
       max-width: 760px;
-      height: 150px;
-      padding: 16px;
-      font-size: 1.15rem;
+      height: 130px;
+      padding: 14px;
+      font-size: 1.1rem;
       font-family: 'Noto Sans KR', sans-serif;
       border: 2px solid var(--border);
       border-radius: 16px;
       resize: vertical;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .full-script-reveal {
       max-width: 760px;
-      margin: 18px auto 0;
+      margin: 16px auto 0;
       background: #F0FDFB;
       border: 2px solid var(--success);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
       text-align: left;
       display: none;
     }
+    .full-script-reveal ol { margin: 8px 0 0 0; padding-left: 24px; font-size: 1.05rem; line-height: 1.8; }
 
-    .full-script-reveal ol {
-      margin: 8px 0 0 0;
-      padding-left: 24px;
-      font-size: 1.1rem;
-      line-height: 1.8;
-    }
-
+    /* ==================== MODALS (RECORD & REPORT / HOMEWORK) ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 100;
       padding: 16px;
+      overflow-y: auto;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       background: white;
       border-radius: 22px;
-      max-width: 540px;
+      max-width: 860px;
       width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
       padding: 24px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
       animation: fadeIn 0.2s ease;
     }
 
@@ -681,44 +648,204 @@
       align-items: center;
       border-bottom: 2px solid var(--border);
       padding-bottom: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
-
     .modal-header h3 {
       font-family: 'Jua', sans-serif;
       margin: 0;
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       color: var(--primary-dark);
     }
 
-    .eval-item {
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
       margin-bottom: 16px;
     }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-weight: 700; font-size: 0.95rem; color: var(--text); }
 
-    .eval-item label.q-title {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .radio-group {
+    /* Report Chart & Table */
+    .report-controls {
+      background: #FFF9ED;
+      padding: 14px;
+      border-radius: 16px;
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
     }
 
-    .radio-pill {
-      background: #F8F9FA;
+    .chart-container {
+      background: white;
       border: 2px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 12px;
-      cursor: pointer;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .chart-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.2rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 0.95rem;
     }
+    .records-table th, .records-table td {
+      border: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .records-table th {
+      background: #FFF2DC;
+      font-family: 'Jua', sans-serif;
+      font-weight: normal;
+      font-size: 1.02rem;
+    }
 
-    .radio-pill input {
-      margin-right: 4px;
+    /* ==================== PRINTABLE AREAS (REPORT & HOMEWORK) ==================== */
+    #print-area { display: none; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+        color: black;
+        padding: 10px;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+    }
+
+    /* Homework Sheet Styling (for Print) */
+    .hw-sheet {
+      font-family: 'Noto Sans KR', sans-serif;
+      border: 2px solid #333;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .hw-header {
+      border-bottom: 2px solid #333;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .hw-header h2 {
+      font-family: 'Jua', sans-serif;
+      margin: 0;
+      font-size: 1.6rem;
+    }
+    .hw-info { font-size: 1rem; font-weight: 700; }
+    .hw-guide {
+      background: #F4F4F4;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .hw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .hw-card {
+      border: 2px dashed #666;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      page-break-inside: avoid;
+    }
+    .hw-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .hw-order-box {
+      border: 2px solid #333;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .hw-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #CCC;
+      position: relative;
+    }
+    .hw-img-wrap img {
+      position: absolute;
+      width: 306%;
+      height: 208%;
+      max-width: none;
+    }
+    .hw-write-lines {
+      border-top: 1px solid #999;
+      border-bottom: 1px solid #999;
+      height: 44px;
+      margin-top: 4px;
+      position: relative;
+    }
+    .hw-write-lines::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 1px dashed #CCC;
+    }
+
+    /* Progress Report Styling (for Print) */
+    .rep-sheet {
+      font-family: 'Noto Sans KR', sans-serif;
+      padding: 10px;
+    }
+    .rep-header {
+      text-align: center;
+      border-bottom: 3px solid #FF8A3D;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .rep-header h2 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.8rem;
+      margin: 0 0 6px 0;
+      color: #2D3142;
+    }
+    .rep-meta-box {
+      display: flex;
+      justify-content: space-between;
+      background: #FFF9ED;
+      border: 1px solid #EAE0D5;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-weight: 700;
     }
 
     .toast {
@@ -731,201 +858,326 @@
       padding: 12px 24px;
       border-radius: 30px;
       font-family: 'Jua', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       box-shadow: 0 6px 16px rgba(0,0,0,0.2);
-      z-index: 200;
+      z-index: 300;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s;
     }
-
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="title-wrap">
-    <span id="header-icon" style="font-size: 2rem;">🍜</span>
-    <h1 id="header-title">일상생활 이야기 게임: 라면 끓이기</h1>
+<!-- ==================== 1. START SCREEN (USER SELECTION) ==================== -->
+<div id="start-screen">
+  <div class="welcome-hero">
+    <div style="font-size: 3rem;">📚✨</div>
+    <h1>일상생활 이야기 순서 & 재구성 훈련</h1>
+    <p>훈련을 진행할 아동을 선택하거나 새로운 아동을 등록해 주세요. (모든 기록은 이 기기에 자동 저장됩니다)</p>
   </div>
-  <div class="header-actions">
-    <button class="btn btn-white" onclick="openChecklist()">📋 선생님 체크표</button>
-  </div>
-</header>
 
-<div class="topic-bar">
-  <span class="topic-label">📚 주제 선택:</span>
-  <button class="topic-btn active" data-topic="ramen" onclick="selectTopic('ramen')">🍜 라면 끓이기</button>
-  <button class="topic-btn" data-topic="laundry" onclick="selectTopic('laundry')">🧺 세탁기 돌리기</button>
-  <button class="topic-btn" data-topic="morning" onclick="selectTopic('morning')">🏫 아침 등교 준비</button>
-  <button class="topic-btn" data-topic="store" onclick="selectTopic('store')">🏪 편의점 간식 사기</button>
-  <button class="topic-btn" data-topic="plant" onclick="selectTopic('plant')">🌱 화분 씨앗 심기</button>
+  <div class="add-student-box">
+    <input type="text" id="new-student-name" class="input-field" placeholder="아동 이름 (예: 김민준)" style="flex:1; min-width:160px;" />
+    <input type="text" id="new-student-note" class="input-field" placeholder="학년/특이사항 (예: 초등 3학년)" style="flex:1; min-width:160px;" />
+    <button class="btn btn-primary" onclick="addStudent()">➕ 아동 등록</button>
+  </div>
+
+  <div class="students-grid" id="students-grid"></div>
 </div>
 
-<nav class="stage-nav">
-  <button class="stage-tab active" data-stage="1" onclick="switchStage(1)">1단계: 탐정 추리 (순서 배열)</button>
-  <button class="stage-tab" data-stage="2" onclick="switchStage(2)">2단계: 장면 아나운서 (문장 표현)</button>
-  <button class="stage-tab" data-stage="3" onclick="switchStage(3)">3단계: 마법의 징검다리 (부분 회상)</button>
-  <button class="stage-tab" data-stage="4" onclick="switchStage(4)">4단계: 이야기 요리사 (단서 없이 말하기)</button>
-</nav>
-
-<main>
-  <!-- STAGE 1 -->
-  <section id="stage-1" class="stage-panel active">
-    <div class="instruction-banner">
-      <div class="instruction-text">
-        <h2>🕵️ 1단계: 탐정 추리 게임</h2>
-        <p>아래 그림 카드를 <strong>클릭하거나 끌어다 놓아</strong> 1번부터 6번까지 알맞은 순서대로 맞춰보세요!</p>
-      </div>
-      <button class="btn btn-accent" onclick="resetStage1()">🔄 카드 다시 섞기</button>
+<!-- ==================== 2. GAME & TRAINING SCREEN ==================== -->
+<div id="game-screen">
+  <header>
+    <div class="title-wrap">
+      <button class="btn btn-white btn-sm" onclick="goHome()">🏠 아동 선택</button>
+      <span id="header-icon" style="font-size: 1.8rem;">🍜</span>
+      <h1 id="header-title">라면 끓이기</h1>
+      <span class="active-student-badge" id="active-student-badge">👦 아동명</span>
     </div>
-
-    <div class="slots-grid" id="slots-grid"></div>
-
-    <div class="pool-section">
-      <div class="pool-title">🃏 섞여 있는 그림 카드 (카드를 누른 뒤 위 번호 칸을 눌러보세요)</div>
-      <div class="cards-pool" id="cards-pool"></div>
+    <div class="header-actions">
+      <button class="btn btn-accent btn-sm" onclick="openRecordModal()">✍️ 오늘 결과 기록</button>
+      <button class="btn btn-secondary btn-sm" onclick="openReportModal()">📈 변화 그래프/결과지</button>
+      <button class="btn btn-white btn-sm" onclick="openHomeworkModal()">🖨️ 숙제 활동지 인쇄</button>
     </div>
+  </header>
 
-    <div class="action-bar">
-      <button class="btn btn-primary" style="font-size: 1.25rem; padding: 12px 28px;" onclick="checkStage1()">✅ 정답 확인!</button>
-      <button class="btn btn-secondary" id="to-stage-2-btn" style="display:none; font-size: 1.25rem; padding: 12px 28px;" onclick="switchStage(2)">다음 2단계로 가기 ➡️</button>
-    </div>
-  </section>
+  <div class="topic-bar">
+    <span class="topic-label">📚 주제 선택:</span>
+    <button class="topic-btn active" data-topic="ramen" onclick="selectTopic('ramen')">🍜 라면 끓이기</button>
+    <button class="topic-btn" data-topic="laundry" onclick="selectTopic('laundry')">🧺 세탁기 돌리기</button>
+    <button class="topic-btn" data-topic="morning" onclick="selectTopic('morning')">🏫 아침 등교 준비</button>
+    <button class="topic-btn" data-topic="store" onclick="selectTopic('store')">🏪 편의점 간식 사기</button>
+    <button class="topic-btn" data-topic="plant" onclick="selectTopic('plant')">🌱 화분 씨앗 심기</button>
+  </div>
 
-  <!-- STAGE 2 -->
-  <section id="stage-2" class="stage-panel">
-    <div class="instruction-banner">
-      <div class="instruction-text">
-        <h2>🎤 2단계: 장면 아나운서</h2>
-        <p>그림을 보고 어떤 행동인지 <strong>문장으로 말하거나</strong> 아래 칸에 직접 적어보세요.</p>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-white" onclick="prevScene2()">⬅️ 이전 그림</button>
-        <button class="btn btn-white" onclick="nextScene2()">다음 그림 ➡️</button>
-      </div>
-    </div>
+  <nav class="stage-nav">
+    <button class="stage-tab active" data-stage="1" onclick="switchStage(1)">1단계: 탐정 추리 (순서 배열)</button>
+    <button class="stage-tab" data-stage="2" onclick="switchStage(2)">2단계: 장면 아나운서 (문장 표현)</button>
+    <button class="stage-tab" data-stage="3" onclick="switchStage(3)">3단계: 마법의 징검다리 (부분 회상)</button>
+    <button class="stage-tab" data-stage="4" onclick="switchStage(4)">4단계: 이야기 요리사 (단서 없이 말하기)</button>
+  </nav>
 
-    <div class="announcer-box">
-      <div class="announcer-visual" id="announcer-art"></div>
-      <div class="announcer-controls">
-        <span class="scene-counter" id="scene2-counter">장면 1 / 6</span>
-        <input type="text" class="student-input" id="scene2-input" placeholder="여기에 문장을 직접 적어볼까요?" />
-        
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-accent" onclick="showKeywordHint()">💡 핵심 단어 힌트</button>
-          <button class="btn btn-secondary" onclick="showFullAnswer2()">👀 정답 문장 보기</button>
-          <button class="btn btn-primary" onclick="speakScene2()">🔊 목소리로 듣기</button>
+  <main>
+    <!-- STAGE 1 -->
+    <section id="stage-1" class="stage-panel active">
+      <div class="instruction-banner">
+        <div class="instruction-text">
+          <h2>🕵️ 1단계: 탐정 추리 게임</h2>
+          <p>아래 그림 카드를 <strong>클릭하거나 끌어다 놓아</strong> 1번부터 6번까지 알맞은 순서대로 맞춰보세요!</p>
         </div>
-
-        <div class="hint-box" id="scene2-hint-box">
-          <span style="color: var(--muted);">버튼을 누르면 힌트 단어와 정답 문장이 나타납니다.</span>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; margin-top:8px;">
-          <button class="btn btn-white" onclick="prevScene2()">⬅️ 이전</button>
-          <button class="btn btn-primary" id="scene2-next-btn" onclick="nextScene2()">다음 장면 ➡️</button>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span class="attempt-pill" id="attempt-counter-badge">정답 확인 시도: 0회</span>
+          <button class="btn btn-accent btn-sm" onclick="resetStage1()">🔄 카드 다시 섞기</button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- STAGE 3 -->
-  <section id="stage-3" class="stage-panel">
-    <div class="instruction-banner">
-      <div class="instruction-text">
-        <h2>🌉 3단계: 마법의 징검다리</h2>
-        <p>뒤집힌 카드(❓)의 그림을 <strong>기억해서 말한 뒤</strong>, 카드를 클릭해 정답을 확인해보세요!</p>
-      </div>
-      <div class="difficulty-bar" style="margin:0;">
-        <span style="font-family:'Jua'; color:var(--text);">가릴 카드 수:</span>
-        <button class="btn btn-accent" onclick="setupStage3(2)">2장 가리기</button>
-        <button class="btn btn-accent" onclick="setupStage3(3)">3장 가리기</button>
-        <button class="btn btn-accent" onclick="setupStage3(4)">4장 가리기</button>
-      </div>
-    </div>
+      <div class="slots-grid" id="slots-grid"></div>
 
-    <div class="flip-grid" id="flip-grid"></div>
-
-    <div class="action-bar" style="margin-top:24px;">
-      <button class="btn btn-secondary" style="font-size:1.2rem;" onclick="switchStage(4)">마지막 4단계로 가기 ➡️</button>
-    </div>
-  </section>
-
-  <!-- STAGE 4 -->
-  <section id="stage-4" class="stage-panel">
-    <div class="instruction-banner">
-      <div class="instruction-text">
-        <h2>👨‍🍳 4단계: 이야기 요리사</h2>
-        <p>그림 없이 아래 <strong>순서 연결 말(접속사)</strong>을 하나씩 누르며 처음부터 끝까지 이야기를 들려주세요!</p>
-      </div>
-      <button class="btn btn-white" onclick="resetConnectors()">🔄 연결 말 초기화</button>
-    </div>
-
-    <div class="chef-box">
-      <div class="topic-pill" id="stage4-topic-pill">주제: 라면 끓이기</div>
-
-      <div class="connectors-row" id="connectors-row"></div>
-
-      <div>
-        <textarea class="story-textarea" id="stage4-text" placeholder="아동이 말한 이야기를 선생님이 받아 적거나, 아동이 직접 전체 이야기를 글로 정리해 볼 수 있습니다."></textarea>
+      <div class="pool-section">
+        <div class="pool-title">🃏 섞여 있는 그림 카드 (카드를 누른 뒤 위 번호 칸을 눌러보세요)</div>
+        <div class="cards-pool" id="cards-pool"></div>
       </div>
 
       <div class="action-bar">
-        <button class="btn btn-secondary" onclick="toggleFullScript()">📖 전체 정답 이야기 확인</button>
-        <button class="btn btn-primary" onclick="speakFullStory()">🔊 전체 이야기 듣기</button>
-        <button class="btn btn-accent" onclick="openChecklist()">📋 수업 평가 체크하기</button>
+        <button class="btn btn-primary" style="font-size: 1.2rem; padding: 12px 26px;" onclick="checkStage1()">✅ 정답 확인!</button>
+        <button class="btn btn-secondary" id="to-stage-2-btn" style="display:none; font-size: 1.2rem; padding: 12px 26px;" onclick="switchStage(2)">다음 2단계로 가기 ➡️</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section id="stage-2" class="stage-panel">
+      <div class="instruction-banner">
+        <div class="instruction-text">
+          <h2>🎤 2단계: 장면 아나운서</h2>
+          <p>그림을 보고 어떤 행동인지 <strong>문장으로 말하거나</strong> 아래 칸에 직접 적어보세요.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-white btn-sm" onclick="prevScene2()">⬅️ 이전 그림</button>
+          <button class="btn btn-white btn-sm" onclick="nextScene2()">다음 그림 ➡️</button>
+        </div>
       </div>
 
-      <div class="full-script-reveal" id="full-script-box"></div>
-    </div>
-  </section>
-</main>
+      <div class="announcer-box">
+        <div class="announcer-visual" id="announcer-art"></div>
+        <div class="announcer-controls">
+          <span class="scene-counter" id="scene2-counter">장면 1 / 6</span>
+          <input type="text" class="student-input" id="scene2-input" placeholder="여기에 문장을 직접 적어볼까요?" />
+          
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent btn-sm" onclick="showKeywordHint()">💡 핵심 단어 힌트</button>
+            <button class="btn btn-secondary btn-sm" onclick="showFullAnswer2()">👀 정답 문장 보기</button>
+            <button class="btn btn-primary btn-sm" onclick="speakScene2()">🔊 목소리로 듣기</button>
+          </div>
 
-<!-- Teacher Evaluation Modal -->
-<div class="modal-backdrop" id="checklist-modal">
-  <div class="modal-card">
+          <div class="hint-box" id="scene2-hint-box">
+            <span style="color: var(--muted);">버튼을 누르면 힌트 단어와 정답 문장이 나타납니다.</span>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; margin-top:6px;">
+            <button class="btn btn-white btn-sm" onclick="prevScene2()">⬅️ 이전</button>
+            <button class="btn btn-primary btn-sm" id="scene2-next-btn" onclick="nextScene2()">다음 장면 ➡️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section id="stage-3" class="stage-panel">
+      <div class="instruction-banner">
+        <div class="instruction-text">
+          <h2>🌉 3단계: 마법의 징검다리</h2>
+          <p>뒤집힌 카드(❓)의 그림을 <strong>기억해서 말한 뒤</strong>, 카드를 클릭해 정답을 확인해보세요!</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span style="font-family:'Jua';">가릴 카드 수:</span>
+          <button class="btn btn-accent btn-sm" onclick="setupStage3(2)">2장 가리기</button>
+          <button class="btn btn-accent btn-sm" onclick="setupStage3(3)">3장 가리기</button>
+          <button class="btn btn-accent btn-sm" onclick="setupStage3(4)">4장 가리기</button>
+        </div>
+      </div>
+
+      <div class="flip-grid" id="flip-grid"></div>
+
+      <div class="action-bar" style="margin-top:20px;">
+        <button class="btn btn-secondary" style="font-size:1.15rem;" onclick="switchStage(4)">마지막 4단계로 가기 ➡️</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section id="stage-4" class="stage-panel">
+      <div class="instruction-banner">
+        <div class="instruction-text">
+          <h2>👨‍🍳 4단계: 이야기 요리사</h2>
+          <p>그림 없이 아래 <strong>순서 연결 말(접속사)</strong>을 하나씩 누르며 처음부터 끝까지 이야기를 들려주세요!</p>
+        </div>
+        <button class="btn btn-white btn-sm" onclick="resetConnectors()">🔄 연결 말 초기화</button>
+      </div>
+
+      <div class="chef-box">
+        <div class="topic-pill" id="stage4-topic-pill">주제: 라면 끓이기</div>
+        <div class="connectors-row" id="connectors-row"></div>
+        <div>
+          <textarea class="story-textarea" id="stage4-text" placeholder="아동이 말한 이야기를 선생님이 받아 적거나, 아동이 직접 전체 이야기를 글로 정리해 볼 수 있습니다."></textarea>
+        </div>
+        <div class="action-bar">
+          <button class="btn btn-secondary" onclick="toggleFullScript()">📖 전체 정답 이야기 확인</button>
+          <button class="btn btn-primary" onclick="speakFullStory()">🔊 전체 이야기 듣기</button>
+          <button class="btn btn-accent" onclick="openRecordModal()">✍️ 오늘 결과 저장하기</button>
+        </div>
+        <div class="full-script-reveal" id="full-script-box"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ==================== MODAL 1: TODAY'S RECORD INPUT ==================== -->
+<div class="modal-backdrop" id="record-modal">
+  <div class="modal-card" style="max-width: 600px;">
     <div class="modal-header">
-      <h3>📋 아동 수행 관찰 체크표</h3>
-      <button class="btn btn-white" style="padding:4px 10px;" onclick="closeChecklist()">✖</button>
+      <h3>✍️ 오늘 훈련 반응 및 시도 횟수 기록</h3>
+      <button class="btn btn-white btn-sm" onclick="closeModal('record-modal')">✖</button>
     </div>
 
-    <div class="eval-item">
-      <label class="q-title">1. 순서 배열 정확도 (숫자 힌트 없이 6장 배열)</label>
-      <div class="radio-group">
-        <label class="radio-pill"><input type="radio" name="eval1" value="스스로 6장 모두 성공"> 스스로 성공</label>
-        <label class="radio-pill"><input type="radio" name="eval1" value="일부 힌트 후 성공"> 일부 도움 후 성공</label>
-        <label class="radio-pill"><input type="radio" name="eval1" value="3장 축소 과제 필요"> 3장 연습 필요</label>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>훈련 날짜</label>
+        <input type="date" id="rec-date" class="input-field" />
+      </div>
+      <div class="form-group">
+        <label>훈련 주제</label>
+        <select id="rec-topic" class="input-field">
+          <option value="ramen">🍜 라면 끓이기</option>
+          <option value="laundry">🧺 세탁기 돌리기</option>
+          <option value="morning">🏫 아침 등교 준비</option>
+          <option value="store">🏪 편의점 간식 사기</option>
+          <option value="plant">🌱 화분 씨앗 심기</option>
+        </select>
       </div>
     </div>
 
-    <div class="eval-item">
-      <label class="q-title">2. 문장 구성 요소 (도구/재료 + 행동 서술어 산출)</label>
-      <div class="radio-group">
-        <label class="radio-pill"><input type="radio" name="eval2" value="완전한 문장으로 표현"> 완전한 문장 표현</label>
-        <label class="radio-pill"><input type="radio" name="eval2" value="단어 나열 위주"> 단어 위주 표현</label>
-        <label class="radio-pill"><input type="radio" name="eval2" value="모델링 따라 말하기"> 따라 말하기 수준</label>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>정반응까지 시도한 횟수 (회)</label>
+        <input type="number" id="rec-attempts" class="input-field" min="1" max="50" value="1" />
+        <small style="color:var(--muted);">* 1단계 정답 확인 횟수가 자동 반영되며 직접 수정 가능합니다.</small>
+      </div>
+      <div class="form-group">
+        <label>촉구 및 수행 반응 수준</label>
+        <select id="rec-response" class="input-field">
+          <option value="독립 수행 (단서 없이 정반응)">독립 수행 (단서 없이 정반응)</option>
+          <option value="최소 언어/시각적 단서 후 정반응">최소 언어/시각적 단서 후 정반응</option>
+          <option value="중간 수준 단서(모델링) 필요">중간 수준 단서(모델링) 필요</option>
+          <option value="최대 도움(신체/직접 지시) 필요">최대 도움(신체/직접 지시) 필요</option>
+        </select>
       </div>
     </div>
 
-    <div class="eval-item">
-      <label class="q-title">3. 시간 순서 접속사 사용 (먼저, 그다음에, 마지막으로 등)</label>
-      <div class="radio-group">
-        <label class="radio-pill"><input type="radio" name="eval3" value="2개 이상 자발적 사용"> 2개 이상 자발 사용</label>
-        <label class="radio-pill"><input type="radio" name="eval3" value="칩 제시 시 사용 가능"> 칩 보고 사용</label>
-        <label class="radio-pill"><input type="radio" name="eval3" value="접속사 생략"> 생략함</label>
-      </div>
+    <div class="form-group" style="margin-bottom: 18px;">
+      <label>아동 산출 문장 및 관찰 메모</label>
+      <textarea id="rec-memo" class="input-field" rows="3" placeholder="예: 접속사 '먼저', '마지막으로'를 자발적으로 사용하여 6장면 이야기를 연결함."></textarea>
     </div>
 
-    <div class="action-bar" style="margin-top:20px;">
-      <button class="btn btn-primary" onclick="copyEvalReport()">📄 평가 결과 텍스트 복사</button>
-      <button class="btn btn-white" onclick="closeChecklist()">닫기</button>
+    <div class="action-bar">
+      <button class="btn btn-primary" onclick="saveTrainingRecord()">💾 기록 저장하기</button>
+      <button class="btn btn-white" onclick="closeModal('record-modal')">취소</button>
     </div>
   </div>
 </div>
+
+<!-- ==================== MODAL 2: PROGRESS GRAPH & PRINT REPORT ==================== -->
+<div class="modal-backdrop" id="report-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="report-modal-title">📈 아동별 변화 그래프 및 결과지</h3>
+      <button class="btn btn-white btn-sm" onclick="closeModal('report-modal')">✖</button>
+    </div>
+
+    <div class="report-controls">
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <label style="font-weight:700;">조회 기간:</label>
+        <select id="report-period" class="input-field" onchange="handlePeriodChange()">
+          <option value="1m">최근 1개월</option>
+          <option value="3m">최근 3개월</option>
+          <option value="6m">최근 6개월</option>
+          <option value="all">전체 기간</option>
+          <option value="custom">직접 날짜 선택</option>
+        </select>
+        <div id="custom-date-range" style="display:none; gap:6px; align-items:center;">
+          <input type="date" id="rep-start" class="input-field" onchange="renderReport()" />
+          <span>~</span>
+          <input type="date" id="rep-end" class="input-field" onchange="renderReport()" />
+        </div>
+        <select id="report-topic-filter" class="input-field" onchange="renderReport()">
+          <option value="all">전체 주제 보기</option>
+          <option value="ramen">🍜 라면 끓이기</option>
+          <option value="laundry">🧺 세탁기 돌리기</option>
+          <option value="morning">🏫 아침 등교 준비</option>
+          <option value="store">🏪 편의점 간식 사기</option>
+          <option value="plant">🌱 화분 씨앗 심기</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="printProgressReport()">🖨️ 결과지 프린트하기</button>
+    </div>
+
+    <div id="report-printable-body">
+      <div class="chart-container">
+        <div class="chart-title">📊 날짜별 정반응 도달 시도 횟수 변화 추이 (낮을수록 정반응 도달 빠름)</div>
+        <div id="svg-chart-wrap"></div>
+      </div>
+
+      <table class="records-table">
+        <thead>
+          <tr>
+            <th>날짜</th>
+            <th>주제</th>
+            <th>시도 횟수</th>
+            <th>반응 수준</th>
+            <th>관찰 메모 및 산출 문장</th>
+            <th class="no-print">관리</th>
+          </tr>
+        </thead>
+        <tbody id="records-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL 3: HOMEWORK PRINT PREVIEW ==================== -->
+<div class="modal-backdrop" id="homework-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>🖨️ 가정 연계 숙제 활동지 미리보기</h3>
+      <button class="btn btn-white btn-sm" onclick="closeModal('homework-modal')">✖</button>
+    </div>
+
+    <div class="report-controls">
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <label style="font-weight:700;">숙제 주제:</label>
+        <select id="hw-topic-select" class="input-field" onchange="renderHomeworkPreview()">
+          <option value="ramen">🍜 라면 끓이기</option>
+          <option value="laundry">🧺 세탁기 돌리기</option>
+          <option value="morning">🏫 아침 등교 준비</option>
+          <option value="store">🏪 편의점 간식 사기</option>
+          <option value="plant">🌱 화분 씨앗 심기</option>
+        </select>
+
+        <label style="font-weight:700;">카드 배열:</label>
+        <select id="hw-order-mode" class="input-field" onchange="renderHomeworkPreview()">
+          <option value="shuffled">순서 섞어서 출제 (순서 번호 쓰기 + 문장 쓰기)</option>
+          <option value="ordered">순서대로 출제 (장면 보고 문장 쓰기 연습)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="printHomeworkSheet()">🖨️ 숙제 프린트하기</button>
+    </div>
+
+    <div id="homework-preview-container"></div>
+  </div>
+</div>
+
+<!-- Hidden Dedicated Print Container -->
+<div id="print-area"></div>
 
 <div class="toast" id="toast"></div>
 
@@ -1006,10 +1258,153 @@
     }
   };
 
-  let currentTopicKey = "ramen";
-  function getSCENES() {
-    return TOPICS[currentTopicKey].scenes;
+  // ==================== STORAGE & USER MANAGEMENT ====================
+  const STORAGE_KEY = "daily_story_training_data_v1";
+  const AVATARS = ["🧒", "👧", "👦", "🐻", "🐰", "🐶", "🐱", "🦊"];
+
+  function loadAppData() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try { return JSON.parse(raw); } catch (e) {}
+    }
+    // Default sample student so user can immediately see how it works
+    const defaultData = {
+      students: [
+        {
+          id: "stu_default_1",
+          name: "체험 아동 (예시)",
+          note: "초등 3학년",
+          avatar: "🧒",
+          records: [
+            { id: "r1", date: getOffsetDate(-21), topic: "ramen", attempts: 5, response: "중간 수준 단서(모델링) 필요", memo: "순서 그림 카드 배열 시 3~4번 순서를 헷갈려함." },
+            { id: "r2", date: getOffsetDate(-14), topic: "ramen", attempts: 3, response: "최소 언어/시각적 단서 후 정반응", memo: "끓는 물 단서 제공 후 3번 시도에 정반응." },
+            { id: "r3", date: getOffsetDate(-7), topic: "ramen", attempts: 2, response: "최소 언어/시각적 단서 후 정반응", memo: "'먼저', '마지막으로' 접속사 사용하여 문장 연결함." },
+            { id: "r4", date: getTodayStr(), topic: "ramen", attempts: 1, response: "독립 수행 (단서 없이 정반응)", memo: "단서 없이 1회 만에 순서 배열 및 이야기 재구성 성공!" }
+          ]
+        }
+      ]
+    };
+    saveAppData(defaultData);
+    return defaultData;
   }
+
+  function saveAppData(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function getTodayStr() {
+    const d = new Date();
+    return d.toISOString().split('T')[0];
+  }
+
+  function getOffsetDate(days) {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().split('T')[0];
+  }
+
+  let appData = loadAppData();
+  let currentStudentId = null;
+
+  function getCurrentStudent() {
+    return appData.students.find(s => s.id === currentStudentId);
+  }
+
+  function renderStudentsList() {
+    const grid = document.getElementById('students-grid');
+    grid.innerHTML = '';
+
+    if (appData.students.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:30px;">등록된 아동이 없습니다. 위 입력창에서 아동을 등록해 주세요!</div>`;
+      return;
+    }
+
+    appData.students.forEach(stu => {
+      const card = document.createElement('div');
+      card.className = 'student-card';
+      const count = stu.records ? stu.records.length : 0;
+      const lastDate = count > 0 ? stu.records[stu.records.length - 1].date : "기록 없음";
+
+      card.innerHTML = `
+        <button class="delete-student-btn" title="아동 삭제" onclick="deleteStudent(event, '${stu.id}')">🗑️</button>
+        <div>
+          <div class="student-avatar">${stu.avatar || '🧒'}</div>
+          <h3 class="student-name">${stu.name}</h3>
+          <div class="student-meta">${stu.note || '초등학생'} · 누적 기록 ${count}건</div>
+          <div class="student-meta" style="margin-top:4px;">최근 훈련: ${lastDate}</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="startTrainingFor('${stu.id}')">▶ 훈련 시작</button>
+          <button class="btn btn-secondary btn-sm" onclick="openReportForStudent('${stu.id}')">📈 결과지</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function addStudent() {
+    const nameInput = document.getElementById('new-student-name');
+    const noteInput = document.getElementById('new-student-note');
+    const name = nameInput.value.trim();
+    if (!name) {
+      showToast("아동 이름을 입력해 주세요!");
+      nameInput.focus();
+      return;
+    }
+    const newStu = {
+      id: "stu_" + Date.now(),
+      name: name,
+      note: noteInput.value.trim() || "초등학생",
+      avatar: AVATARS[appData.students.length % AVATARS.length],
+      records: []
+    };
+    appData.students.push(newStu);
+    saveAppData(appData);
+    nameInput.value = '';
+    noteInput.value = '';
+    renderStudentsList();
+    showToast(`✅ '${name}' 아동이 등록되었습니다!`);
+  }
+
+  function deleteStudent(e, stuId) {
+    e.stopPropagation();
+    const stu = appData.students.find(s => s.id === stuId);
+    if (!stu) return;
+    if (confirm(`'${stu.name}' 아동의 모든 훈련 기록을 삭제하시겠습니까?`)) {
+      appData.students = appData.students.filter(s => s.id !== stuId);
+      saveAppData(appData);
+      renderStudentsList();
+      showToast("삭제되었습니다.");
+    }
+  }
+
+  function startTrainingFor(stuId) {
+    currentStudentId = stuId;
+    const stu = getCurrentStudent();
+    document.getElementById('active-student-badge').textContent = `${stu.avatar} ${stu.name}`;
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('game-screen').style.display = 'flex';
+    selectTopic('ramen');
+  }
+
+  function openReportForStudent(stuId) {
+    currentStudentId = stuId;
+    const stu = getCurrentStudent();
+    document.getElementById('active-student-badge').textContent = `${stu.avatar} ${stu.name}`;
+    openReportModal();
+  }
+
+  function goHome() {
+    document.getElementById('game-screen').style.display = 'none';
+    document.getElementById('start-screen').style.display = 'flex';
+    renderStudentsList();
+  }
+
+  // ==================== CORE GAME LOGIC ====================
+  let currentTopicKey = "ramen";
+  let stage1Attempts = 0;
+
+  function getSCENES() { return TOPICS[currentTopicKey].scenes; }
 
   function getPosPercent(col, row) {
     const xMap = [1.5, 50, 98.5];
@@ -1036,21 +1431,9 @@
     osc.start(audioCtx.currentTime + delay);
     osc.stop(audioCtx.currentTime + delay + duration);
   }
-
-  function playSuccessSound() {
-    playTone(523.25, 'sine', 0.15, 0);
-    playTone(659.25, 'sine', 0.15, 0.12);
-    playTone(783.99, 'sine', 0.3, 0.24);
-  }
-
-  function playErrorSound() {
-    playTone(220, 'triangle', 0.2, 0);
-    playTone(180, 'triangle', 0.25, 0.15);
-  }
-
-  function playClickSound() {
-    playTone(440, 'sine', 0.08, 0);
-  }
+  function playSuccessSound() { playTone(523.25, 'sine', 0.15, 0); playTone(659.25, 'sine', 0.15, 0.12); playTone(783.99, 'sine', 0.3, 0.24); }
+  function playErrorSound() { playTone(220, 'triangle', 0.2, 0); playTone(180, 'triangle', 0.25, 0.15); }
+  function playClickSound() { playTone(440, 'sine', 0.08, 0); }
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -1069,8 +1452,7 @@
     });
 
     document.getElementById('header-icon').textContent = topic.icon;
-    document.getElementById('header-title').textContent = `일상생활 이야기 게임: ${topic.title}`;
-
+    document.getElementById('header-title').textContent = topic.title;
     document.querySelectorAll('.stage-tab').forEach(tab => tab.classList.remove('completed'));
 
     currentScene2Idx = 0;
@@ -1078,9 +1460,7 @@
     renderScene2();
     setupStage3(2);
     setupStage4();
-
     switchStage(1);
-    showToast(`${topic.icon} '${topic.title}' 주제로 변경되었습니다!`);
   }
 
   function switchStage(stageNum) {
@@ -1088,15 +1468,11 @@
     document.querySelectorAll('.stage-tab').forEach(tab => {
       tab.classList.toggle('active', Number(tab.dataset.stage) === stageNum);
     });
-    document.querySelectorAll('.stage-panel').forEach(panel => {
-      panel.classList.remove('active');
-    });
+    document.querySelectorAll('.stage-panel').forEach(panel => panel.classList.remove('active'));
     document.getElementById(`stage-${stageNum}`).classList.add('active');
 
     if (stageNum === 2) renderScene2();
-    if (stageNum === 3 && document.getElementById('flip-grid').children.length === 0) {
-      setupStage3(2);
-    }
+    if (stageNum === 3 && document.getElementById('flip-grid').children.length === 0) setupStage3(2);
     if (stageNum === 4) setupStage4();
   }
 
@@ -1110,21 +1486,14 @@
       const slot = document.createElement('div');
       slot.className = 'slot-box';
       slot.dataset.index = i;
-      slot.innerHTML = `
-        <div class="slot-badge">${i + 1}</div>
-        <div class="slot-placeholder">여기에 ${i + 1}번째 그림</div>
-      `;
+      slot.innerHTML = `<div class="slot-badge">${i + 1}</div><div class="slot-placeholder">여기에 ${i + 1}번째 그림</div>`;
       slot.addEventListener('click', () => handleSlotClick(i));
-      slot.addEventListener('dragover', e => {
-        e.preventDefault();
-        slot.classList.add('drag-over');
-      });
+      slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('drag-over'); });
       slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
       slot.addEventListener('drop', e => {
         e.preventDefault();
         slot.classList.remove('drag-over');
-        const cardId = Number(e.dataTransfer.getData('text/plain'));
-        placeCardInSlot(cardId, i);
+        placeCardInSlot(Number(e.dataTransfer.getData('text/plain')), i);
       });
       slotsGrid.appendChild(slot);
     }
@@ -1134,9 +1503,15 @@
   function resetStage1() {
     slotsState = [null, null, null, null, null, null];
     selectedCardId = null;
+    stage1Attempts = 0;
+    updateAttemptBadge();
     document.getElementById('to-stage-2-btn').style.display = 'none';
     const shuffled = [...getSCENES()].sort(() => Math.random() - 0.5);
     renderStage1(shuffled);
+  }
+
+  function updateAttemptBadge() {
+    document.getElementById('attempt-counter-badge').textContent = `정답 확인 시도: ${stage1Attempts}회`;
   }
 
   function renderStage1(poolOrder = null) {
@@ -1148,15 +1523,12 @@
         const scene = SCENES.find(s => s.id === cardId);
         slot.innerHTML = `
           <div class="slot-badge">${idx + 1}</div>
-          <div class="story-card" style="box-shadow:none; padding:2px;" draggable="true">
+          <div class="story-card" style="box-shadow:none; padding:2px;">
             <div class="card-art" style="${getCardArtStyle(scene)}"></div>
           </div>
         `;
       } else {
-        slot.innerHTML = `
-          <div class="slot-badge">${idx + 1}</div>
-          <div class="slot-placeholder">여기에 ${idx + 1}번째 그림</div>
-        `;
+        slot.innerHTML = `<div class="slot-badge">${idx + 1}</div><div class="slot-placeholder">여기에 ${idx + 1}번째 그림</div>`;
       }
     });
 
@@ -1178,9 +1550,7 @@
         selectedCardId = (selectedCardId === id) ? null : id;
         renderStage1();
       });
-      card.addEventListener('dragstart', e => {
-        e.dataTransfer.setData('text/plain', id);
-      });
+      card.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', id));
       pool.appendChild(card);
     });
   }
@@ -1210,6 +1580,9 @@
       showToast("6칸에 그림을 모두 채워주세요!");
       return;
     }
+    stage1Attempts++;
+    updateAttemptBadge();
+
     let allCorrect = true;
     const slots = document.querySelectorAll('.slot-box');
     slotsState.forEach((cardId, idx) => {
@@ -1228,17 +1601,17 @@
 
     if (allCorrect) {
       playSuccessSound();
-      showToast(`🎉 대단해요! '${TOPICS[currentTopicKey].title}' 순서를 완벽하게 맞췄어요!`);
+      showToast(`🎉 성공! 총 ${stage1Attempts}회 시도에 정반응했습니다!`);
       document.querySelector('.stage-tab[data-stage="1"]').classList.add('completed');
       document.getElementById('to-stage-2-btn').style.display = 'inline-flex';
     } else {
       playErrorSound();
-      showToast("앗! 빨간색으로 표시된 카드의 순서를 다시 생각해 볼까요?");
+      showToast(`앗! 틀린 카드가 있어요. 다시 생각해 볼까요? (현재 ${stage1Attempts}회 시도)`);
     }
   }
 
+  // Stage 2
   let currentScene2Idx = 0;
-
   function renderScene2() {
     const scene = getSCENES()[currentScene2Idx];
     document.getElementById('scene2-counter').textContent = `장면 ${currentScene2Idx + 1} / 6`;
@@ -1262,42 +1635,19 @@
       nextBtn.onclick = nextScene2;
     }
   }
-
-  function prevScene2() {
-    if (currentScene2Idx > 0) {
-      playClickSound();
-      currentScene2Idx--;
-      renderScene2();
-    }
-  }
-
-  function nextScene2() {
-    if (currentScene2Idx < 5) {
-      playClickSound();
-      currentScene2Idx++;
-      renderScene2();
-    }
-  }
-
+  function prevScene2() { if (currentScene2Idx > 0) { playClickSound(); currentScene2Idx--; renderScene2(); } }
+  function nextScene2() { if (currentScene2Idx < 5) { playClickSound(); currentScene2Idx++; renderScene2(); } }
   function showKeywordHint() {
     playClickSound();
     const scene = getSCENES()[currentScene2Idx];
     const chips = scene.keywords.map(k => `<span class="keyword-chip">${k}</span>`).join('');
-    document.getElementById('scene2-hint-box').innerHTML = `
-      <div style="font-size:0.9rem; color:var(--muted); margin-bottom:4px;">💡 이 단어들을 넣어서 문장을 만들어 보세요:</div>
-      <div class="keyword-chips">${chips}</div>
-    `;
+    document.getElementById('scene2-hint-box').innerHTML = `<div class="keyword-chips">${chips}</div>`;
   }
-
   function showFullAnswer2() {
     playSuccessSound();
     const scene = getSCENES()[currentScene2Idx];
-    document.getElementById('scene2-hint-box').innerHTML = `
-      <div style="font-size:0.9rem; color:var(--muted);">✅ 모범 문장:</div>
-      <div class="answer-sentence">"${scene.sentence}"</div>
-    `;
+    document.getElementById('scene2-hint-box').innerHTML = `<div class="answer-sentence">"${scene.sentence}"</div>`;
   }
-
   function speakText(text) {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -1305,20 +1655,15 @@
       utter.lang = 'ko-KR';
       utter.rate = 0.9;
       window.speechSynthesis.speak(utter);
-    } else {
-      showToast("이 브라우저에서는 음성 읽기를 지원하지 않습니다.");
     }
   }
+  function speakScene2() { speakText(getSCENES()[currentScene2Idx].sentence); }
 
-  function speakScene2() {
-    speakText(getSCENES()[currentScene2Idx].sentence);
-  }
-
+  // Stage 3
   function setupStage3(hideCount) {
     playClickSound();
     const grid = document.getElementById('flip-grid');
     grid.innerHTML = '';
-
     const indices = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5);
     const hiddenSet = new Set(indices.slice(0, hideCount));
 
@@ -1336,19 +1681,17 @@
           <div class="flip-back">
             <div class="q-mark">❓</div>
             <div style="font-family:'Jua'; font-size:1.3rem;">${idx + 1}번째 장면</div>
-            <div style="font-size:0.95rem; margin-top:6px; opacity:0.9;">무슨 일이 일어났을까요?<br/>말한 뒤 클릭해서 확인해요!</div>
+            <div style="font-size:0.95rem; margin-top:6px;">무슨 일이 일어났을까요?<br/>말한 뒤 클릭해서 확인해요!</div>
           </div>
         </div>
       `;
-      card.addEventListener('click', () => {
-        playClickSound();
-        card.classList.toggle('flipped');
-      });
+      card.addEventListener('click', () => { playClickSound(); card.classList.toggle('flipped'); });
       grid.appendChild(card);
     });
     document.querySelector('.stage-tab[data-stage="3"]').classList.add('completed');
   }
 
+  // Stage 4
   function setupStage4() {
     const topic = TOPICS[currentTopicKey];
     const SCENES = getSCENES();
@@ -1365,69 +1708,324 @@
     scriptBox.style.display = 'none';
     scriptBox.innerHTML = `
       <strong style="font-family:'Jua'; font-size:1.2rem; color:var(--secondary-dark);">${topic.icon} ${topic.title} 전체 이야기 예시</strong>
-      <ol>
-        ${SCENES.map(s => `<li><strong>${s.connector},</strong> ${s.sentence}</li>`).join('')}
-      </ol>
+      <ol>${SCENES.map(s => `<li><strong>${s.connector},</strong> ${s.sentence}</li>`).join('')}</ol>
     `;
   }
-
-  function toggleConnector(btn) {
-    playClickSound();
-    btn.classList.toggle('used');
-  }
-
-  function resetConnectors() {
-    playClickSound();
-    document.querySelectorAll('.connector-chip').forEach(c => c.classList.remove('used'));
-  }
-
+  function toggleConnector(btn) { playClickSound(); btn.classList.toggle('used'); }
+  function resetConnectors() { playClickSound(); document.querySelectorAll('.connector-chip').forEach(c => c.classList.remove('used')); }
   function toggleFullScript() {
     playClickSound();
     const box = document.getElementById('full-script-box');
     box.style.display = (box.style.display === 'block') ? 'none' : 'block';
     document.querySelector('.stage-tab[data-stage="4"]').classList.add('completed');
   }
-
   function speakFullStory() {
     const fullText = getSCENES().map(s => `${s.connector}, ${s.sentence}`).join(' ');
     speakText(fullText);
   }
 
-  function openChecklist() {
+  // ==================== RECORDING & PROGRESS REPORT ====================
+  function openRecordModal() {
     playClickSound();
-    document.getElementById('checklist-modal').classList.add('open');
+    document.getElementById('rec-date').value = getTodayStr();
+    document.getElementById('rec-topic').value = currentTopicKey;
+    document.getElementById('rec-attempts').value = stage1Attempts > 0 ? stage1Attempts : 1;
+    const stage4Story = document.getElementById('stage4-text').value.trim();
+    document.getElementById('rec-memo').value = stage4Story ? `산출 이야기: "${stage4Story}"` : '';
+    document.getElementById('record-modal').classList.add('open');
   }
 
-  function closeChecklist() {
-    document.getElementById('checklist-modal').classList.remove('open');
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
   }
 
-  function copyEvalReport() {
-    const e1 = document.querySelector('input[name="eval1"]:checked')?.value || '미체크';
-    const e2 = document.querySelector('input[name="eval2"]:checked')?.value || '미체크';
-    const e3 = document.querySelector('input[name="eval3"]:checked')?.value || '미체크';
-    const studentStory = document.getElementById('stage4-text').value.trim();
-    const topicTitle = TOPICS[currentTopicKey].title;
+  function saveTrainingRecord() {
+    const stu = getCurrentStudent();
+    if (!stu) return;
 
-    let report = `[이야기 재구성 훈련 결과 - 주제: ${topicTitle}]
-`;
-    report += `- 순서 배열 정확도: ${e1}
-`;
-    report += `- 문장 구성 요소: ${e2}
-`;
-    report += `- 시간 순서 접속사: ${e3}
-`;
-    if (studentStory) {
-      report += `- 아동 산출 이야기: "${studentStory}"`;
+    const date = document.getElementById('rec-date').value || getTodayStr();
+    const topic = document.getElementById('rec-topic').value;
+    const attempts = Math.max(1, Number(document.getElementById('rec-attempts').value) || 1);
+    const response = document.getElementById('rec-response').value;
+    const memo = document.getElementById('rec-memo').value.trim();
+
+    if (!stu.records) stu.records = [];
+    stu.records.push({
+      id: "rec_" + Date.now(),
+      date,
+      topic,
+      attempts,
+      response,
+      memo
+    });
+    // Sort records chronologically
+    stu.records.sort((a, b) => a.date.localeCompare(b.date));
+    saveAppData(appData);
+
+    playSuccessSound();
+    closeModal('record-modal');
+    showToast(`💾 ${stu.name} 아동의 훈련 결과가 저장되었습니다!`);
+  }
+
+  function openReportModal() {
+    playClickSound();
+    const stu = getCurrentStudent();
+    if (!stu) return;
+    document.getElementById('report-modal-title').textContent = `📈 ${stu.name} 아동 변화 그래프 및 결과지`;
+    document.getElementById('report-period').value = '1m';
+    document.getElementById('custom-date-range').style.display = 'none';
+    document.getElementById('rep-start').value = getOffsetDate(-30);
+    document.getElementById('rep-end').value = getTodayStr();
+    renderReport();
+    document.getElementById('report-modal').classList.add('open');
+  }
+
+  function handlePeriodChange() {
+    const val = document.getElementById('report-period').value;
+    document.getElementById('custom-date-range').style.display = (val === 'custom') ? 'flex' : 'none';
+    renderReport();
+  }
+
+  function getFilteredRecords() {
+    const stu = getCurrentStudent();
+    if (!stu || !stu.records) return [];
+
+    const period = document.getElementById('report-period').value;
+    const topicFilter = document.getElementById('report-topic-filter').value;
+    let startStr = "1900-01-01";
+    let endStr = "2999-12-31";
+
+    if (period === '1m') startStr = getOffsetDate(-30);
+    else if (period === '3m') startStr = getOffsetDate(-90);
+    else if (period === '6m') startStr = getOffsetDate(-180);
+    else if (period === 'custom') {
+      startStr = document.getElementById('rep-start').value || "1900-01-01";
+      endStr = document.getElementById('rep-end').value || "2999-12-31";
     }
 
-    navigator.clipboard.writeText(report).then(() => {
-      playSuccessSound();
-      showToast("📋 평가 결과가 클립보드에 복사되었습니다!");
-      closeChecklist();
+    return stu.records.filter(r => {
+      const inDate = r.date >= startStr && r.date <= endStr;
+      const inTopic = (topicFilter === 'all') || (r.topic === topicFilter);
+      return inDate && inTopic;
     });
   }
 
+  function buildLineChartSVG(records) {
+    if (records.length === 0) {
+      return `<div style="padding:40px; color:var(--muted);">선택한 기간에 저장된 훈련 기록이 없습니다.</div>`;
+    }
+
+    const W = 740, H = 250;
+    const padL = 55, padR = 30, padT = 30, padB = 45;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const maxAttempt = Math.max(5, ...records.map(r => r.attempts));
+    const yMax = Math.ceil(maxAttempt);
+
+    // Grid & Y-axis labels
+    let gridHtml = '';
+    for (let v = 1; v <= yMax; v++) {
+      const y = padT + plotH - ((v - 1) / Math.max(1, yMax - 1)) * plotH;
+      gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EAE0D5" stroke-dasharray="4 4"/>`;
+      gridHtml += `<text x="${padL - 10}" y="${y + 4}" font-size="12" fill="#6C757D" text-anchor="end">${v}회</text>`;
+    }
+
+    // Points
+    const pts = records.map((r, i) => {
+      const x = records.length === 1
+        ? padL + plotW / 2
+        : padL + (i / (records.length - 1)) * plotW;
+      const y = padT + plotH - ((r.attempts - 1) / Math.max(1, yMax - 1)) * plotH;
+      return { x, y, r };
+    });
+
+    const polyPoints = pts.map(p => `${p.x},${p.y}`).join(' ');
+    const lineHtml = pts.length > 1
+      ? `<polyline fill="none" stroke="#FF8A3D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}"/>`
+      : '';
+
+    const nodesHtml = pts.map(p => {
+      const shortDate = p.r.date.slice(5); // MM-DD
+      const topicIcon = TOPICS[p.r.topic]?.icon || '';
+      return `
+        <circle cx="${p.x}" cy="${p.y}" r="7" fill="#2EC4B6" stroke="#FFFFFF" stroke-width="2.5"/>
+        <text x="${p.x}" y="${p.y - 12}" font-size="12" font-weight="bold" fill="#2D3142" text-anchor="middle">${p.r.attempts}회</text>
+        <text x="${p.x}" y="${H - 22}" font-size="11" fill="#2D3142" text-anchor="middle">${shortDate}</text>
+        <text x="${p.x}" y="${H - 7}" font-size="11" fill="#6C757D" text-anchor="middle">${topicIcon}</text>
+      `;
+    }).join('');
+
+    return `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%; max-width:740px; height:auto;">
+        ${gridHtml}
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#ADB5BD" stroke-width="2"/>
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#ADB5BD" stroke-width="2"/>
+        ${lineHtml}
+        ${nodesHtml}
+      </svg>
+    `;
+  }
+
+  function renderReport() {
+    const records = getFilteredRecords();
+    document.getElementById('svg-chart-wrap').innerHTML = buildLineChartSVG(records);
+
+    const tbody = document.getElementById('records-tbody');
+    if (records.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted); padding:20px;">표시할 기록이 없습니다.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = records.map(r => {
+      const t = TOPICS[r.topic];
+      const topicLabel = t ? `${t.icon} ${t.title}` : r.topic;
+      return `
+        <tr>
+          <td>${r.date}</td>
+          <td>${topicLabel}</td>
+          <td><strong>${r.attempts}회</strong></td>
+          <td>${r.response}</td>
+          <td style="text-align:left;">${r.memo || '-'}</td>
+          <td class="no-print"><button class="btn btn-danger btn-sm" onclick="deleteRecord('${r.id}')">삭제</button></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function deleteRecord(recId) {
+    const stu = getCurrentStudent();
+    if (!stu) return;
+    stu.records = stu.records.filter(r => r.id !== recId);
+    saveAppData(appData);
+    renderReport();
+    showToast("기록이 삭제되었습니다.");
+  }
+
+  function printProgressReport() {
+    const stu = getCurrentStudent();
+    if (!stu) return;
+    const records = getFilteredRecords();
+    const periodText = document.getElementById('report-period').selectedOptions[0].text;
+    const chartSvg = buildLineChartSVG(records);
+
+    const rowsHtml = records.length === 0
+      ? `<tr><td colspan="5">해당 기간 기록 없음</td></tr>`
+      : records.map(r => {
+          const t = TOPICS[r.topic];
+          return `
+            <tr>
+              <td>${r.date}</td>
+              <td>${t ? t.title : r.topic}</td>
+              <td>${r.attempts}회</td>
+              <td>${r.response}</td>
+              <td style="text-align:left;">${r.memo || '-'}</td>
+            </tr>
+          `;
+        }).join('');
+
+    const printArea = document.getElementById('print-area');
+    printArea.innerHTML = `
+      <div class="rep-sheet">
+        <div class="rep-header">
+          <h2>일상생활 이야기 재구성 훈련 결과 보고서</h2>
+          <div>추이 분석 기간: ${periodText} · 출력일: ${getTodayStr()}</div>
+        </div>
+        <div class="rep-meta-box">
+          <span>아동 이름: ${stu.name} (${stu.note || ''})</span>
+          <span>총 훈련 회기: ${records.length}회</span>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">날짜별 정반응 도달 시도 횟수 변화 그래프</div>
+          ${chartSvg}
+        </div>
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>훈련 주제</th>
+              <th>시도 횟수</th>
+              <th>반응 수준</th>
+              <th>관찰 메모 및 아동 산출 문장</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+    window.print();
+  }
+
+  // ==================== HOMEWORK WORKSHEET & PRINT ====================
+  function openHomeworkModal() {
+    playClickSound();
+    document.getElementById('hw-topic-select').value = currentTopicKey;
+    renderHomeworkPreview();
+    document.getElementById('homework-modal').classList.add('open');
+  }
+
+  function buildHomeworkHTML() {
+    const stu = getCurrentStudent();
+    const stuName = stu ? stu.name : "____________";
+    const topicKey = document.getElementById('hw-topic-select').value;
+    const mode = document.getElementById('hw-order-mode').value;
+    const topic = TOPICS[topicKey];
+
+    let scenes = [...topic.scenes];
+    if (mode === 'shuffled') {
+      scenes.sort(() => Math.random() - 0.5);
+    }
+
+    const cardsHtml = scenes.map((s, idx) => {
+      // Position image inside 16:9 wrapper using percentage offsets for 3x2 grid
+      const leftPct = -(s.col * 103);
+      const topPct = -(s.row * 104);
+      const badgeText = (mode === 'shuffled')
+        ? `<span>순서 번호: ( &nbsp;&nbsp;&nbsp;&nbsp; ) 번째</span>`
+        : `<span>${idx + 1}번째 장면 (${s.connector})</span>`;
+
+      return `
+        <div class="hw-card">
+          <div class="hw-card-top">
+            ${badgeText}
+            <span style="color:#777; font-size:0.85rem;">[ &nbsp; ] 말하기 완료</span>
+          </div>
+          <div class="hw-img-wrap">
+            <img src="${topic.imgUrl}" style="left:${leftPct}%; top:${topPct}%;" />
+          </div>
+          <div style="font-size:0.85rem; color:#555;">어떤 일을 하고 있나요? 문장으로 적어보세요:</div>
+          <div class="hw-write-lines"></div>
+        </div>
+      `;
+    }).join('');
+
+    const guideText = (mode === 'shuffled')
+      ? "1. 아래 6장의 그림을 잘 살펴보고, 일어나는 순서대로 괄호 안에 <strong>1~6번 번호</strong>를 써넣으세요.<br/>2. 각 그림 아래 빈 줄에 알맞은 문장을 적고, <strong>'먼저 → 그다음에 → 마지막으로'</strong>를 넣어 부모님께 이야기를 들려주세요!"
+      : "1. 1번부터 6번까지 그림을 순서대로 보며 어떤 행동인지 아래 빈 줄에 문장으로 적어보세요.<br/>2. 다 적은 뒤에는 그림을 가리고 <strong>'먼저 → 그다음에 → 마지막으로'</strong>를 넣어 이야기를 들려주세요!";
+
+    return `
+      <div class="hw-sheet">
+        <div class="hw-header">
+          <h2>📝 가정 연계 숙제: ${topic.title}</h2>
+          <div class="hw-info">이름: ${stuName} &nbsp;|&nbsp; 날짜: ____년 __월 __일</div>
+        </div>
+        <div class="hw-guide">${guideText}</div>
+        <div class="hw-grid">${cardsHtml}</div>
+      </div>
+    `;
+  }
+
+  function renderHomeworkPreview() {
+    document.getElementById('homework-preview-container').innerHTML = buildHomeworkHTML();
+  }
+
+  function printHomeworkSheet() {
+    document.getElementById('print-area').innerHTML = buildHomeworkHTML();
+    window.print();
+  }
+
+  // Initialize on load
+  renderStudentsList();
   initStage1();
   setupStage4();
 </script>
