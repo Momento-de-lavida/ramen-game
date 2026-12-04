@@ -882,9 +882,9 @@
       html, body {
         margin: 0 !important;
         padding: 0 !important;
-        width: 100% !important;
-        height: auto !important;
-        overflow: visible !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        overflow: hidden !important;
         background: white !important;
       }
       body > *:not(#print-area) {
@@ -893,67 +893,94 @@
       #print-area {
         display: block !important;
         position: static !important;
-        width: 100% !important;
-        margin: 0 !important;
+        width: 198mm !important;
+        height: 285mm !important;
+        max-height: 285mm !important;
+        margin: 0 auto !important;
         padding: 0 !important;
+        overflow: hidden !important;
         background: white !important;
         color: black !important;
       }
       @page {
         size: A4 portrait;
-        margin: 5mm;
+        margin: 6mm;
       }
       #print-area .hw-sheet {
-        padding: 6px 8px !important;
-        border: 1.5px solid #333 !important;
-        border-radius: 8px !important;
+        width: 100% !important;
+        height: 100% !important;
+        padding: 8px 11px !important;
+        border: 2px solid #333 !important;
+        border-radius: 10px !important;
         box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        overflow: hidden !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
       #print-area .hw-header {
-        padding-bottom: 3px !important;
-        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+        margin-bottom: 5px !important;
+        flex-shrink: 0 !important;
       }
       #print-area .hw-header h2 {
-        font-size: 1.1rem !important;
+        font-size: 1.25rem !important;
       }
       #print-area .hw-info {
-        font-size: 0.78rem !important;
+        font-size: 0.85rem !important;
       }
       #print-area .hw-guide {
-        padding: 4px 8px !important;
-        margin-bottom: 5px !important;
-        font-size: 0.72rem !important;
-        line-height: 1.25 !important;
+        padding: 5px 10px !important;
+        margin-bottom: 6px !important;
+        font-size: 0.78rem !important;
+        line-height: 1.3 !important;
+        flex-shrink: 0 !important;
       }
       #print-area .hw-grid {
+        flex: 1 1 auto !important;
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important;
-        gap: 4px 8px !important;
+        grid-template-rows: repeat(3, 1fr) !important;
+        gap: 6px 10px !important;
+        min-height: 0 !important;
       }
       #print-area .hw-card {
-        padding: 4px 6px !important;
+        padding: 5px 8px !important;
         gap: 2px !important;
-        border-radius: 6px !important;
+        border-radius: 8px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
       #print-area .hw-card-top {
-        font-size: 0.72rem !important;
+        font-size: 0.78rem !important;
+        line-height: 1.2 !important;
+        flex-shrink: 0 !important;
       }
       #print-area .hw-img-wrap {
-        width: 66% !important;
-        margin: 0 auto !important;
+        width: auto !important;
+        height: 100% !important;
+        max-height: 132px !important;
         aspect-ratio: 16 / 9 !important;
+        margin: 0 auto !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
       }
       #print-area .hw-write-prompt {
-        font-size: 0.68rem !important;
-        line-height: 1.15 !important;
+        font-size: 0.74rem !important;
+        line-height: 1.2 !important;
+        flex-shrink: 0 !important;
       }
       #print-area .hw-write-lines {
-        height: 20px !important;
+        height: 24px !important;
         margin-top: 1px !important;
+        flex-shrink: 0 !important;
       }
     }
 
