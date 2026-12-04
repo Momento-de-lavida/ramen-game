@@ -879,21 +879,80 @@
     #print-area { display: none; }
 
     @media print {
-      body * { visibility: hidden; }
-      #print-area, #print-area * { visibility: visible; }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: white !important;
+      }
+      #start-screen, #game-screen, .modal-backdrop, .toast {
+        display: none !important;
+      }
       #print-area {
         display: block !important;
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: white;
-        color: black;
-        padding: 6px;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        color: black !important;
       }
       @page {
         size: A4 portrait;
-        margin: 10mm;
+        margin: 8mm;
+      }
+      /* Compact A4 1-page fit for Homework Sheet */
+      #print-area .hw-sheet {
+        padding: 10px 12px !important;
+        border: 2px solid #333 !important;
+        border-radius: 10px !important;
+        box-sizing: border-box !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #print-area .hw-header {
+        padding-bottom: 5px !important;
+        margin-bottom: 7px !important;
+      }
+      #print-area .hw-header h2 {
+        font-size: 1.25rem !important;
+      }
+      #print-area .hw-info {
+        font-size: 0.85rem !important;
+      }
+      #print-area .hw-guide {
+        padding: 6px 10px !important;
+        margin-bottom: 8px !important;
+        font-size: 0.8rem !important;
+        line-height: 1.35 !important;
+      }
+      #print-area .hw-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 7px 10px !important;
+      }
+      #print-area .hw-card {
+        padding: 6px 8px !important;
+        gap: 3px !important;
+        border-radius: 8px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #print-area .hw-card-top {
+        font-size: 0.8rem !important;
+      }
+      #print-area .hw-img-wrap {
+        width: 82% !important;
+        margin: 0 auto !important;
+        aspect-ratio: 16 / 9 !important;
+      }
+      #print-area .hw-write-prompt {
+        font-size: 0.76rem !important;
+      }
+      #print-area .hw-write-lines {
+        height: 28px !important;
+        margin-top: 1px !important;
       }
     }
 
@@ -2511,7 +2570,7 @@
           <div class="hw-img-wrap">
             <img src="${topic.imgUrl}" style="left:${leftPct}%; top:${topPct}%;" />
           </div>
-          <div style="font-size:0.85rem; color:#555;">어떤 일을 하고 있나요? 문장으로 적어보세요:</div>
+          <div class="hw-write-prompt" style="font-size:0.85rem; color:#555;">어떤 일을 하고 있나요? 문장으로 적어보세요:</div>
           <div class="hw-write-lines"></div>
         </div>
       `;
