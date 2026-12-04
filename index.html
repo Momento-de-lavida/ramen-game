@@ -882,11 +882,12 @@
       html, body {
         margin: 0 !important;
         padding: 0 !important;
+        width: 100% !important;
         height: auto !important;
         overflow: visible !important;
         background: white !important;
       }
-      #start-screen, #game-screen, .modal-backdrop, .toast {
+      body > *:not(#print-area) {
         display: none !important;
       }
       #print-area {
@@ -900,58 +901,58 @@
       }
       @page {
         size: A4 portrait;
-        margin: 8mm;
+        margin: 5mm;
       }
-      /* Compact A4 1-page fit for Homework Sheet */
       #print-area .hw-sheet {
-        padding: 10px 12px !important;
-        border: 2px solid #333 !important;
-        border-radius: 10px !important;
+        padding: 6px 8px !important;
+        border: 1.5px solid #333 !important;
+        border-radius: 8px !important;
         box-sizing: border-box !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
       #print-area .hw-header {
-        padding-bottom: 5px !important;
-        margin-bottom: 7px !important;
+        padding-bottom: 3px !important;
+        margin-bottom: 4px !important;
       }
       #print-area .hw-header h2 {
-        font-size: 1.25rem !important;
+        font-size: 1.1rem !important;
       }
       #print-area .hw-info {
-        font-size: 0.85rem !important;
+        font-size: 0.78rem !important;
       }
       #print-area .hw-guide {
-        padding: 6px 10px !important;
-        margin-bottom: 8px !important;
-        font-size: 0.8rem !important;
-        line-height: 1.35 !important;
+        padding: 4px 8px !important;
+        margin-bottom: 5px !important;
+        font-size: 0.72rem !important;
+        line-height: 1.25 !important;
       }
       #print-area .hw-grid {
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important;
-        gap: 7px 10px !important;
+        gap: 4px 8px !important;
       }
       #print-area .hw-card {
-        padding: 6px 8px !important;
-        gap: 3px !important;
-        border-radius: 8px !important;
+        padding: 4px 6px !important;
+        gap: 2px !important;
+        border-radius: 6px !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
       #print-area .hw-card-top {
-        font-size: 0.8rem !important;
+        font-size: 0.72rem !important;
       }
       #print-area .hw-img-wrap {
-        width: 82% !important;
+        width: 66% !important;
         margin: 0 auto !important;
         aspect-ratio: 16 / 9 !important;
       }
       #print-area .hw-write-prompt {
-        font-size: 0.76rem !important;
+        font-size: 0.68rem !important;
+        line-height: 1.15 !important;
       }
       #print-area .hw-write-lines {
-        height: 28px !important;
+        height: 20px !important;
         margin-top: 1px !important;
       }
     }
