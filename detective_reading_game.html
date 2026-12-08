@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>행간 탐정단: 4단계 추리 & 어휘 어드벤처!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #EEF6FF;
+      background-image:
+        radial-gradient(#BFDBFE 2px, transparent 2px),
+        radial-gradient(#FDE68A 2px, #EEF6FF 2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: #1E293B;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      transition: box-shadow 0.4s ease;
+    }
+
+    /* Fever Mode Golden Screen Glow */
+    body.fever-active {
+      box-shadow: inset 0 0 0 8px #FACC15, inset 0 0 36px rgba(245, 158, 11, 0.55);
+      background-color: #FFFBEB;
+    }
+
+    .font-title {
+      font-family: 'Jua', sans-serif;
+    }
+
+    /* Stage 1: Clickable Keyword Tokens */
+    .word-token {
+      display: inline-block;
+      padding: 2px 10px;
+      margin: 2px 1px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background-color: #F8FAFC;
+      border: 2px dashed #CBD5E1;
+      color: #334155;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .word-token:hover:not(.found-clue):not(.decoy-used) {
+      transform: translateY(-2px) scale(1.05);
+      background-color: #FEF9C3;
+      border: 2px solid #FACC15;
+      color: #854D0E;
+      box-shadow: 0 4px 10px rgba(250, 204, 21, 0.35);
+    }
+
+    .word-token.found-clue {
+      background: linear-gradient(135deg, #FEF08A 0%, #FDE047 100%);
+      border: 2px solid #EAB308;
+      color: #713F12;
+      box-shadow: 0 3px 0 #CA8A04;
+      cursor: default;
+      animation: popGem 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .word-token.found-clue::before {
+      content: '💎';
+      font-size: 0.85em;
+      margin-right: 3px;
+    }
+
+    .word-token.decoy-used {
+      background-color: #F1F5F9;
+      border: 2px solid #E2E8F0;
+      color: #94A3B8;
+      text-decoration: line-through;
+      cursor: default;
+    }
+
+    .word-token.hint-glow {
+      animation: hintPulse 0.8s infinite alternate;
+      border: 2px solid #10B981 !important;
+      background-color: #D1FAE5 !important;
+      color: #065F46 !important;
+    }
+
+    @keyframes hintPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      100% { transform: scale(1.12); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    }
+
+    @keyframes popGem {
+      0% { transform: scale(0.7); }
+      60% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    /* Stage 2: Fill-in-the-blank Slots */
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 112px;
+      padding: 2px 14px;
+      margin: 2px 4px;
+      border-radius: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .blank-slot.empty {
+      background-color: #EFF6FF;
+      border: 3px dashed #60A5FA;
+      color: #2563EB;
+    }
+
+    .blank-slot.empty.active-target {
+      background-color: #DBEAFE;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
+      transform: scale(1.04);
+    }
+
+    .blank-slot.filled {
+      background: linear-gradient(135deg, #BAE6FD 0%, #7DD3FC 100%);
+      border: 3px solid #0284C7;
+      color: #0C4A6E;
+      box-shadow: 0 3px 0 #0369A1;
+    }
+
+    .blank-slot.verified {
+      background: linear-gradient(135deg, #A7F3D0 0%, #6EE7B7 100%);
+      border: 3px solid #059669;
+      color: #064E3B;
+      box-shadow: 0 3px 0 #047857;
+      cursor: default;
+    }
+
+    /* 3D Arcade Buttons */
+    .btn-arcade {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.15s ease;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.18);
+    }
+    .btn-arcade:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.18);
+    }
+    .btn-arcade:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Floating Score & Status Particles */
+    .floating-popup {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.35rem;
+      text-shadow: 0 2px 0 #FFFFFF, 0 -2px 0 #FFFFFF, 2px 0 0 #FFFFFF, -2px 0 0 #FFFFFF;
+      animation: floatUpFade 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes floatUpFade {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.7); }
+      20% { opacity: 1; transform: translate(-50%, -18px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -65px) scale(0.95); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.93) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    /* Treasure Chest Wobble */
+    .chest-card:hover {
+      transform: translateY(-6px) rotate(-1deg);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 55;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-24 sm:pb-28">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ================= TOP ARCADE HUD & 4-STAGE PROGRESS GAUGE ================= -->
+  <header id="top-bar" class="hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-4 border-amber-300 shadow-sm px-3 sm:px-5 py-2">
+    <div class="max-w-4xl mx-auto space-y-2">
+      <!-- Row 1: Map, Rank, Hearts, Score, Fever, Sound -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button onclick="showCaseMap()" class="btn-arcade bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-amber-400 flex items-center gap-1 text-xs sm:text-sm">
+            <span>🗂️</span>
+            <span>사건 보드</span>
+          </button>
+          <div class="bg-indigo-100 text-indigo-900 font-bold px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-indigo-300 text-xs sm:text-sm flex items-center gap-1">
+            <span>🎖️</span>
+            <span id="hud-rank">수습 탐정</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Hearts -->
+          <div id="hud-hearts" class="bg-rose-50 border-2 border-rose-200 px-2.5 py-1 rounded-xl text-sm sm:text-base tracking-tighter" title="탐정 에너지">
+            ❤️❤️❤️
+          </div>
+
+          <!-- Score & Fever / Combo Pill -->
+          <div class="bg-yellow-100 border-2 border-yellow-400 px-3 py-1 rounded-xl flex items-center gap-1.5">
+            <span class="text-sm sm:text-base">🪙</span>
+            <span id="hud-score" class="font-title text-base sm:text-lg text-amber-900">0</span>
+            <span id="hud-combo-badge" class="hidden bg-orange-500 text-white font-title text-xs px-2 py-0.5 rounded-full">
+              2x COMBO!
+            </span>
+            <span id="hud-fever-badge" class="hidden bg-gradient-to-r from-amber-500 to-rose-500 text-white font-title text-xs px-2.5 py-0.5 rounded-full animate-pulse shadow">
+              🔥 FEVER! 2배!
+            </span>
+          </div>
+
+          <!-- Sound Toggle -->
+          <button id="sound-toggle-btn" onclick="toggleSound()" class="btn-arcade bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold p-1.5 sm:p-2 rounded-xl border-2 border-slate-300 text-sm sm:text-base" title="효과음 켜기/끄기">
+            🔊
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: 4-Stage Episode Progress Stepper -->
+      <div id="stage-stepper-bar" class="grid grid-cols-4 gap-1.5 sm:gap-2 pt-0.5">
+        <div id="step-pill-1" class="rounded-xl px-2 py-1 text-center text-[11px] sm:text-xs font-bold border-2 transition-all">
+          ① 단서 스캔 🔍
+        </div>
+        <div id="step-pill-2" class="rounded-xl px-2 py-1 text-center text-[11px] sm:text-xs font-bold border-2 transition-all">
+          ② 기억 복원 🧩
+        </div>
+        <div id="step-pill-3" class="rounded-xl px-2 py-1 text-center text-[11px] sm:text-xs font-bold border-2 transition-all">
+          ③ 어휘 금고 🔐
+        </div>
+        <div id="step-pill-4" class="rounded-xl px-2 py-1 text-center text-[11px] sm:text-xs font-bold border-2 transition-all">
+          ④ 최종 추리 👑
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN GAME AREA ================= -->
+  <main class="flex-grow flex items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-4xl">
+
+      <!-- ================= 1. START SCREEN ================= -->
+      <section id="screen-start" class="animate-pop bg-white rounded-3xl shadow-xl border-4 border-amber-400 p-6 sm:p-9 text-center relative overflow-hidden">
+        <div class="absolute -top-8 -left-8 w-28 h-28 bg-amber-100 rounded-full opacity-70"></div>
+        <div class="absolute -bottom-10 -right-10 w-36 h-36 bg-sky-100 rounded-full opacity-70"></div>
+
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 font-bold px-4 py-1.5 rounded-full text-xs sm:text-sm mb-3 border-2 border-amber-300">
+            <span>🎮</span>
+            <span>4단계 집중 추리 & 어휘력 마스터 어드벤처</span>
+          </div>
+
+          <div class="text-6xl sm:text-7xl mb-2 animate-float">🐶🔎🔐👑</div>
+
+          <h1 class="font-title text-3xl sm:text-5xl text-slate-800 tracking-wide mb-3">
+            행간 탐정단:<br class="sm:hidden" />
+            <span class="text-amber-500">4단계 미스터리 추리!</span>
+          </h1>
+
+          <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-5 leading-relaxed">
+            하나의 지문마다 <strong>4가지 탐정 미션</strong>을 연속으로 돌파하세요!<br />
+            핵심 단어 수집부터 빈칸 복원, 유의어·반의어 금고 해제까지 모두 클리어해 보물상자를 열어보세요!
+          </p>
+
+          <!-- 4-Stage Visual Roadmap -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 max-w-2xl mx-auto mb-6 text-xs sm:text-sm">
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+              <div class="text-2xl mb-1">🔍</div>
+              <div class="font-bold text-amber-950">1단계 단서 스캔</div>
+              <div class="text-slate-500 text-xs mt-0.5">핵심 단어 보석 찾기</div>
+            </div>
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
+              <div class="text-2xl mb-1">🧩</div>
+              <div class="font-bold text-sky-950">2단계 기억 복원</div>
+              <div class="text-slate-500 text-xs mt-0.5">핵심 빈칸 카드 끼우기</div>
+            </div>
+            <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3">
+              <div class="text-2xl mb-1">🔐</div>
+              <div class="font-bold text-purple-950">3단계 어휘 금고</div>
+              <div class="text-slate-500 text-xs mt-0.5">유의어·반의어 자물쇠</div>
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+              <div class="text-2xl mb-1">👑</div>
+              <div class="font-bold text-emerald-950">4단계 최종 추리</div>
+              <div class="text-slate-500 text-xs mt-0.5">속마음 추론 & 보물상자</div>
+            </div>
+          </div>
+
+          <!-- Detective Name Input -->
+          <div class="max-w-sm mx-auto mb-6 bg-sky-50 p-3.5 rounded-2xl border-2 border-sky-200">
+            <label for="detective-name-input" class="block text-xs sm:text-sm font-bold text-sky-900 mb-1.5">
+              🪪 탐정 요원 이름 등록
+            </label>
+            <input
+              type="text"
+              id="detective-name-input"
+              maxlength="12"
+              placeholder="예: 명탐정 김하늘"
+              class="w-full text-center font-bold text-base sm:text-lg px-4 py-2 rounded-xl border-2 border-sky-300 focus:outline-none focus:border-amber-400 bg-white text-slate-800"
+            />
+          </div>
+
+          <!-- Start Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+            <button onclick="startEpisode(0)" class="btn-arcade w-full sm:w-auto bg-amber-400 hover:bg-amber-500 text-amber-950 font-title text-2xl px-8 py-4 rounded-2xl border-2 border-amber-600 flex items-center justify-center gap-2">
+              <span>🚀</span>
+              <span>사건 1부터 출동하기!</span>
+            </button>
+            <button onclick="showCaseMap()" class="btn-arcade w-full sm:w-auto bg-emerald-400 hover:bg-emerald-500 text-emerald-950 font-title text-xl px-6 py-4 rounded-2xl border-2 border-emerald-600 flex items-center justify-center gap-2">
+              <span>🗂️</span>
+              <span>에피소드 선택 (6개)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. CASE SELECTION MAP ================= -->
+      <section id="screen-map" class="hidden animate-pop bg-white rounded-3xl shadow-xl border-4 border-sky-300 p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-slate-100">
+          <div>
+            <h2 class="font-title text-2xl sm:text-3xl text-slate-800 flex items-center gap-2">
+              <span>🗂️</span>
+              <span>탐정 사무소 사건 보드</span>
+            </h2>
+            <p class="text-slate-500 text-xs sm:text-sm mt-1">
+              4단계를 모두 돌파하면 배지와 보물상자를 얻어요! 해결한 사건:
+              <strong id="map-solved-count" class="text-emerald-600">0</strong> / 6
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="goHome()" class="btn-arcade bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3.5 py-2 rounded-xl border-2 border-slate-300 text-xs sm:text-sm">
+              🏠 처음으로
+            </button>
+            <button id="cert-shortcut-btn" onclick="showCertificate()" class="hidden btn-arcade bg-yellow-400 hover:bg-yellow-500 text-yellow-950 font-bold px-3.5 py-2 rounded-xl border-2 border-yellow-600 text-xs sm:text-sm flex items-center gap-1">
+              <span>🏆</span>
+              <span>수료증 보기</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="case-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- ================= 3. GAMEPLAY SCREEN (4 STAGES) ================= -->
+      <section id="screen-game" class="hidden animate-pop space-y-4">
+        <!-- Episode Header & Mascot Reaction Card -->
+        <div class="bg-white rounded-3xl shadow-md border-4 border-amber-300 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="case-category-badge" class="bg-amber-100 text-amber-900 font-bold px-2.5 py-0.5 rounded-full text-xs border border-amber-300">
+                가족과 기념일
+              </span>
+              <span id="case-num-badge" class="text-xs font-bold text-slate-400">EPISODE #1 / 6</span>
+            </div>
+            <h2 class="font-title text-2xl sm:text-3xl text-slate-800 flex items-center gap-2">
+              <span id="case-icon" class="text-3xl">🍲</span>
+              <span id="case-title">사건 1. 아침 식탁의 비밀</span>
+            </h2>
+          </div>
+
+          <!-- Mascot Speech Bubble -->
+          <div id="mascot-box" class="bg-sky-50 border-2 border-sky-200 rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 sm:max-w-sm">
+            <span id="mascot-emoji" class="text-3xl shrink-0">🐶</span>
+            <p id="mascot-speech" class="text-xs sm:text-sm font-bold text-sky-950 leading-snug">
+              점선 표시된 단어들 중에서 진짜 단서 <span class="text-amber-600">4개</span>를 찾아 눌러봐!
+            </p>
+          </div>
+        </div>
+
+        <!-- ==================== STAGE 1: CLUE SCAN (핵심 단어 찾기) ==================== -->
+        <div id="stage-view-1" class="space-y-4">
+          <div class="bg-amber-50/95 rounded-3xl shadow-md border-4 border-amber-200 p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-bold text-amber-950 flex items-center gap-1.5 text-sm sm:text-base">
+                <span>🔍 [1단계: 단서 스캔]</span>
+                <span>지문 속 핵심 단어를 클릭하세요!</span>
+              </span>
+              <span class="text-xs font-bold text-amber-800 bg-amber-200/80 px-2.5 py-1 rounded-full">
+                💡 함정 단어를 피해서 보석 단서를 모으세요!
+              </span>
+            </div>
+
+            <div id="passage-tokens-container" class="bg-white/95 rounded-2xl p-4 sm:p-6 border-2 border-amber-200 text-lg sm:text-2xl text-slate-800 leading-loose tracking-wide">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Collected Clues Tray -->
+          <div class="bg-white rounded-3xl shadow-md border-4 border-indigo-200 p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-title text-lg sm:text-xl text-indigo-950 flex items-center gap-2">
+                <span>💎</span>
+                <span>수집한 핵심 단서 보석</span>
+              </h3>
+              <span id="clue-counter-badge" class="bg-indigo-100 text-indigo-900 font-bold px-3 py-1 rounded-full text-xs sm:text-sm">
+                0 / 4 발견
+              </span>
+            </div>
+            <div id="clue-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STAGE 2: MEMORY RESTORATION (빈칸 채우기) ==================== -->
+        <div id="stage-view-2" class="hidden animate-pop space-y-4">
+          <div class="bg-sky-50/95 rounded-3xl shadow-md border-4 border-sky-300 p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-bold text-sky-950 flex items-center gap-1.5 text-sm sm:text-base">
+                <span>🧩 [2단계: 기억 복원]</span>
+                <span>사라진 핵심 단어를 빈칸에 채워 넣으세요!</span>
+              </span>
+              <span class="text-xs font-bold text-sky-800 bg-sky-200/80 px-2.5 py-1 rounded-full">
+                💡 잘못 넣은 빈칸을 누르면 다시 뺄 수 있어요!
+              </span>
+            </div>
+
+            <!-- Passage with Interactive Blank Slots -->
+            <div id="blank-passage-container" class="bg-white rounded-2xl p-4 sm:p-6 border-2 border-sky-200 text-lg sm:text-2xl text-slate-800 leading-loose">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Word Bank Cards & Check Button -->
+          <div class="bg-white rounded-3xl shadow-md border-4 border-indigo-200 p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-title text-lg sm:text-xl text-indigo-950 flex items-center gap-1.5">
+                <span>🃏</span>
+                <span>단어 카드 보관함 (클릭해서 빈칸에 넣기)</span>
+              </span>
+              <button onclick="resetStage2Blanks()" class="text-xs font-bold text-slate-500 hover:text-slate-800 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-300">
+                ↺ 빈칸 비우기
+              </button>
+            </div>
+
+            <div id="word-bank-container" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 my-4">
+              <!-- Word cards populated dynamically -->
+            </div>
+
+            <div class="mt-5 flex justify-center">
+              <button id="check-blanks-btn" onclick="verifyStage2Blanks()" disabled class="btn-arcade w-full sm:w-auto bg-sky-500 hover:bg-sky-600 text-white font-title text-xl sm:text-2xl px-8 py-3.5 rounded-2xl border-2 border-sky-700 flex items-center justify-center gap-2">
+                <span>✨</span>
+                <span>기억 복원 확인하기!</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STAGE 3: VOCABULARY VAULT (유의어·반의어 금고) ==================== -->
+        <div id="stage-view-3" class="hidden animate-pop bg-purple-50/95 rounded-3xl shadow-lg border-4 border-purple-300 p-5 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-purple-200">
+            <div>
+              <span class="inline-block bg-purple-200 text-purple-950 font-bold px-3 py-0.5 rounded-full text-xs mb-1">
+                🔐 [3단계: 어휘 금고] 유의어 · 반의어 비밀번호 해제
+              </span>
+              <h3 class="font-title text-xl sm:text-2xl text-purple-950">
+                자물쇠 3개를 모두 열어 비밀 금고를 해제하세요!
+              </h3>
+            </div>
+
+            <!-- 3-Digit Digital Vault Lock Display -->
+            <div id="vault-locks-display" class="flex items-center justify-center gap-2 bg-slate-900 px-4 py-2.5 rounded-2xl border-4 border-purple-400 shadow-inner">
+              <div id="vault-lock-0" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-800 border-2 border-slate-600 flex items-center justify-center text-xl sm:text-2xl transition-all">🔒</div>
+              <div id="vault-lock-1" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-800 border-2 border-slate-600 flex items-center justify-center text-xl sm:text-2xl transition-all">🔒</div>
+              <div id="vault-lock-2" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-800 border-2 border-slate-600 flex items-center justify-center text-xl sm:text-2xl transition-all">🔒</div>
+            </div>
+          </div>
+
+          <!-- Current Vocab Question Box -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border-2 border-purple-200 shadow-sm">
+            <div class="flex items-center gap-2 mb-2">
+              <span id="vocab-type-badge" class="bg-indigo-100 text-indigo-900 font-bold px-3 py-1 rounded-full text-xs sm:text-sm border border-indigo-300">
+                유의어 (비슷한 말)
+              </span>
+              <span id="vocab-progress-text" class="text-xs font-bold text-slate-400">자물쇠 1 / 3</span>
+            </div>
+
+            <p id="vocab-question-text" class="font-title text-xl sm:text-2xl text-slate-800 mb-5 leading-snug">
+              지문 속 '빙긋 웃으며'와 뜻이 가장 비슷한 말은 무엇일까요?
+            </p>
+
+            <div id="vocab-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STAGE 4: FINAL BOSS INFERENCE (최종 추리) ==================== -->
+        <div id="stage-view-4" class="hidden animate-pop space-y-4">
+          <!-- Summary Card of Clues + Restored Context + Vocab Hint -->
+          <div class="bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 rounded-3xl border-4 border-amber-300 p-4 sm:p-5 shadow-sm">
+            <div class="text-xs font-bold text-amber-900 mb-2 flex items-center gap-1.5">
+              <span>📋</span>
+              <span>1~3단계에서 확보한 최종 수사 파일 요약</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-2.5" id="stage4-clue-pills">
+              <!-- Collected Clue Gems -->
+            </div>
+            <p id="stage4-summary-note" class="text-xs sm:text-sm text-slate-700 bg-white/80 rounded-xl p-3 border border-amber-200 font-medium leading-relaxed">
+              <!-- Summary note -->
+            </p>
+          </div>
+
+          <!-- Boss Inference Question Card -->
+          <div class="bg-white rounded-3xl shadow-xl border-4 border-emerald-400 p-5 sm:p-7">
+            <div class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-900 font-bold px-3 py-1 rounded-full text-xs sm:text-sm mb-3 border border-emerald-300">
+              <span>👑 [4단계: 최종 추리]</span>
+              <span>숨겨진 진실 보스 문제</span>
+            </div>
+
+            <h3 id="boss-question-text" class="font-title text-xl sm:text-2xl text-slate-800 mb-5 leading-snug">
+              Q. 오늘은 서연이에게 어떤 날일까요?
+            </h3>
+
+            <div id="boss-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. EPISODE CLEAR & MYSTERY TREASURE CHEST MODAL ================= -->
+      <div id="treasure-modal" class="hidden fixed inset-0 z-40 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="animate-pop bg-white rounded-3xl border-4 border-amber-400 max-w-xl w-full p-6 sm:p-8 text-center shadow-2xl">
+          <div class="inline-block bg-amber-100 text-amber-900 font-bold px-4 py-1 rounded-full text-xs sm:text-sm mb-2 border border-amber-300">
+            🎉 4단계 완벽 클리어! 사건 해결 보너스 +300점!
+          </div>
+
+          <div class="flex items-center justify-center gap-3 my-2">
+            <span id="solved-badge-icon" class="text-5xl sm:text-6xl animate-float">🎂</span>
+            <div class="text-left">
+              <div class="text-xs font-bold text-amber-600">획득한 사건 배지</div>
+              <h3 id="solved-badge-name" class="font-title text-2xl sm:text-3xl text-slate-800">
+                생일 축하 탐정
+              </h3>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 text-left mb-5">
+            <div class="font-bold text-emerald-900 mb-1 flex items-center gap-1.5 text-xs sm:text-sm">
+              <span>💡</span>
+              <span>탐정 수첩 핵심 해설</span>
+            </div>
+            <p id="solved-explanation" class="text-slate-700 text-xs sm:text-sm leading-relaxed"></p>
+          </div>
+
+          <!-- Mystery Treasure Chest Mini-Event -->
+          <div class="bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-4 mb-5">
+            <h4 id="chest-prompt-title" class="font-title text-lg sm:text-xl text-amber-950 mb-1">
+              🎁 미스터리 보물상자 1개를 골라 열어보세요!
+            </h4>
+            <p id="chest-prompt-sub" class="text-xs text-amber-800 mb-3">
+              보너스 점수(+200점) 또는 탐정 도구가 들어있어요!
+            </p>
+
+            <div id="treasure-chests-grid" class="grid grid-cols-3 gap-2.5 sm:gap-4">
+              <button onclick="openTreasureChest(0)" class="chest-card btn-arcade bg-gradient-to-b from-amber-200 to-amber-300 border-2 border-amber-500 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center transition-all">
+                <span class="text-3xl sm:text-4xl mb-1">🧰</span>
+                <span class="font-title text-xs sm:text-sm text-amber-950">1번 상자</span>
+              </button>
+              <button onclick="openTreasureChest(1)" class="chest-card btn-arcade bg-gradient-to-b from-amber-200 to-amber-300 border-2 border-amber-500 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center transition-all">
+                <span class="text-3xl sm:text-4xl mb-1">🧰</span>
+                <span class="font-title text-xs sm:text-sm text-amber-950">2번 상자</span>
+              </button>
+              <button onclick="openTreasureChest(2)" class="chest-card btn-arcade bg-gradient-to-b from-amber-200 to-amber-300 border-2 border-amber-500 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center transition-all">
+                <span class="text-3xl sm:text-4xl mb-1">🧰</span>
+                <span class="font-title text-xs sm:text-sm text-amber-950">3번 상자</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="next-episode-btn" onclick="goToNextEpisode()" disabled class="btn-arcade w-full bg-amber-400 hover:bg-amber-500 text-amber-950 font-title text-xl sm:text-2xl py-3.5 rounded-2xl border-2 border-amber-600 flex items-center justify-center gap-2">
+            <span>🎁</span>
+            <span id="next-case-btn-text">먼저 보물상자를 열어주세요!</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= 5. FINAL CERTIFICATE SCREEN ================= -->
+      <section id="screen-certificate" class="hidden animate-pop bg-white rounded-3xl shadow-2xl border-8 border-double border-amber-400 p-5 sm:p-10 text-center">
+        <div class="bg-amber-50/70 rounded-2xl p-5 sm:p-8 border-2 border-amber-200">
+          <div class="text-5xl sm:text-6xl mb-2">🏆👑</div>
+          <p class="text-amber-700 font-bold tracking-widest text-xs uppercase mb-1">GRAND MASTER DETECTIVE CERTIFICATE</p>
+          <h2 class="font-title text-3xl sm:text-5xl text-slate-800 mb-3">전설의 행간 탐정 수료증</h2>
+
+          <p class="text-lg sm:text-2xl text-slate-700 mb-2">
+            요원명: <span id="cert-detective-name" class="font-title text-2xl sm:text-3xl text-amber-600 underline decoration-amber-400 px-2">꼬마 탐정</span>
+          </p>
+          <p class="text-base sm:text-lg font-bold text-indigo-700 mb-5">
+            최종 점수: <span id="cert-final-score" class="font-title text-2xl text-amber-600">0</span>점 (<span id="cert-final-rank">전설의 행간 마스터</span>)
+          </p>
+
+          <p class="text-slate-600 text-xs sm:text-sm max-w-lg mx-auto mb-6 leading-relaxed">
+            위 탐정은 6개 에피소드의 <strong>단서 스캔 · 기억 복원 · 어휘 금고 · 최종 추리</strong> 4단계를 모두 돌파하고 글 속에 숨겨진 깊은 의미를 완벽하게 추리하였으므로 이 수료증을 수여합니다!
+          </p>
+
+          <div class="bg-white rounded-2xl p-4 border-2 border-amber-200 mb-6">
+            <h3 class="font-bold text-slate-700 text-xs sm:text-sm mb-3">
+              ⭐ 획득한 사건 해결 배지 (<span id="cert-score">6</span> / 6)
+            </h3>
+            <div id="cert-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button onclick="resetAllProgress()" class="btn-arcade w-full sm:w-auto bg-amber-400 hover:bg-amber-500 text-amber-950 font-title text-xl px-7 py-3.5 rounded-2xl border-2 border-amber-600 flex items-center justify-center gap-2">
+              <span>🔄</span>
+              <span>처음부터 다시 도전하기</span>
+            </button>
+            <button onclick="showCaseMap()" class="btn-arcade w-full sm:w-auto bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl border-2 border-sky-300">
+              사건 보드로 돌아가기
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= BOTTOM DETECTIVE TOOL SHOP TOOLBAR ================= -->
+  <div id="bottom-toolbar" class="hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t-4 border-indigo-200 shadow-[0_-4px_15px_rgba(0,0,0,0.06)] px-3 py-2">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+      <div class="hidden sm:flex items-center gap-1.5 text-xs font-bold text-indigo-950">
+        <span>🎒</span>
+        <span>탐정 도구 가방:</span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 w-full sm:w-auto sm:flex sm:items-center sm:gap-3">
+        <!-- Tool 1: X-Ray Magnifying Glass -->
+        <button id="tool-btn-xray" onclick="useToolXray()" class="btn-arcade bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border-2 border-emerald-400 rounded-xl px-2.5 sm:px-3.5 py-1.5 flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold">
+          <span class="text-base sm:text-lg">🔍</span>
+          <span>투시 돋보기</span>
+          <span id="tool-count-xray" class="bg-emerald-600 text-white px-1.5 py-0.2 rounded-full text-xs">2</span>
+        </button>
+
+        <!-- Tool 2: Energy Snack -->
+        <button id="tool-btn-snack" onclick="useToolSnack()" class="btn-arcade bg-rose-100 hover:bg-rose-200 text-rose-950 border-2 border-rose-400 rounded-xl px-2.5 sm:px-3.5 py-1.5 flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold">
+          <span class="text-base sm:text-lg">❤️</span>
+          <span>에너지 간식</span>
+          <span id="tool-count-snack" class="bg-rose-600 text-white px-1.5 py-0.2 rounded-full text-xs">2</span>
+        </button>
+
+        <!-- Tool 3: Fever Booster -->
+        <button id="tool-btn-booster" onclick="useToolBooster()" class="btn-arcade bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-400 rounded-xl px-2.5 sm:px-3.5 py-1.5 flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold">
+          <span class="text-base sm:text-lg">⚡</span>
+          <span>피버 부스터</span>
+          <span id="tool-count-booster" class="bg-amber-600 text-white px-1.5 py-0.2 rounded-full text-xs">1</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 6 EPISODES DATA (각 지문당 4단계 완전 구성: 단서 스캔 -> 기억 복원 -> 어휘 금고 -> 최종 추리)
+    // =========================================================================
+    const EPISODES = [
+      {
+        id: 0,
+        category: "가족과 기념일",
+        title: "사건 1. 아침 식탁의 비밀",
+        icon: "🍲",
+        badgeIcon: "🎂",
+        badgeName: "생일 축하 탐정",
+        // Stage 1: Keyword Scan Tokens
+        tokens: [
+          { text: "아침에 눈을 뜬 서연이는 ", type: "plain" },
+          { text: "부엌", type: "decoy", decoyMsg: "부엌은 음식을 만드는 평범한 장소예요! 식탁 위의 음식을 살펴볼까요?" },
+          { text: "에서 달그락거리는 ", type: "plain" },
+          { text: "소리", type: "decoy", decoyMsg: "소리가 났다는 것만으로는 무슨 날인지 알기 어려워요!" },
+          { text: "를 들었습니다. 식탁 위에는 김이 모락모락 나는 ", type: "plain" },
+          { text: "미역국", type: "clue" },
+          { text: "과 서연이가 가장 좋아하는 ", type: "plain" },
+          { text: "잡채", type: "clue" },
+          { text: "가 차려져 있었습니다. ", type: "plain" },
+          { text: "달력", type: "clue" },
+          { text: "을 힐끗 본 엄마는 ", type: "plain" },
+          { text: "빙긋 웃으며", type: "clue" },
+          { text: " 서연이의 ", type: "plain" },
+          { text: "머리", type: "decoy", decoyMsg: "머리를 쓰다듬어 주신 건 다정한 행동이지만, 기념일 힌트는 아니에요!" },
+          { text: "를 쓰다듬어 주었습니다.", type: "plain" }
+        ],
+        // Stage 2: Memory Restoration (Fill in the Blanks)
+        stage2: {
+          segments: [
+            "식탁 위에는 김이 모락모락 나는 ",
+            { blankIdx: 0, answer: "미역국" },
+            "과 서연이가 좋아하는 ",
+            { blankIdx: 1, answer: "잡채" },
+            "가 차려져 있었고, ",
+            { blankIdx: 2, answer: "달력" },
+            "을 본 엄마가 빙긋 웃으셨습니다."
+          ],
+          cards: ["미역국", "잡채", "달력", "라면", "시계"]
+        },
+        // Stage 3: Vocabulary Vault (3 Synonym/Antonym Puzzles)
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "지문 속 '빙긋 웃다'와 뜻이 가장 비슷한 표현은 무엇일까요?",
+            options: ["① 빙그레 미소 짓다", "② 엉엉 소리 내어 울다", "③ 잔뜩 인상을 찌푸리다", "④ 깜짝 놀라 소리치다"],
+            correctIdx: 0,
+            hint: "소리 없이 부드럽고 기분 좋게 웃는 모습을 떠올려 보세요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "'힐끗 보다'와 가장 비슷한 뜻을 가진 말은 무엇일까요?",
+            options: ["① 뚫어지게 노려보다", "② 슬쩍 곁눈질로 보다", "③ 두 눈을 꼭 감다", "④ 멀리서 망원경으로 보다"],
+            correctIdx: 1,
+            hint: "잠깐 스치듯이 가볍게 쳐다보는 행동이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "엄마의 표정처럼 '기쁘다'의 반대말(반의어)은 무엇일까요?",
+            options: ["① 즐겁다", "② 신나다", "③ 슬프다", "④ 반갑다"],
+            correctIdx: 2,
+            hint: "마음이 아프고 눈물이 날 것 같은 기분을 고르세요!"
+          }
+        ],
+        // Stage 4: Final Boss Inference
+        stage4: {
+          summaryNote: "단서 보석(미역국, 잡채, 달력, 빙긋 웃으며)과 유의어(빙그레 미소 짓다)를 종합해 보면 엄마가 특별한 날을 축하해 주고 계세요!",
+          question: "Q. 글에 직접 쓰여 있지는 않지만, 오늘은 서연이에게 어떤 날일까요?",
+          options: [
+            { text: "① 아무 일도 없는 평범한 월요일", isCorrect: false, feedback: "평범한 날 아침부터 '미역국'과 '잡채'를 함께 차리지는 않아요!" },
+            { text: "② 서연이의 생일", isCorrect: true },
+            { text: "③ 학교에서 소풍 가는 날", isCorrect: false, feedback: "소풍 가는 날에는 보통 김밥이나 도시락을 싸지요!" },
+            { text: "④ 여름 방학이 시작되는 첫날", isCorrect: false, feedback: "'달력'을 보고 '빙긋 웃으며' 미역국을 차려주신 이유를 떠올려 보세요!" }
+          ],
+          explanation: "'미역국', '잡채', '달력', '빙긋 웃으며' 네 가지 단서를 합치면 오늘이 바로 서연이의 생일이라는 사실을 정확히 추리할 수 있어요!"
+        }
+      },
+      {
+        id: 1,
+        category: "학교와 우정",
+        title: "사건 2. 빈 의자와 짝꿍의 필통",
+        icon: "✏️",
+        badgeIcon: "🤝",
+        badgeName: "따뜻한 우정 탐정",
+        tokens: [
+          { text: "쉬는 시간 ", type: "plain" },
+          { text: "종소리", type: "decoy", decoyMsg: "종소리는 쉬는 시간이 되었다는 신호일 뿐이에요!" },
+          { text: "가 울리자마자 지훈이는 옆자리 민재의 ", type: "plain" },
+          { text: "책상", type: "decoy", decoyMsg: "책상 위에 어떤 일이 일어났는지 더 자세히 찾아볼까요?" },
+          { text: "을 바라보았습니다. 민재는 엎드린 채 ", type: "plain" },
+          { text: "어깨를 들썩이고", type: "clue" },
+          { text: " 있었고, ", type: "plain" },
+          { text: "바닥", type: "decoy", decoyMsg: "바닥에 떨어진 물건이 무엇인지가 진짜 단서예요!" },
+          { text: "에는 ", type: "plain" },
+          { text: "부러진 샤프심", type: "clue" },
+          { text: "이 흩어져 있었습니다. 지훈이는 아무 말 없이 자기 ", type: "plain" },
+          { text: "필통", type: "decoy", decoyMsg: "필통 속에서 지훈이가 무엇을 꺼냈는지 찾아보세요!" },
+          { text: "에서 ", type: "plain" },
+          { text: "새 샤프", type: "clue" },
+          { text: "를 꺼내 민재의 책상 위에 ", type: "plain" },
+          { text: "살짝", type: "clue" },
+          { text: " 올려놓았습니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "민재는 엎드린 채 ",
+            { blankIdx: 0, answer: "어깨를 들썩이고" },
+            " 있었고, 바닥에는 ",
+            { blankIdx: 1, answer: "부러진 샤프심" },
+            "이 흩어져 있어 지훈이가 ",
+            { blankIdx: 2, answer: "새 샤프" },
+            "를 건네주었습니다."
+          ],
+          cards: ["어깨를 들썩이고", "부러진 샤프심", "새 샤프", "지우개 가루", "크게 웃으며"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "지훈이가 물건을 '살짝' 올려놓았다에서 '살짝'과 비슷한 말은?",
+            options: ["① 조용히 남모르게", "② 쾅 소리가 나게", "③ 거칠고 세게", "④ 일부러 티가 나게"],
+            correctIdx: 0,
+            hint: "친구가 부끄러워하지 않도록 조심스럽게 행동하는 모습이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "샤프심이 '부러지다'의 반대 뜻을 나타내는 표현은 무엇일까요?",
+            options: ["① 조각나다", "② 망가지다", "③ 온전하다(멀쩡하다)", "④ 흩어지다"],
+            correctIdx: 2,
+            hint: "깨지거나 부러지지 않고 원래 모습 그대로 깨끗한 상태를 말해요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "지훈이처럼 친구를 '배려하다'와 비슷한 뜻의 말은 무엇일까요?",
+            options: ["① 괴롭히고 놀리다", "② 도와주고 보살피다", "③ 모른 척 지나가다", "④ 화를 내며 다투다"],
+            correctIdx: 1,
+            hint: "상대방의 마음을 헤아려 따뜻하게 챙겨주는 말이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(어깨를 들썩이고, 부러진 샤프심, 새 샤프, 살짝)과 어휘 힌트(조용히 남모르게, 배려하다)가 지훈이의 마음을 보여줘요!",
+          question: "Q. 지훈이가 아무 말 없이 민재 책상에 새 샤프를 올려놓은 진짜 마음은?",
+          options: [
+            { text: "① 필통이 너무 무거워서 버리려고", isCorrect: false, feedback: "친구 책상 위에 '살짝' 올려놓은 따뜻한 행동을 다시 생각해 봐요!" },
+            { text: "② 선생님께 착한 어린이라고 칭찬받으려고", isCorrect: false, feedback: "지훈이는 아무 말 없이 조용히 친구를 도와주었어요." },
+            { text: "③ 속상해서 우는 친구를 위로하고 도와주려고", isCorrect: true },
+            { text: "④ 민재에게 빌려주고 나중에 돈을 받으려고", isCorrect: false, feedback: "어깨를 들썩이며 우는 친구를 걱정하는 따뜻한 마음이에요." }
+          ],
+          explanation: "샤프가 부러져 어깨를 들썩이며 우는 민재를 보고, 지훈이가 말없이 새 샤프를 건넨 것은 친구를 위로하고 배려하는 마음 때문이에요."
+        }
+      },
+      {
+        id: 2,
+        category: "자연과 동물",
+        title: "사건 3. 다람쥐의 바쁜 가을",
+        icon: "🐿️",
+        badgeIcon: "🌰",
+        badgeName: "숲속 관찰 탐정",
+        tokens: [
+          { text: "산속의 ", type: "plain" },
+          { text: "나뭇잎", type: "decoy", decoyMsg: "나뭇잎이 어떤 색으로 변했는지가 계절을 알려주는 단서예요!" },
+          { text: "들이 ", type: "plain" },
+          { text: "빨갛고 노랗게", type: "clue" },
+          { text: " 물들기 시작했습니다. 다람쥐는 볼이 터질 정도로 ", type: "plain" },
+          { text: "도토리", type: "clue" },
+          { text: "를 가득 물고 ", type: "plain" },
+          { text: "바위틈", type: "decoy", decoyMsg: "바위틈 굴속으로 '무엇을' 옮기는지가 핵심 단서예요!" },
+          { text: " 굴속으로 ", type: "plain" },
+          { text: "부지런히", type: "clue" },
+          { text: " 들락날락했습니다. 곧 ", type: "plain" },
+          { text: "차가운 바람", type: "clue" },
+          { text: "이 불어오고 하얀 ", type: "plain" },
+          { text: "세상", type: "decoy", decoyMsg: "차가운 바람과 눈이 오는 계절을 대비하는 단어를 찾아보세요!" },
+          { text: "이 눈으로 덮일 것을 알기 때문입니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "산속 나뭇잎이 ",
+            { blankIdx: 0, answer: "빨갛고 노랗게" },
+            " 물들자, 다람쥐는 ",
+            { blankIdx: 1, answer: "도토리" },
+            "를 물고 굴속으로 ",
+            { blankIdx: 2, answer: "부지런히" },
+            " 옮겼습니다."
+          ],
+          cards: ["빨갛고 노랗게", "도토리", "부지런히", "초록색으로", "게으르게"]
+        },
+        stage3: [
+          {
+            relation: "반의어 (반대말)",
+            question: "다람쥐가 '부지런히' 움직이다에서 '부지런히'의 반대말(반의어)은?",
+            options: ["① 열심히", "② 게으르게", "③ 빠르게", "④ 씩씩하게"],
+            correctIdx: 1,
+            hint: "일하기 싫어하고 꾸물꾸물 미루는 모습을 나타내는 말이에요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "도토리를 굴속에 '저장하다'와 가장 비슷한 뜻을 가진 말은?",
+            options: ["① 모아 두다", "② 버리다", "③ 나누어 주다", "④ 잃어버리다"],
+            correctIdx: 0,
+            hint: "나중에 쓰기 위해 잘 간직해 두는 것을 뜻해요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "곧 불어올 '차가운 바람'에서 '차갑다'의 반대말은 무엇일까요?",
+            options: ["① 시원하다", "② 서늘하다", "③ 따뜻하다", "④ 쌀쌀하다"],
+            correctIdx: 2,
+            hint: "봄날의 햇살이나 난로 곁처럼 온도가 높은 느낌이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(빨갛고 노랗게, 도토리, 부지런히, 차가운 바람)과 어휘(모아 두다)를 연결해 다람쥐의 속마음을 추리해요!",
+          question: "Q. 다람쥐가 도토리를 굴속으로 부지런히 옮기는 진짜 이유는 무엇일까요?",
+          options: [
+            { text: "① 굴속을 도토리 장난감으로 예쁘게 꾸미려고", isCorrect: false, feedback: "도토리는 다람쥐의 소중한 겨울 양식이랍니다!" },
+            { text: "② 추운 겨울 동안 먹을 식량을 미리 저장하려고", isCorrect: true },
+            { text: "③ 다른 동물들이 도토리를 밟고 넘어지게 하려고", isCorrect: false, feedback: "차가운 바람과 눈이 오는 겨울을 대비하는 행동이에요." },
+            { text: "④ 도토리가 너무 무거워서 굴속에 버리려고", isCorrect: false, feedback: "볼이 터질 정도로 부지런히 모으는 이유를 생각해 봐요!" }
+          ],
+          explanation: "단풍이 '빨갛고 노랗게' 물드는 가을에 '도토리'를 모으는 이유는, 곧 '차가운 바람'과 눈이 오는 추운 겨울을 나기 위해 식량을 저장하려는 것이에요."
+        }
+      },
+      {
+        id: 3,
+        category: "관찰과 추리",
+        title: "사건 4. 현관 앞의 젖은 발자국",
+        icon: "🌂",
+        badgeIcon: "👣",
+        badgeName: "날씨 추리 탐정",
+        tokens: [
+          { text: "주말 오후, ", type: "plain" },
+          { text: "거실", type: "decoy", decoyMsg: "거실은 하준이가 책을 읽던 곳이에요. 아빠의 옷차림을 살펴보세요!" },
+          { text: "에서 책을 읽던 하준이는 ", type: "plain" },
+          { text: "현관문", type: "decoy", decoyMsg: "현관문이 열리고 들어온 아빠가 들고 계신 물건을 찾아봐요!" },
+          { text: "이 열리는 소리를 들었습니다. 들어온 아빠의 바지 아랫단은 ", type: "plain" },
+          { text: "흙탕물", type: "clue" },
+          { text: "이 튀어 있었고, 손에는 ", type: "plain" },
+          { text: "접힌 우산", type: "clue" },
+          { text: "이 들려 있었습니다. 아빠는 ", type: "plain" },
+          { text: "묵직한", type: "clue" },
+          { text: " ", type: "plain" },
+          { text: "장바구니", type: "clue" },
+          { text: "를 ", type: "plain" },
+          { text: "식탁", type: "decoy", decoyMsg: "식탁 위에 내려놓은 물건이 어디에 다녀오셨는지 알려줘요!" },
+          { text: "에 내려놓으며 땀을 닦았습니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "아빠의 바지에는 ",
+            { blankIdx: 0, answer: "흙탕물" },
+            "이 튀어 있었고, 한 손에는 ",
+            { blankIdx: 1, answer: "접힌 우산" },
+            ", 다른 손에는 묵직한 ",
+            { blankIdx: 2, answer: "장바구니" },
+            "가 들려 있었습니다."
+          ],
+          cards: ["흙탕물", "접힌 우산", "장바구니", "선글라스", "축구공"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "'묵직한 장바구니'에서 '묵직하다'와 뜻이 가장 비슷한 말은?",
+            options: ["① 제법 무겁다", "② 깃털처럼 가볍다", "③ 텅 비어 있다", "④ 아주 작고 얇다"],
+            correctIdx: 0,
+            hint: "장바구니 안에 식료품이 가득 들어 있어 무게가 느껴지는 상태예요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "'접힌 우산'에서 '접다'의 반대말(반의어)은 무엇일까요?",
+            options: ["① 말다", "② 펴다", "③ 묶다", "④ 감추다"],
+            correctIdx: 1,
+            hint: "비가 올 때 우산을 활짝 여는 동작을 떠올려 보세요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "흙탕물이 튄 바지가 '더럽다'의 반대말은 무엇일까요?",
+            options: ["① 깨끗하다", "② 지저분하다", "③ 눅눅하다", "④ 어둡다"],
+            correctIdx: 0,
+            hint: "빨래를 막 마친 것처럼 티 없이 맑고 산뜻한 말이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(흙탕물, 접힌 우산, 묵직한, 장바구니)을 조합해 바깥 날씨와 아빠의 행선지를 추리해 보세요!",
+          question: "Q. 지문의 단서들을 종합할 때, 지금 바깥 날씨와 아빠가 다녀오신 곳은?",
+          options: [
+            { text: "① 맑은 날씨이고, 놀이터에 다녀오셨다.", isCorrect: false, feedback: "맑은 날이라면 '접힌 우산'과 '흙탕물'이 묻지 않았을 거예요!" },
+            { text: "② 눈이 내리고 있고, 수영장에 다녀오셨다.", isCorrect: false, feedback: "'흙탕물'과 '장바구니' 단서를 다시 연결해 보세요!" },
+            { text: "③ 비가 오거나 방금 그쳤고, 마트(시장)에 다녀오셨다.", isCorrect: true },
+            { text: "④ 바람이 강하게 불고, 회사에 출근하셨다.", isCorrect: false, feedback: "주말 오후에 묵직한 '장바구니'를 들고 들어오셨어요!" }
+          ],
+          explanation: "바지의 '흙탕물'과 '접힌 우산'을 통해 비가 내렸음을 알 수 있고, 묵직한 '장바구니'를 통해 마트나 시장에 다녀오셨음을 추리할 수 있어요!"
+        }
+      },
+      {
+        id: 4,
+        category: "표정과 반어법",
+        title: "사건 5. 축구 경기 후의 대화",
+        icon: "⚽",
+        badgeIcon: "🎭",
+        badgeName: "속마음 통역 탐정",
+        tokens: [
+          { text: "축구 ", type: "plain" },
+          { text: "시합", type: "decoy", decoyMsg: "시합이 끝난 뒤 준호의 자세와 표정이 진짜 단서예요!" },
+          { text: "이 끝난 뒤, 준호는 ", type: "plain" },
+          { text: "고개를 푹 숙인", type: "clue" },
+          { text: " 채 ", type: "plain" },
+          { text: "벤치", type: "decoy", decoyMsg: "벤치에 앉은 준호의 표정과 친구의 말을 살펴볼까요?" },
+          { text: "에 털썩 주저앉았습니다. ", type: "plain" },
+          { text: "운동화", type: "decoy", decoyMsg: "운동화 끈이 풀린 것보다 더 결정적인 표정과 대화가 있어요!" },
+          { text: " 끈도 풀려 있었습니다. 다가온 친구가 '와, 오늘 우리 팀 수비 정말 ", type: "plain" },
+          { text: "철벽", type: "clue" },
+          { text: "이었지?'라고 말하자, 준호는 ", type: "plain" },
+          { text: "쓴웃음", type: "clue" },
+          { text: "을 지으며 ", type: "plain" },
+          { text: "한숨", type: "clue" },
+          { text: "을 내쉬었습니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "시합 후 준호는 ",
+            { blankIdx: 0, answer: "고개를 푹 숙인" },
+            " 채 앉아 있었고, 친구가 수비가 ",
+            { blankIdx: 1, answer: "철벽" },
+            "이었다고 말하자 ",
+            { blankIdx: 2, answer: "한숨" },
+            "을 내쉬었습니다."
+          ],
+          cards: ["고개를 푹 숙인", "철벽", "한숨", "만세를 부른", "환호성"]
+        },
+        stage3: [
+          {
+            relation: "반의어 (문맥상 반대 뜻)",
+            question: "친구가 반어법으로 말한 '철벽 수비(튼튼함)'의 반대 상황은 무엇일까요?",
+            options: ["① 구멍 난 수비(허술함)", "② 단단한 방패", "③ 완벽한 승리", "④ 철로 만든 벽"],
+            correctIdx: 0,
+            hint: "공을 하나도 막지 못하고 숭숭 뚫려버린 허술한 수비를 뜻해요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "'고개를 푹 숙이다'와 비슷한 기분을 나타내는 행동은?",
+            options: ["① 어깨가 축 처지다", "② 가슴을 활짝 펴다", "③ 펄쩍펄쩍 뛰다", "④ 박수를 치다"],
+            correctIdx: 0,
+            hint: "실망하거나 기운이 빠졌을 때 나오는 몸짓이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "경기에서 '패배하다(지다)'의 반대말(반의어)은 무엇일까요?",
+            options: ["① 포기하다", "② 승리하다(이기다)", "③ 실수하다", "④ 양보하다"],
+            correctIdx: 1,
+            hint: "시합에서 상대를 이기고 1등을 차지하는 말이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(고개를 푹 숙인, 철벽, 쓴웃음, 한숨)과 어휘 힌트(어깨가 축 처지다, 구멍 난 수비)로 친구의 반어법을 해석해요!",
+          question: "Q. 친구가 '오늘 우리 팀 수비 정말 철벽이었지?'라고 말한 진짜 뜻은 무엇일까요?",
+          options: [
+            { text: "① 수비를 너무 잘해서 한 골도 먹히지 않았다는 칭찬", isCorrect: false, feedback: "정말 이겼다면 준호가 '고개를 푹 숙인' 채 '한숨'을 쉬지 않았을 거예요!" },
+            { text: "② 수비를 제대로 못 해서 골을 많이 먹혀 졌다는 뜻", isCorrect: true },
+            { text: "③ 축구 골대가 진짜 철로 만들어졌다는 뜻", isCorrect: false, feedback: "속마음과 반대로 말하는 '반어법' 표현이에요!" },
+            { text: "④ 다음 경기에는 수비수를 뽑지 말자는 뜻", isCorrect: false, feedback: "경기에서 져서 아쉬운 마음을 농담처럼 반대로 말한 것이에요." }
+          ],
+          explanation: "'고개를 푹 숙인' 모습과 '한숨'으로 보아 시합에서 졌음을 알 수 있어요. 친구가 말한 '철벽'은 속마음과 반대로 표현하는 반어법이랍니다!"
+        }
+      },
+      {
+        id: 5,
+        category: "속담과 관용어",
+        title: "사건 6. 발표 전날의 밤",
+        icon: "🌙",
+        badgeIcon: "🦉",
+        badgeName: "마음 읽기 마스터",
+        tokens: [
+          { text: "내일은 ", type: "plain" },
+          { text: "전교생", type: "decoy", decoyMsg: "전교생 앞에서 발표한다는 상황은 알지만, 수아의 상태를 보여주는 단어를 찾아봐요!" },
+          { text: " 앞에서 동화 구연 대회가 열리는 날입니다. 수아는 ", type: "plain" },
+          { text: "침대", type: "decoy", decoyMsg: "침대에 누운 뒤 수아의 눈이 어땠는지 찾아보세요!" },
+          { text: "에 누웠지만 ", type: "plain" },
+          { text: "눈이 말똥말똥", type: "clue" },
+          { text: "해서 도무지 ", type: "plain" },
+          { text: "잠이 오지", type: "clue" },
+          { text: " 않았습니다. 무대 위에서 대사를 ", type: "plain" },
+          { text: "까먹을까 봐", type: "clue" },
+          { text: " 걱정되는 생각뿐이라 ", type: "plain" },
+          { text: "이불", type: "decoy", decoyMsg: "이불 속에서 수아가 밤새 어떻게 했는지가 핵심 단서예요!" },
+          { text: " 속에서 밤새도록 ", type: "plain" },
+          { text: "엎치락뒤치락", type: "clue" },
+          { text: "했습니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "수아는 침대에 누웠지만 ",
+            { blankIdx: 0, answer: "눈이 말똥말똥" },
+            "했고, 대사를 ",
+            { blankIdx: 1, answer: "까먹을까 봐" },
+            " 걱정되어 밤새 ",
+            { blankIdx: 2, answer: "엎치락뒤치락" },
+            "했습니다."
+          ],
+          cards: ["눈이 말똥말똥", "까먹을까 봐", "엎치락뒤치락", "코를 드르렁", "쿨쿨 단잠을"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "대사를 '까먹다'와 뜻이 가장 비슷한 표준어 표현은 무엇일까요?",
+            options: ["① 잊어버리다", "② 기억해 내다", "③ 외우다", "④ 받아쓰다"],
+            correctIdx: 0,
+            hint: "머릿속에 있던 내용을 기억하지 못하게 되는 말이에요!"
+          },
+          {
+            relation: "유의어 (비슷한 표현)",
+            question: "이불 속에서 '엎치락뒤치락하다'와 가장 비슷한 모습은?",
+            options: ["① 몸을 이리저리 뒤척이다", "② 차렷 자세로 가만히 눕다", "③ 자리에서 벌떡 일어나다", "④ 깊고 달콤한 잠에 빠지다"],
+            correctIdx: 0,
+            hint: "잠이 오지 않아 왼쪽으로 누웠다 오른쪽으로 누웠다 하는 모습이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "수아처럼 마음이 '긴장되다'의 반대 느낌을 나타내는 말은?",
+            options: ["① 초조하다", "② 두근거리다", "③ 편안하다(안심되다)", "④ 불안하다"],
+            correctIdx: 2,
+            hint: "걱정이 사라지고 마음이 놓이는 기분을 골라보세요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(눈이 말똥말똥, 잠이 오지, 까먹을까 봐, 엎치락뒤치락)과 유의어(잊어버리다, 뒤척이다)로 수아의 상태를 정리해요!",
+          question: "Q. 수아의 현재 상태와 가장 잘 어울리는 관용 표현은 무엇일까요?",
+          options: [
+            { text: "① 낮잠을 너무 많이 자서 - 식은 죽 먹기", isCorrect: false, feedback: "수아는 내일 발표에서 대사를 '까먹을까 봐' 걱정하고 있어요!" },
+            { text: "② 대회가 너무 신나서 - 발 뻗고 자다", isCorrect: false, feedback: "'발 뻗고 자다'는 걱정 없이 편하게 잔다는 뜻이에요!" },
+            { text: "③ 발표 실수가 걱정되어 긴장해서 - 뜬눈으로 밤을 새우다", isCorrect: true },
+            { text: "④ 방이 너무 더워서 - 눈코 뜰 새 없다", isCorrect: false, feedback: "'눈이 말똥말똥'한 채 '엎치락뒤치락'하며 잠을 못 이룬 모습을 떠올려 보세요!" }
+          ],
+          explanation: "발표 실수를 '까먹을까 봐' 긴장한 수아는 '눈이 말똥말똥'한 채 '엎치락뒤치락'하며 잠을 못 잤어요. 이를 '뜬눈으로 밤을 새우다'라고 표현해요!"
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 2. GAME STATE & ARCADE PROGRESSION
+    // =========================================================================
+    let state = {
+      detectiveName: "꼬마 탐정",
+      episodeIdx: 0,
+      stage: 1, // 1: Clue Scan, 2: Memory Blanks, 3: Vocab Vault, 4: Final Boss
+      foundClues: [],
+      blankSelections: [null, null, null], // Filled card words for Stage 2
+      vocabStep: 0, // 0, 1, 2 for Stage 3
+      score: 0,
+      combo: 0,
+      hearts: 3,
+      feverCharges: 0, // From Fever Booster item or 3+ combo
+      tools: {
+        xray: 2,
+        snack: 2,
+        booster: 1
+      },
+      solvedEpisodes: new Set(),
+      chestOpened: false,
+      soundEnabled: true
+    };
+
+    function getRankTitle(score) {
+      if (score >= 4500) return "전설의 행간 마스터 👑";
+      if (score >= 2800) return "명탐정 🕵️‍♂️";
+      if (score >= 1200) return "주니어 탐정 🔎";
+      return "수습 탐정 🐣";
+    }
+
+    function isFeverActive() {
+      return state.combo >= 3 || state.feverCharges > 0;
+    }
+
+    function awardPoints(basePoints) {
+      const multiplier = isFeverActive() ? 2 : 1;
+      const total = basePoints * multiplier;
+      state.score += total;
+      if (state.feverCharges > 0) {
+        state.feverCharges -= 1;
+      }
+      return total;
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO API ARCADE SOUND EFFECTS
+    // =========================================================================
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSound(type, comboLevel = 1) {
+      if (!state.soundEnabled) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.07);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'slot') {
+          // Crisp card snap sound
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(840, now + 0.09);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } else if (type === 'gem') {
+          const pitchBoost = Math.min(comboLevel - 1, 5) * 60;
+          [660 + pitchBoost, 990 + pitchBoost].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.065);
+            gain.gain.setValueAtTime(0.2, now + i * 0.065);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.065 + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.065);
+            osc.stop(now + i * 0.065 + 0.23);
+          });
+        } else if (type === 'unlock') {
+          // Metallic vault lock click + chime
+          [587.33, 880].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.22, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.08 + 0.26);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.28);
+          });
+        } else if (type === 'stageClear') {
+          const notes = [440, 554.37, 659.25, 880];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+            gain.gain.setValueAtTime(0.18, now + idx * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.07 + 0.3);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.07);
+            osc.stop(now + idx * 0.07 + 0.32);
+          });
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+            gain.gain.setValueAtTime(0.22, now + idx * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.1 + 0.4);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.1);
+            osc.stop(now + idx * 0.1 + 0.42);
+          });
+        } else if (type === 'boing') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.2);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('sound-toggle-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (state.soundEnabled) playSound('click');
+    }
+
+    // =========================================================================
+    // 4. UI HUD, STEPPER & FLOATING POPUPS
+    // =========================================================================
+    function spawnFloatingText(x, y, text, colorClass = 'text-amber-500') {
+      const el = document.createElement('div');
+      el.className = `floating-popup ${colorClass}`;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1000);
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-score').textContent = state.score.toLocaleString();
+      document.getElementById('hud-rank').textContent = getRankTitle(state.score);
+
+      // Hearts
+      const fullHearts = '❤️'.repeat(state.hearts);
+      const emptyHearts = '🤍'.repeat(3 - state.hearts);
+      document.getElementById('hud-hearts').textContent = fullHearts + emptyHearts;
+
+      // Fever & Combo Visuals
+      const fever = isFeverActive();
+      const comboBadge = document.getElementById('hud-combo-badge');
+      const feverBadge = document.getElementById('hud-fever-badge');
+
+      if (fever) {
+        document.body.classList.add('fever-active');
+        feverBadge.classList.remove('hidden');
+        comboBadge.classList.add('hidden');
+      } else {
+        document.body.classList.remove('fever-active');
+        feverBadge.classList.add('hidden');
+        if (state.combo >= 2) {
+          comboBadge.textContent = `${state.combo}x COMBO!`;
+          comboBadge.classList.remove('hidden');
+        } else {
+          comboBadge.classList.add('hidden');
+        }
+      }
+
+      // 4-Stage Stepper Pills
+      for (let s = 1; s <= 4; s++) {
+        const pill = document.getElementById(`step-pill-${s}`);
+        if (s < state.stage) {
+          pill.className = 'rounded-xl px-2 py-1 text-center text-[11px] sm:text-xs font-bold border-2 bg-emerald-100 border-emerald-400 text-emerald-900';
+        } else if (s === state.stage) {
+          pill.className = 'rounded-xl px-2 py-1 text-center text-[11px] sm:text-xs font-bold border-2 bg-amber-300 border-amber-500 text-amber-950 scale-105 shadow-sm';
+        } else {
+          pill.className = 'rounded-xl px-2 py-1 text-center text-[11px] sm:text-xs font-bold border-2 bg-slate-100 border-slate-200 text-slate-400';
+        }
+      }
+
+      // Bottom Tool Bag Counters
+      document.getElementById('tool-count-xray').textContent = state.tools.xray;
+      document.getElementById('tool-count-snack').textContent = state.tools.snack;
+      document.getElementById('tool-count-booster').textContent = state.tools.booster;
+
+      document.getElementById('tool-btn-xray').disabled = state.tools.xray <= 0;
+      document.getElementById('tool-btn-snack').disabled = state.tools.snack <= 0 || state.hearts >= 3;
+      document.getElementById('tool-btn-booster').disabled = state.tools.booster <= 0;
+    }
+
+    function setMascotReaction(emoji, message) {
+      const box = document.getElementById('mascot-box');
+      document.getElementById('mascot-emoji').textContent = emoji;
+      document.getElementById('mascot-speech').innerHTML = message;
+      box.classList.remove('animate-pop');
+      void box.offsetWidth;
+      box.classList.add('animate-pop');
+    }
+
+    function loseHeart(customMsg) {
+      state.combo = 0;
+      state.hearts = Math.max(0, state.hearts - 1);
+      if (state.hearts === 0) {
+        state.hearts = 3;
+        setMascotReaction(
+          '🐶💖',
+          '하트가 0개가 되었지만 멍탐정이 <strong>에너지 3개</strong>를 가득 충전해 줬어! 다시 도전하자!'
+        );
+      } else {
+        setMascotReaction('🐶💦', customMsg);
+      }
+      updateHUD();
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & EPISODE INITIALIZATION
+    // =========================================================================
+    function hideAllScreens() {
+      ['screen-start', 'screen-map', 'screen-game', 'screen-certificate'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function updateDetectiveName() {
+      const val = document.getElementById('detective-name-input').value.trim();
+      if (val) state.detectiveName = val;
+    }
+
+    function goHome() {
+      playSound('click');
+      hideAllScreens();
+      document.getElementById('top-bar').classList.add('hidden');
+      document.getElementById('bottom-toolbar').classList.add('hidden');
+      document.getElementById('screen-start').classList.remove('hidden');
+    }
+
+    function showCaseMap() {
+      playSound('click');
+      updateDetectiveName();
+      hideAllScreens();
+      document.getElementById('top-bar').classList.remove('hidden');
+      document.getElementById('stage-stepper-bar').classList.add('hidden');
+      document.getElementById('bottom-toolbar').classList.add('hidden');
+      document.getElementById('screen-map').classList.remove('hidden');
+      document.getElementById('map-solved-count').textContent = state.solvedEpisodes.size;
+
+      const certBtn = document.getElementById('cert-shortcut-btn');
+      if (state.solvedEpisodes.size === EPISODES.length) {
+        certBtn.classList.remove('hidden');
+      } else {
+        certBtn.classList.add('hidden');
+      }
+
+      const grid = document.getElementById('case-grid');
+      grid.innerHTML = '';
+
+      EPISODES.forEach((ep, idx) => {
+        const isSolved = state.solvedEpisodes.has(ep.id);
+        const card = document.createElement('button');
+        card.onclick = () => startEpisode(idx);
+        card.className = `btn-arcade text-left p-5 rounded-2xl border-2 transition-all flex flex-col justify-between ${
+          isSolved
+            ? 'bg-emerald-50 border-emerald-400 hover:bg-emerald-100'
+            : 'bg-amber-50/80 border-amber-300 hover:bg-amber-100'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                isSolved ? 'bg-emerald-200 text-emerald-900' : 'bg-amber-200 text-amber-900'
+              }">
+                ${ep.category}
+              </span>
+              <span class="text-xs font-bold">${isSolved ? '⭐ 4단계 완료' : '🔥 4단계 미션'}</span>
+            </div>
+            <div class="flex items-center gap-2.5 my-2">
+              <span class="text-3xl">${ep.icon}</span>
+              <h3 class="font-title text-lg sm:text-xl text-slate-800 leading-snug">${ep.title}</h3>
+            </div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold ${
+            isSolved ? 'text-emerald-700' : 'text-amber-700'
+          }">
+            <span>${isSolved ? `배지: ${ep.badgeIcon} ${ep.badgeName}` : '터치해서 4단계 출동!'}</span>
+            <span>▶</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      updateHUD();
+    }
+
+    function startEpisode(idx) {
+      playSound('click');
+      updateDetectiveName();
+      state.episodeIdx = idx;
+      state.stage = 1;
+      state.foundClues = [];
+      state.blankSelections = [null, null, null];
+      state.vocabStep = 0;
+      state.hearts = 3;
+      state.chestOpened = false;
+
+      hideAllScreens();
+      document.getElementById('top-bar').classList.remove('hidden');
+      document.getElementById('stage-stepper-bar').classList.remove('hidden');
+      document.getElementById('bottom-toolbar').classList.remove('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+
+      const ep = EPISODES[idx];
+      document.getElementById('case-category-badge').textContent = ep.category;
+      document.getElementById('case-num-badge').textContent = `EPISODE #${idx + 1} / ${EPISODES.length}`;
+      document.getElementById('case-icon').textContent = ep.icon;
+      document.getElementById('case-title').textContent = ep.title;
+
+      enterStage(1);
+    }
+
+    function enterStage(stageNum) {
+      state.stage = stageNum;
+      [1, 2, 3, 4].forEach(s => {
+        const el = document.getElementById(`stage-view-${s}`);
+        if (s === stageNum) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
+      updateHUD();
+
+      if (stageNum === 1) renderStage1();
+      else if (stageNum === 2) renderStage2();
+      else if (stageNum === 3) renderStage3();
+      else if (stageNum === 4) renderStage4();
+    }
+
+    // =========================================================================
+    // 6. STAGE 1: CLUE SCAN (핵심 단어 보석 찾기)
+    // =========================================================================
+    function renderStage1() {
+      const ep = EPISODES[state.episodeIdx];
+      const totalClues = ep.tokens.filter(t => t.type === 'clue').length;
+
+      setMascotReaction(
+        '🐶🔍',
+        `<strong>[1단계]</strong> 점선 단어 중 숨겨진 핵심 단서 <span class="text-amber-600">${totalClues}개</span>를 찾아 눌러봐!`
+      );
+
+      const container = document.getElementById('passage-tokens-container');
+      container.innerHTML = '';
+
+      ep.tokens.forEach((token, idx) => {
+        if (token.type === 'plain') {
+          container.appendChild(document.createTextNode(token.text));
+        } else {
+          const span = document.createElement('span');
+          span.className = 'word-token';
+          span.textContent = token.text;
+          span.dataset.type = token.type;
+          span.onclick = () => handleStage1TokenClick(token, span);
+          container.appendChild(span);
+        }
+      });
+
+      renderStage1Slots();
+    }
+
+    function renderStage1Slots() {
+      const ep = EPISODES[state.episodeIdx];
+      const totalClues = ep.tokens.filter(t => t.type === 'clue').length;
+      document.getElementById('clue-counter-badge').textContent = `${state.foundClues.length} / ${totalClues} 발견`;
+
+      const grid = document.getElementById('clue-slots-grid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < totalClues; i++) {
+        const word = state.foundClues[i];
+        const slot = document.createElement('div');
+        if (word) {
+          slot.className = 'animate-pop bg-gradient-to-br from-amber-100 to-yellow-200 border-2 border-amber-400 rounded-2xl p-2.5 text-center shadow-sm flex items-center justify-center gap-1.5';
+          slot.innerHTML = `<span class="text-base">💎</span><span class="font-title text-base sm:text-lg text-amber-950">${word}</span>`;
+        } else {
+          slot.className = 'bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-2.5 text-center text-slate-400 font-bold text-xs sm:text-sm';
+          slot.textContent = `❓ 단서 #${i + 1}`;
+        }
+        grid.appendChild(slot);
+      }
+    }
+
+    function handleStage1TokenClick(token, element) {
+      const ep = EPISODES[state.episodeIdx];
+      const totalClues = ep.tokens.filter(t => t.type === 'clue').length;
+
+      if (element.classList.contains('found-clue') || element.classList.contains('decoy-used')) return;
+      if (state.foundClues.length >= totalClues) return;
+
+      element.classList.remove('hint-glow');
+      const rect = element.getBoundingClientRect();
+      const px = rect.left + rect.width / 2;
+      const py = rect.top;
+
+      if (token.type === 'clue') {
+        state.combo += 1;
+        const pts = awardPoints(100);
+        state.foundClues.push(token.text);
+
+        playSound('gem', state.combo);
+        element.classList.add('found-clue');
+        spawnFloatingText(px, py, `💎 +${pts}점!`, 'text-amber-500');
+
+        renderStage1Slots();
+        updateHUD();
+
+        const rem = totalClues - state.foundClues.length;
+        if (rem > 0) {
+          setMascotReaction('🐶✨', `좋았어! <strong>'${token.text}'</strong> 확보! 이제 남은 단서 <span class="text-amber-600">${rem}개</span>만 더 찾자!`);
+        } else {
+          playSound('stageClear');
+          setMascotReaction('🥳🎉', '<strong>1단계 클리어!</strong> 이제 2단계 [기억 복원] 빈칸 퍼즐로 이동한다!');
+          setTimeout(() => enterStage(2), 950);
+        }
+      } else {
+        playSound('boing');
+        element.classList.add('decoy-used', 'animate-shake');
+        spawnFloatingText(px, py, '💨 함정 단어!', 'text-rose-500');
+        loseHeart(token.decoyMsg || '그건 평범한 배경 단어예요! 결정적인 단서를 찾아봐요!');
+      }
+    }
+
+    // =========================================================================
+    // 7. STAGE 2: MEMORY RESTORATION (핵심 단어 빈칸 채우기)
+    // =========================================================================
+    function renderStage2() {
+      const ep = EPISODES[state.episodeIdx];
+      state.blankSelections = [null, null, null];
+
+      setMascotReaction(
+        '🐶🧩',
+        '<strong>[2단계]</strong> 아래 단어 카드를 클릭해서 지문의 빈칸 3개를 알맞게 채워봐!'
+      );
+
+      updateStage2UI();
+    }
+
+    function updateStage2UI() {
+      const ep = EPISODES[state.episodeIdx];
+      const container = document.getElementById('blank-passage-container');
+      container.innerHTML = '';
+
+      // Find first empty blank index for active highlight
+      const firstEmptyIdx = state.blankSelections.findIndex(v => v === null);
+
+      ep.stage2.segments.forEach(seg => {
+        if (typeof seg === 'string') {
+          container.appendChild(document.createTextNode(seg));
+        } else {
+          const bIdx = seg.blankIdx;
+          const filledWord = state.blankSelections[bIdx];
+          const slotBtn = document.createElement('button');
+          slotBtn.type = 'button';
+
+          if (filledWord) {
+            slotBtn.className = 'blank-slot filled';
+            slotBtn.textContent = filledWord;
+            slotBtn.title = '클릭하면 카드를 다시 뺄 수 있어요';
+            slotBtn.onclick = () => {
+              playSound('click');
+              state.blankSelections[bIdx] = null;
+              updateStage2UI();
+            };
+          } else {
+            const isTarget = bIdx === firstEmptyIdx;
+            slotBtn.className = `blank-slot empty ${isTarget ? 'active-target' : ''}`;
+            slotBtn.textContent = `[  ?  ]`;
+            slotBtn.onclick = () => {
+              playSound('click');
+              setMascotReaction('🐶💡', '아래 <strong>단어 카드 보관함</strong>에서 빈칸에 들어갈 단어를 눌러봐!');
+            };
+          }
+          container.appendChild(slotBtn);
+        }
+      });
+
+      // Render Shuffled Word Bank Cards (fixed deterministic order per episode)
+      const bankContainer = document.getElementById('word-bank-container');
+      bankContainer.innerHTML = '';
+
+      // Sort cards alphabetically so answer order isn't obvious
+      const sortedCards = [...ep.stage2.cards].sort((a, b) => a.localeCompare(b, 'ko'));
+
+      sortedCards.forEach(word => {
+        const isUsed = state.blankSelections.includes(word);
+        const cardBtn = document.createElement('button');
+        cardBtn.type = 'button';
+        cardBtn.disabled = isUsed;
+        cardBtn.className = `btn-arcade px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl font-title text-base sm:text-xl border-2 transition-all ${
+          isUsed
+            ? 'bg-slate-100 border-slate-200 text-slate-400'
+            : 'bg-amber-100 hover:bg-amber-200 border-amber-400 text-amber-950'
+        }`;
+        cardBtn.textContent = word;
+        cardBtn.onclick = () => {
+          const targetIdx = state.blankSelections.findIndex(v => v === null);
+          if (targetIdx !== -1) {
+            playSound('slot');
+            state.blankSelections[targetIdx] = word;
+            updateStage2UI();
+          }
+        };
+        bankContainer.appendChild(cardBtn);
+      });
+
+      // Enable check button only when all 3 blanks are filled
+      const allFilled = state.blankSelections.every(v => v !== null);
+      document.getElementById('check-blanks-btn').disabled = !allFilled;
+    }
+
+    function resetStage2Blanks() {
+      playSound('click');
+      state.blankSelections = [null, null, null];
+      updateStage2UI();
+    }
+
+    function verifyStage2Blanks() {
+      const ep = EPISODES[state.episodeIdx];
+      const blankSegs = ep.stage2.segments.filter(s => typeof s === 'object');
+      let allCorrect = true;
+
+      blankSegs.forEach(seg => {
+        if (state.blankSelections[seg.blankIdx] !== seg.answer) {
+          allCorrect = false;
+          // Clear only wrong slots so child keeps the right ones!
+          state.blankSelections[seg.blankIdx] = null;
+        }
+      });
+
+      if (allCorrect) {
+        state.combo += 1;
+        const pts = awardPoints(200);
+        playSound('stageClear');
+        updateHUD();
+
+        // Turn blanks green
+        document.querySelectorAll('.blank-slot').forEach(el => {
+          el.className = 'blank-slot verified';
+        });
+
+        setMascotReaction('🐶🌟', `<strong>기억 복원 완벽 성공! (+${pts}점)</strong> 이제 3단계 [어휘 금고]를 열어보자!`);
+        setTimeout(() => enterStage(3), 1000);
+      } else {
+        playSound('boing');
+        updateStage2UI();
+        loseHeart('어라? 빈칸에 맞지 않는 단어가 섞여 있었어! 틀린 빈칸을 비웠으니 다시 끼워보자!');
+      }
+    }
+
+    // =========================================================================
+    // 8. STAGE 3: VOCABULARY VAULT (유의어·반의어 3자리 디지털 금고)
+    // =========================================================================
+    function renderStage3() {
+      state.vocabStep = 0;
+      setMascotReaction(
+        '🐶🔐',
+        '<strong>[3단계]</strong> 비슷한 말(유의어)과 반대말(반의어)을 맞혀 금고 자물쇠 3개를 열자!'
+      );
+      updateStage3VaultUI();
+    }
+
+    function updateStage3VaultUI() {
+      const ep = EPISODES[state.episodeIdx];
+      const qData = ep.stage3[state.vocabStep];
+
+      // Update 3 Lock Icons
+      for (let i = 0; i < 3; i++) {
+        const lockEl = document.getElementById(`vault-lock-${i}`);
+        if (i < state.vocabStep) {
+          lockEl.textContent = '🔓';
+          lockEl.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-xl sm:text-2xl scale-105';
+        } else if (i === state.vocabStep) {
+          lockEl.textContent = '🔒';
+          lockEl.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-xl sm:text-2xl animate-pulse';
+        } else {
+          lockEl.textContent = '🔒';
+          lockEl.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-800 border-2 border-slate-600 flex items-center justify-center text-xl sm:text-2xl opacity-60';
+        }
+      }
+
+      document.getElementById('vocab-type-badge').textContent = qData.relation;
+      document.getElementById('vocab-progress-text').textContent = `자물쇠 ${state.vocabStep + 1} / 3`;
+      document.getElementById('vocab-question-text').textContent = qData.question;
+
+      const optGrid = document.getElementById('vocab-options-grid');
+      optGrid.innerHTML = '';
+
+      qData.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.optIdx = idx;
+        btn.className = 'vocab-opt-btn btn-arcade bg-slate-50 hover:bg-purple-50 border-2 border-slate-200 hover:border-purple-400 text-slate-800 font-bold text-left p-4 rounded-2xl text-sm sm:text-base transition-all';
+        btn.textContent = optText;
+        btn.onclick = () => handleStage3Answer(idx, qData, btn);
+        optGrid.appendChild(btn);
+      });
+    }
+
+    function handleStage3Answer(selectedIdx, qData, btnEl) {
+      const rect = btnEl.getBoundingClientRect();
+      const px = rect.left + rect.width / 2;
+      const py = rect.top;
+
+      if (selectedIdx === qData.correctIdx) {
+        state.combo += 1;
+        const pts = awardPoints(120);
+        playSound('unlock');
+        spawnFloatingText(px, py, `🔓 +${pts}점!`, 'text-purple-600');
+
+        btnEl.className = 'btn-arcade bg-emerald-400 border-2 border-emerald-600 text-emerald-950 font-bold text-left p-4 rounded-2xl text-sm sm:text-base';
+        state.vocabStep += 1;
+        updateHUD();
+
+        if (state.vocabStep < 3) {
+          setMascotReaction('🐶🔑', `찰칵! 자물쇠 해제! 다음 어휘 비밀번호도 풀어보자!`);
+          setTimeout(() => updateStage3VaultUI(), 550);
+        } else {
+          // Unlock final lock visually
+          const lastLock = document.getElementById('vault-lock-2');
+          lastLock.textContent = '🔓';
+          lastLock.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-xl sm:text-2xl scale-110';
+
+          playSound('stageClear');
+          setMascotReaction('🥳🔓', '<strong>어휘 금고 완전 개방!</strong> 드디어 마지막 4단계 [최종 추리] 보스 문제야!');
+          setTimeout(() => enterStage(4), 950);
+        }
+      } else {
+        playSound('boing');
+        btnEl.disabled = true;
+        btnEl.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-800', 'animate-shake');
+        spawnFloatingText(px, py, '❌ 비밀번호 오류!', 'text-rose-500');
+        loseHeart(`힌트: ${qData.hint}`);
+      }
+    }
+
+    // =========================================================================
+    // 9. STAGE 4: FINAL BOSS INFERENCE (최종 속마음·의미 추론)
+    // =========================================================================
+    function renderStage4() {
+      const ep = EPISODES[state.episodeIdx];
+      setMascotReaction(
+        '🐶👑',
+        '<strong>[마지막 4단계!]</strong> 지금까지 모은 단서와 어휘 힌트로 숨겨진 진실을 맞혀봐!'
+      );
+
+      // Summary Pills
+      const pillsEl = document.getElementById('stage4-clue-pills');
+      pillsEl.innerHTML = ep.tokens
+        .filter(t => t.type === 'clue')
+        .map(t => `<span class="bg-amber-200/80 border border-amber-400 text-amber-950 font-bold text-xs px-2.5 py-1 rounded-full">💎 ${t.text}</span>`)
+        .join('');
+
+      document.getElementById('stage4-summary-note').textContent = ep.stage4.summaryNote;
+      document.getElementById('boss-question-text').textContent = ep.stage4.question;
+
+      const optGrid = document.getElementById('boss-options-grid');
+      optGrid.innerHTML = '';
+
+      ep.stage4.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.isCorrect = opt.isCorrect ? '1' : '0';
+        btn.className = 'boss-opt-btn btn-arcade bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-400 text-slate-800 font-bold text-left p-4 rounded-2xl text-sm sm:text-base transition-all';
+        btn.textContent = opt.text;
+        btn.onclick = () => handleStage4Answer(opt, btn);
+        optGrid.appendChild(btn);
+      });
+    }
+
+    function handleStage4Answer(opt, btnEl) {
+      const ep = EPISODES[state.episodeIdx];
+      const rect = btnEl.getBoundingClientRect();
+      const px = rect.left + rect.width / 2;
+      const py = rect.top;
+
+      if (opt.isCorrect) {
+        playSound('fanfare');
+        launchConfetti();
+
+        state.combo += 1;
+        const pts = awardPoints(300);
+        state.solvedEpisodes.add(ep.id);
+        state.chestOpened = false;
+        updateHUD();
+
+        btnEl.className = 'btn-arcade bg-emerald-400 border-2 border-emerald-600 text-emerald-950 font-bold text-left p-4 rounded-2xl text-sm sm:text-base';
+        spawnFloatingText(px, py, `👑 사건 해결! +${pts}점!`, 'text-emerald-600');
+
+        // Open Treasure Chest Modal
+        setTimeout(() => {
+          openEpisodeClearModal();
+        }, 550);
+      } else {
+        playSound('boing');
+        btnEl.disabled = true;
+        btnEl.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-800', 'animate-shake');
+        spawnFloatingText(px, py, '💨 다시 추리해 보자!', 'text-rose-500');
+        loseHeart(opt.feedback);
+      }
+    }
+
+    // =========================================================================
+    // 10. EPISODE CLEAR MODAL & MYSTERY TREASURE CHEST MINI-EVENT
+    // =========================================================================
+    function openEpisodeClearModal() {
+      const ep = EPISODES[state.episodeIdx];
+      document.getElementById('solved-badge-icon').textContent = ep.badgeIcon;
+      document.getElementById('solved-badge-name').textContent = ep.badgeName;
+      document.getElementById('solved-explanation').textContent = ep.stage4.explanation;
+
+      document.getElementById('chest-prompt-title').textContent = '🎁 미스터리 보물상자 1개를 골라 열어보세요!';
+      document.getElementById('chest-prompt-sub').textContent = '보너스 점수(+200점) 또는 탐정 도구가 들어있어요!';
+
+      const chestsGrid = document.getElementById('treasure-chests-grid');
+      chestsGrid.innerHTML = [0, 1, 2].map(i => `
+        <button onclick="openTreasureChest(${i})" class="chest-card btn-arcade bg-gradient-to-b from-amber-200 to-amber-300 border-2 border-amber-500 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center transition-all">
+          <span class="text-3xl sm:text-4xl mb-1">🧰</span>
+          <span class="font-title text-xs sm:text-sm text-amber-950">${i + 1}번 상자</span>
+        </button>
+      `).join('');
+
+      const nextBtn = document.getElementById('next-episode-btn');
+      nextBtn.disabled = true;
+      document.getElementById('next-case-btn-text').textContent = '먼저 보물상자를 열어주세요!';
+
+      document.getElementById('treasure-modal').classList.remove('hidden');
+    }
+
+    function openTreasureChest(chosenIdx) {
+      if (state.chestOpened) return;
+      state.chestOpened = true;
+      playSound('unlock');
+
+      // Possible rewards pool
+      const rewards = [
+        { icon: '🪙', label: '보너스 +200점!', apply: () => { state.score += 200; } },
+        { icon: '🔍', label: '투시 돋보기 +1!', apply: () => { state.tools.xray += 1; } },
+        { icon: '⚡', label: '피버 부스터 +1!', apply: () => { state.tools.booster += 1; } }
+      ];
+
+      // Shuffle rewards randomly
+      const shuffled = rewards.sort(() => Math.random() - 0.5);
+      const wonReward = shuffled[chosenIdx];
+      wonReward.apply();
+      updateHUD();
+
+      const chestsGrid = document.getElementById('treasure-chests-grid');
+      chestsGrid.innerHTML = shuffled.map((r, idx) => {
+        const isChosen = idx === chosenIdx;
+        return `
+          <div class="rounded-2xl p-3 sm:p-4 border-2 flex flex-col items-center justify-center ${
+            isChosen
+              ? 'animate-pop bg-yellow-100 border-amber-500 shadow-md scale-105'
+              : 'bg-slate-100 border-slate-200 opacity-55'
+          }">
+            <span class="text-3xl sm:text-4xl mb-1">${r.icon}</span>
+            <span class="font-title text-xs sm:text-sm ${isChosen ? 'text-amber-900' : 'text-slate-500'}">${r.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('chest-prompt-title').textContent = `🎊 축하합니다! [${wonReward.label}] 당첨!`;
+      document.getElementById('chest-prompt-sub').textContent = '도구 가방에 안전하게 보관되었어요!';
+
+      const nextBtn = document.getElementById('next-episode-btn');
+      nextBtn.disabled = false;
+      const nextText = document.getElementById('next-case-btn-text');
+
+      if (state.solvedEpisodes.size === EPISODES.length) {
+        nextText.textContent = '전설의 행간 탐정 수료증 받기! 🏆';
+      } else if (state.episodeIdx < EPISODES.length - 1) {
+        nextText.textContent = '다음 에피소드로 출동! ➡️';
+      } else {
+        nextText.textContent = '사건 보드로 돌아가기! 🗂️';
+      }
+    }
+
+    function goToNextEpisode() {
+      playSound('click');
+      document.getElementById('treasure-modal').classList.add('hidden');
+
+      if (state.solvedEpisodes.size === EPISODES.length) {
+        showCertificate();
+        return;
+      }
+
+      if (state.episodeIdx < EPISODES.length - 1) {
+        startEpisode(state.episodeIdx + 1);
+      } else {
+        showCaseMap();
+      }
+    }
+
+    // =========================================================================
+    // 11. DETECTIVE TOOL SHOP ITEMS (투시 돋보기 / 에너지 간식 / 피버 부스터)
+    // =========================================================================
+    function useToolXray() {
+      if (state.tools.xray <= 0) return;
+
+      if (state.stage === 1) {
+        const unfound = document.querySelector('.word-token[data-type="clue"]:not(.found-clue)');
+        if (!unfound) return;
+        state.tools.xray -= 1;
+        playSound('click');
+        unfound.classList.add('hint-glow');
+        setMascotReaction('🔍✨', '<strong>[투시 돋보기]</strong> 초록색으로 반짝이는 핵심 단어를 눌러봐!');
+      } else if (state.stage === 2) {
+        const ep = EPISODES[state.episodeIdx];
+        const blankSegs = ep.stage2.segments.filter(s => typeof s === 'object');
+        const targetSeg = blankSegs.find(seg => state.blankSelections[seg.blankIdx] !== seg.answer);
+        if (!targetSeg) return;
+        state.tools.xray -= 1;
+        playSound('slot');
+        state.blankSelections[targetSeg.blankIdx] = targetSeg.answer;
+        updateStage2UI();
+        setMascotReaction('🔍✨', `<strong>[투시 돋보기]</strong> 빈칸에 <strong>'${targetSeg.answer}'</strong> 카드를 자동으로 채워 넣었어!`);
+      } else if (state.stage === 3) {
+        const ep = EPISODES[state.episodeIdx];
+        const qData = ep.stage3[state.vocabStep];
+        const wrongBtns = Array.from(document.querySelectorAll('.vocab-opt-btn'))
+          .filter(b => !b.disabled && Number(b.dataset.optIdx) !== qData.correctIdx);
+        if (wrongBtns.length === 0) return;
+
+        state.tools.xray -= 1;
+        playSound('click');
+        wrongBtns.slice(0, 2).forEach(b => {
+          b.disabled = true;
+          b.classList.add('opacity-35', 'line-through');
+        });
+        setMascotReaction('🔍✨', '<strong>[투시 돋보기]</strong> 어휘 금고의 오답 보기 2개를 지웠어! 남은 보기 중 골라봐!');
+      } else if (state.stage === 4) {
+        const wrongBtns = Array.from(document.querySelectorAll('.boss-opt-btn'))
+          .filter(b => !b.disabled && b.dataset.isCorrect === '0');
+        if (wrongBtns.length === 0) return;
+
+        state.tools.xray -= 1;
+        playSound('click');
+        wrongBtns.slice(0, 2).forEach(b => {
+          b.disabled = true;
+          b.classList.add('opacity-35', 'line-through');
+        });
+        setMascotReaction('🔍✨', '<strong>[투시 돋보기]</strong> 보스 문제의 함정 보기 2개를 지웠어! 이제 정답이 보일 거야!');
+      }
+
+      updateHUD();
+    }
+
+    function useToolSnack() {
+      if (state.tools.snack <= 0 || state.hearts >= 3) return;
+      state.tools.snack -= 1;
+      state.hearts = Math.min(3, state.hearts + 1);
+      playSound('gem', 2);
+      updateHUD();
+      setMascotReaction('🐶🦴', '<strong>[에너지 간식]</strong> 냠냠! 탐정 하트 1개가 뿅 하고 회복되었어!');
+    }
+
+    function useToolBooster() {
+      if (state.tools.booster <= 0) return;
+      state.tools.booster -= 1;
+      state.feverCharges += 2;
+      playSound('stageClear');
+      updateHUD();
+      setMascotReaction('⚡🔥', '<strong>[피버 부스터 발동!]</strong> 다음 2번의 정답 점수가 <strong>2배</strong>로 뻥튀기돼!');
+    }
+
+    // =========================================================================
+    // 12. FINAL CERTIFICATE & RESET
+    // =========================================================================
+    function showCertificate() {
+      playSound('fanfare');
+      launchConfetti();
+      hideAllScreens();
+      document.getElementById('top-bar').classList.add('hidden');
+      document.getElementById('bottom-toolbar').classList.add('hidden');
+      document.body.classList.remove('fever-active');
+      document.getElementById('screen-certificate').classList.remove('hidden');
+
+      document.getElementById('cert-detective-name').textContent = state.detectiveName;
+      document.getElementById('cert-final-score').textContent = state.score.toLocaleString();
+      document.getElementById('cert-final-rank').textContent = getRankTitle(state.score);
+      document.getElementById('cert-score').textContent = state.solvedEpisodes.size;
+
+      const badgesGrid = document.getElementById('cert-badges-grid');
+      badgesGrid.innerHTML = '';
+
+      EPISODES.forEach(ep => {
+        const solved = state.solvedEpisodes.has(ep.id);
+        const item = document.createElement('div');
+        item.className = `p-2.5 rounded-xl border-2 flex flex-col items-center justify-center ${
+          solved ? 'bg-amber-50 border-amber-300 text-slate-800' : 'bg-slate-50 border-slate-200 text-slate-400 opacity-60'
+        }`;
+        item.innerHTML = `
+          <span class="text-2xl sm:text-3xl mb-1">${solved ? ep.badgeIcon : '🔒'}</span>
+          <span class="font-bold text-xs">${ep.badgeName}</span>
+        `;
+        badgesGrid.appendChild(item);
+      });
+    }
+
+    function resetAllProgress() {
+      playSound('click');
+      state.solvedEpisodes.clear();
+      state.score = 0;
+      state.combo = 0;
+      state.feverCharges = 0;
+      state.tools = { xray: 2, snack: 2, booster: 1 };
+      startEpisode(0);
+    }
+
+    // =========================================================================
+    // 13. CONFETTI CELEBRATION ANIMATION
+    // =========================================================================
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiParticles = [];
+    let animationId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#FACC15', '#34D399', '#38BDF8', '#FB7185', '#A78BFA', '#F97316'];
+      confettiParticles = [];
+      for (let i = 0; i < 95; i++) {
+        confettiParticles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height * 0.4 - canvas.height * 0.2,
+          size: Math.random() * 9 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3.5 + 2.5,
+          speedX: (Math.random() - 0.5) * 4,
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 8
+        });
+      }
+      if (!animationId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles.forEach(p => {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.rotation += p.rotSpeed;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter(p => p.y < canvas.height + 20);
+      if (confettiParticles.length > 0) {
+        animationId = requestAnimationFrame(animateConfetti);
+      } else {
+        animationId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+  </script>
+</body>
+</html>
