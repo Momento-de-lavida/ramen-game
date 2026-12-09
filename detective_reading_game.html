@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>행간 탐정단: 4단계 추리 & 어휘 어드벤처!</title>
+  <title>행간 탐정단: 장르별 추리 어드벤처! (16개 에피소드)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Jua & Noto Sans KR -->
@@ -214,6 +214,51 @@
       pointer-events: none;
       z-index: 55;
     }
+
+    /* ================= A4 ONE-PAGE PRINT STYLES ================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        box-shadow: none !important;
+        padding-bottom: 0 !important;
+        color: #0F172A !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #top-bar,
+      #bottom-toolbar,
+      #confetti-canvas,
+      #treasure-modal,
+      .no-print {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+        display: block !important;
+      }
+      #screen-report {
+        display: block !important;
+        box-shadow: none !important;
+        border: 2px solid #94A3B8 !important;
+        border-radius: 12px !important;
+        padding: 14px 18px !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        page-break-inside: avoid;
+      }
+      .print-compact-gap {
+        gap: 8px !important;
+        margin-bottom: 10px !important;
+      }
+      .print-compact-box {
+        padding: 10px 12px !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between pb-24 sm:pb-28">
@@ -291,20 +336,28 @@
         <div class="relative z-10">
           <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 font-bold px-4 py-1.5 rounded-full text-xs sm:text-sm mb-3 border-2 border-amber-300">
             <span>🎮</span>
-            <span>4단계 집중 추리 & 어휘력 마스터 어드벤처</span>
+            <span>4대 글의 장르 & 16개 미스터리 추리 어드벤처</span>
           </div>
 
-          <div class="text-6xl sm:text-7xl mb-2 animate-float">🐶🔎🔐👑</div>
+          <div class="text-6xl sm:text-7xl mb-2 animate-float">🐶🔎📚👑</div>
 
           <h1 class="font-title text-3xl sm:text-5xl text-slate-800 tracking-wide mb-3">
             행간 탐정단:<br class="sm:hidden" />
-            <span class="text-amber-500">4단계 미스터리 추리!</span>
+            <span class="text-amber-500">장르별 추리 어드벤처!</span>
           </h1>
 
           <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-5 leading-relaxed">
-            하나의 지문마다 <strong>4가지 탐정 미션</strong>을 연속으로 돌파하세요!<br />
-            핵심 단어 수집부터 빈칸 복원, 유의어·반의어 금고 해제까지 모두 클리어해 보물상자를 열어보세요!
+            <strong>일상 이야기 · 설명문 · 위인전 · 동화·우화</strong>까지!<br />
+            16개 지문마다 <strong>4단계 탐정 미션</strong>을 돌파하고 각 장르 마스터 배지와 보물상자를 모아보세요!
           </p>
+
+          <!-- 4 Genre Preview Pills -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-5 text-xs sm:text-sm font-bold">
+            <span class="bg-amber-100 text-amber-900 border-2 border-amber-300 px-3 py-1 rounded-full">🏠 일상 이야기 (4편)</span>
+            <span class="bg-sky-100 text-sky-900 border-2 border-sky-300 px-3 py-1 rounded-full">🔬 설명문 (4편)</span>
+            <span class="bg-purple-100 text-purple-900 border-2 border-purple-300 px-3 py-1 rounded-full">📜 위인전 (4편)</span>
+            <span class="bg-emerald-100 text-emerald-900 border-2 border-emerald-300 px-3 py-1 rounded-full">🧚 동화·우화 (4편)</span>
+          </div>
 
           <!-- 4-Stage Visual Roadmap -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 max-w-2xl mx-auto mb-6 text-xs sm:text-sm">
@@ -348,32 +401,36 @@
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <button onclick="startEpisode(0)" class="btn-arcade w-full sm:w-auto bg-amber-400 hover:bg-amber-500 text-amber-950 font-title text-2xl px-8 py-4 rounded-2xl border-2 border-amber-600 flex items-center justify-center gap-2">
               <span>🚀</span>
-              <span>사건 1부터 출동하기!</span>
+              <span>에피소드 1부터 출동!</span>
             </button>
             <button onclick="showCaseMap()" class="btn-arcade w-full sm:w-auto bg-emerald-400 hover:bg-emerald-500 text-emerald-950 font-title text-xl px-6 py-4 rounded-2xl border-2 border-emerald-600 flex items-center justify-center gap-2">
               <span>🗂️</span>
-              <span>에피소드 선택 (6개)</span>
+              <span>장르별 사건 수첩 (16편)</span>
             </button>
           </div>
         </div>
       </section>
 
-      <!-- ================= 2. CASE SELECTION MAP ================= -->
+      <!-- ================= 2. CASE SELECTION MAP (GENRE TABS & 16 EPISODES) ================= -->
       <section id="screen-map" class="hidden animate-pop bg-white rounded-3xl shadow-xl border-4 border-sky-300 p-5 sm:p-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-slate-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b-2 border-slate-100">
           <div>
             <h2 class="font-title text-2xl sm:text-3xl text-slate-800 flex items-center gap-2">
               <span>🗂️</span>
-              <span>탐정 사무소 사건 보드</span>
+              <span>장르별 탐정 사건 수첩</span>
             </h2>
             <p class="text-slate-500 text-xs sm:text-sm mt-1">
-              4단계를 모두 돌파하면 배지와 보물상자를 얻어요! 해결한 사건:
-              <strong id="map-solved-count" class="text-emerald-600">0</strong> / 6
+              원하는 글의 장르를 골라 추리에 도전하세요! 전체 해결:
+              <strong id="map-solved-count" class="text-emerald-600">0</strong> / 16
             </p>
           </div>
           <div class="flex items-center gap-2">
             <button onclick="goHome()" class="btn-arcade bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3.5 py-2 rounded-xl border-2 border-slate-300 text-xs sm:text-sm">
               🏠 처음으로
+            </button>
+            <button onclick="showReport()" class="btn-arcade bg-indigo-500 hover:bg-indigo-600 text-white font-bold px-3.5 py-2 rounded-xl border-2 border-indigo-700 text-xs sm:text-sm flex items-center gap-1">
+              <span>📊</span>
+              <span>결과 리포트 · 인쇄</span>
             </button>
             <button id="cert-shortcut-btn" onclick="showCertificate()" class="hidden btn-arcade bg-yellow-400 hover:bg-yellow-500 text-yellow-950 font-bold px-3.5 py-2 rounded-xl border-2 border-yellow-600 text-xs sm:text-sm flex items-center gap-1">
               <span>🏆</span>
@@ -382,7 +439,17 @@
           </div>
         </div>
 
-        <div id="case-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Genre Category Tabs & Genre Master Badges -->
+        <div id="genre-tabs-bar" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Active Genre Banner -->
+        <div id="genre-banner-box" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="case-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- Populated dynamically -->
         </div>
       </section>
@@ -394,13 +461,13 @@
           <div>
             <div class="flex items-center gap-2 mb-1">
               <span id="case-category-badge" class="bg-amber-100 text-amber-900 font-bold px-2.5 py-0.5 rounded-full text-xs border border-amber-300">
-                가족과 기념일
+                일상 이야기
               </span>
-              <span id="case-num-badge" class="text-xs font-bold text-slate-400">EPISODE #1 / 6</span>
+              <span id="case-num-badge" class="text-xs font-bold text-slate-400">EPISODE #1 / 16</span>
             </div>
             <h2 class="font-title text-2xl sm:text-3xl text-slate-800 flex items-center gap-2">
               <span id="case-icon" class="text-3xl">🍲</span>
-              <span id="case-title">사건 1. 아침 식탁의 비밀</span>
+              <span id="case-title">Ep 1. 아침 식탁의 비밀</span>
             </h2>
           </div>
 
@@ -567,7 +634,7 @@
 
       <!-- ================= 4. EPISODE CLEAR & MYSTERY TREASURE CHEST MODAL ================= -->
       <div id="treasure-modal" class="hidden fixed inset-0 z-40 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="animate-pop bg-white rounded-3xl border-4 border-amber-400 max-w-xl w-full p-6 sm:p-8 text-center shadow-2xl">
+        <div class="animate-pop bg-white rounded-3xl border-4 border-amber-400 max-w-xl w-full p-6 sm:p-8 text-center shadow-2xl max-h-[92vh] overflow-y-auto">
           <div class="inline-block bg-amber-100 text-amber-900 font-bold px-4 py-1 rounded-full text-xs sm:text-sm mb-2 border border-amber-300">
             🎉 4단계 완벽 클리어! 사건 해결 보너스 +300점!
           </div>
@@ -575,14 +642,23 @@
           <div class="flex items-center justify-center gap-3 my-2">
             <span id="solved-badge-icon" class="text-5xl sm:text-6xl animate-float">🎂</span>
             <div class="text-left">
-              <div class="text-xs font-bold text-amber-600">획득한 사건 배지</div>
+              <div class="text-xs font-bold text-amber-600">획득한 에피소드 배지</div>
               <h3 id="solved-badge-name" class="font-title text-2xl sm:text-3xl text-slate-800">
                 생일 축하 탐정
               </h3>
             </div>
           </div>
 
-          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 text-left mb-5">
+          <!-- Genre Master Unlock Banner (Shown when all 4 in a genre are solved) -->
+          <div id="genre-master-unlock-box" class="hidden animate-pop bg-gradient-to-r from-purple-100 via-pink-100 to-amber-100 border-2 border-purple-400 rounded-2xl p-3 mb-3 flex items-center justify-center gap-2.5">
+            <span id="genre-master-icon" class="text-3xl">👑</span>
+            <div class="text-left">
+              <div class="text-[11px] font-bold text-purple-700">장르 완전 정복! 특별 마스터 배지 획득!</div>
+              <div id="genre-master-title" class="font-title text-base sm:text-lg text-purple-950">일상 이야기 마스터</div>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 text-left mb-4">
             <div class="font-bold text-emerald-900 mb-1 flex items-center gap-1.5 text-xs sm:text-sm">
               <span>💡</span>
               <span>탐정 수첩 핵심 해설</span>
@@ -636,27 +712,142 @@
             최종 점수: <span id="cert-final-score" class="font-title text-2xl text-amber-600">0</span>점 (<span id="cert-final-rank">전설의 행간 마스터</span>)
           </p>
 
-          <p class="text-slate-600 text-xs sm:text-sm max-w-lg mx-auto mb-6 leading-relaxed">
-            위 탐정은 6개 에피소드의 <strong>단서 스캔 · 기억 복원 · 어휘 금고 · 최종 추리</strong> 4단계를 모두 돌파하고 글 속에 숨겨진 깊은 의미를 완벽하게 추리하였으므로 이 수료증을 수여합니다!
+          <p class="text-slate-600 text-xs sm:text-sm max-w-lg mx-auto mb-5 leading-relaxed">
+            위 탐정은 <strong>일상 이야기 · 설명문 · 위인전 · 동화·우화</strong> 4대 장르(총 16편)의 4단계 추리 미션을 모두 돌파하고 글의 숨겨진 깊은 의미를 완벽하게 추리하였으므로 이 수료증을 수여합니다!
           </p>
+
+          <!-- 4 Genre Master Medals -->
+          <div class="bg-white rounded-2xl p-4 border-2 border-purple-200 mb-4">
+            <h3 class="font-bold text-purple-900 text-xs sm:text-sm mb-2.5">
+              🎖️ 4대 장르 마스터 메달
+            </h3>
+            <div id="cert-genre-masters-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
 
           <div class="bg-white rounded-2xl p-4 border-2 border-amber-200 mb-6">
             <h3 class="font-bold text-slate-700 text-xs sm:text-sm mb-3">
-              ⭐ 획득한 사건 해결 배지 (<span id="cert-score">6</span> / 6)
+              ⭐ 획득한 에피소드 배지 (<span id="cert-score">16</span> / 16)
             </h3>
-            <div id="cert-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div id="cert-badges-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <!-- Populated dynamically -->
             </div>
           </div>
 
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button onclick="showReport()" class="btn-arcade w-full sm:w-auto bg-indigo-500 hover:bg-indigo-600 text-white font-title text-xl px-7 py-3.5 rounded-2xl border-2 border-indigo-700 flex items-center justify-center gap-2">
+              <span>🖨️</span>
+              <span>수행 결과·해석 리포트 출력</span>
+            </button>
             <button onclick="resetAllProgress()" class="btn-arcade w-full sm:w-auto bg-amber-400 hover:bg-amber-500 text-amber-950 font-title text-xl px-7 py-3.5 rounded-2xl border-2 border-amber-600 flex items-center justify-center gap-2">
               <span>🔄</span>
               <span>처음부터 다시 도전하기</span>
             </button>
             <button onclick="showCaseMap()" class="btn-arcade w-full sm:w-auto bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl border-2 border-sky-300">
-              사건 보드로 돌아가기
+              사건 수첩으로 돌아가기
             </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 6. A4 ONE-PAGE PERFORMANCE REPORT & INTERPRETATION ================= -->
+      <section id="screen-report" class="hidden animate-pop bg-white rounded-3xl shadow-2xl border-4 border-indigo-300 p-5 sm:p-8">
+        <!-- Action Bar (Hidden when printing) -->
+        <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="bg-indigo-100 text-indigo-900 font-bold px-3 py-1 rounded-full text-xs">
+              🖨️ A4 한 장 맞춤 인쇄 지원
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="window.print()" class="btn-arcade bg-indigo-600 hover:bg-indigo-700 text-white font-title text-base sm:text-lg px-5 py-2 rounded-xl border-2 border-indigo-800 flex items-center gap-1.5">
+              <span>🖨️</span>
+              <span>A4 1장으로 인쇄 / PDF 저장</span>
+            </button>
+            <button onclick="showCaseMap()" class="btn-arcade bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3.5 py-2 rounded-xl border-2 border-slate-300 text-xs sm:text-sm">
+              ← 사건 수첩으로
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable Report Header -->
+        <div class="print-compact-gap flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-slate-800 pb-3 mb-4">
+          <div>
+            <div class="text-[11px] font-bold text-indigo-600 tracking-wider uppercase">INFERENTIAL READING ASSESSMENT REPORT</div>
+            <h2 class="font-title text-2xl sm:text-3xl text-slate-900">행간 탐정단: 추론적 읽기 수행 결과 및 해석 보고서</h2>
+          </div>
+          <div class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-700 space-y-0.5 shrink-0">
+            <div><strong>아동(탐정)명:</strong> <span id="rep-name" class="text-indigo-900 font-bold">꼬마 탐정</span></div>
+            <div><strong>평가 일시:</strong> <span id="rep-date">2026년 12월 9일</span></div>
+            <div><strong>달성 등급:</strong> <span id="rep-rank" class="font-bold text-amber-700">수습 탐정</span></div>
+          </div>
+        </div>
+
+        <!-- 1. Summary KPI Cards -->
+        <div class="print-compact-gap grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+          <div class="print-compact-box bg-amber-50 border border-amber-300 rounded-xl p-3 text-center">
+            <div class="text-[11px] font-bold text-amber-800">해결한 에피소드</div>
+            <div class="font-title text-xl sm:text-2xl text-amber-950 mt-0.5"><span id="rep-solved">0</span> / 16편</div>
+          </div>
+          <div class="print-compact-box bg-indigo-50 border border-indigo-300 rounded-xl p-3 text-center">
+            <div class="text-[11px] font-bold text-indigo-800">종합 추리 정확도</div>
+            <div class="font-title text-xl sm:text-2xl text-indigo-950 mt-0.5"><span id="rep-accuracy">0</span>%</div>
+          </div>
+          <div class="print-compact-box bg-emerald-50 border border-emerald-300 rounded-xl p-3 text-center">
+            <div class="text-[11px] font-bold text-emerald-800">총 획득 점수</div>
+            <div class="font-title text-xl sm:text-2xl text-emerald-950 mt-0.5"><span id="rep-score">0</span>점</div>
+          </div>
+          <div class="print-compact-box bg-rose-50 border border-rose-300 rounded-xl p-3 text-center">
+            <div class="text-[11px] font-bold text-rose-800">도구(힌트) 활용</div>
+            <div class="font-title text-xl sm:text-2xl text-rose-950 mt-0.5"><span id="rep-hints">0</span>회 사용</div>
+          </div>
+        </div>
+
+        <!-- 2. 4 Cognitive Reading Areas & 4 Genres Grid -->
+        <div class="print-compact-gap grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <!-- Left: 4 Stage Cognitive Skills -->
+          <div class="print-compact-box bg-slate-50/70 border border-slate-300 rounded-2xl p-3.5">
+            <h3 class="font-bold text-slate-900 text-xs sm:text-sm mb-2.5 flex items-center gap-1.5">
+              <span>🧠</span>
+              <span>1. 읽기 사고력 4대 영역별 수행 분석</span>
+            </h3>
+            <div id="rep-skills-list" class="space-y-2.5 text-xs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Right: 4 Text Genres Performance -->
+          <div class="print-compact-box bg-slate-50/70 border border-slate-300 rounded-2xl p-3.5">
+            <h3 class="font-bold text-slate-900 text-xs sm:text-sm mb-2.5 flex items-center gap-1.5">
+              <span>📚</span>
+              <span>2. 글의 장르별 이해도 및 달성 현황</span>
+            </h3>
+            <div id="rep-genres-list" class="space-y-2.5 text-xs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Automated Educational / Clinical Interpretation -->
+        <div class="print-compact-gap bg-indigo-50/60 border-2 border-indigo-200 rounded-2xl p-3.5 sm:p-4 mb-3">
+          <h3 class="font-bold text-indigo-950 text-xs sm:text-sm mb-2 flex items-center gap-1.5">
+            <span>📋</span>
+            <span>3. 종합 수행 결과 해석 및 맞춤형 지도 가이드</span>
+          </h3>
+          <div id="rep-interpretation-body" class="space-y-2 text-xs sm:text-[13px] text-slate-800 leading-relaxed">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- 4. Episode History Strip & Teacher/Parent Memo Line -->
+        <div class="print-compact-box border border-slate-300 rounded-xl p-3 bg-white text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+            <span class="font-bold text-slate-700">📌 완료한 에피소드 목록:</span>
+            <span id="rep-episode-chips" class="text-slate-600 font-medium">아직 완료한 에피소드가 없습니다.</span>
+          </div>
+          <div class="border-t border-dashed border-slate-300 pt-2 mt-2 flex items-center justify-between text-slate-500">
+            <span>✍️ 지도자(교사·부모님) 관찰 메모: _______________________________________________________</span>
           </div>
         </div>
       </section>
@@ -699,17 +890,60 @@
 
   <script>
     // =========================================================================
-    // 1. 6 EPISODES DATA (각 지문당 4단계 완전 구성: 단서 스캔 -> 기억 복원 -> 어휘 금고 -> 최종 추리)
+    // 1. GENRE METADATA & 16 EPISODES DATA (4장르 x 4편 = 16편)
     // =========================================================================
+    const GENRES = [
+      {
+        id: "일상 이야기",
+        icon: "🏠",
+        masterBadgeIcon: "🏡",
+        masterBadgeName: "일상 추리 마스터",
+        desc: "우리 주변에서 일어나는 따뜻한 행동과 말속의 진짜 마음을 추리해요!",
+        pillBg: "bg-amber-100 border-amber-400 text-amber-950",
+        cardBg: "bg-amber-50/80 border-amber-300 hover:bg-amber-100",
+        badgeBg: "bg-amber-200 text-amber-950"
+      },
+      {
+        id: "설명문",
+        icon: "🔬",
+        masterBadgeIcon: "🔭",
+        masterBadgeName: "과학·자연 탐구 마스터",
+        desc: "동물, 식물, 자연 현상의 특징과 그 속에 숨은 과학적 원리를 파악해요!",
+        pillBg: "bg-sky-100 border-sky-400 text-sky-950",
+        cardBg: "bg-sky-50/80 border-sky-300 hover:bg-sky-100",
+        badgeBg: "bg-sky-200 text-sky-950"
+      },
+      {
+        id: "위인전",
+        icon: "📜",
+        masterBadgeIcon: "🏛️",
+        masterBadgeName: "역사·인물 통찰 마스터",
+        desc: "역사 속 위인들의 발명과 행동 뒤에 담긴 깊은 뜻과 정신을 읽어내요!",
+        pillBg: "bg-purple-100 border-purple-400 text-purple-950",
+        cardBg: "bg-purple-50/80 border-purple-300 hover:bg-purple-100",
+        badgeBg: "bg-purple-200 text-purple-950"
+      },
+      {
+        id: "동화·우화",
+        icon: "🧚",
+        masterBadgeIcon: "📖",
+        masterBadgeName: "지혜·교훈 마스터",
+        desc: "재미있는 이야기 속 인물들의 선택을 통해 삶의 소중한 지혜와 교훈을 찾아요!",
+        pillBg: "bg-emerald-100 border-emerald-400 text-emerald-950",
+        cardBg: "bg-emerald-50/80 border-emerald-300 hover:bg-emerald-100",
+        badgeBg: "bg-emerald-200 text-emerald-950"
+      }
+    ];
+
     const EPISODES = [
+      // ==================== [1] 일상 이야기 (4편) ====================
       {
         id: 0,
-        category: "가족과 기념일",
-        title: "사건 1. 아침 식탁의 비밀",
+        category: "일상 이야기",
+        title: "Ep 1. 아침 식탁의 비밀",
         icon: "🍲",
         badgeIcon: "🎂",
         badgeName: "생일 축하 탐정",
-        // Stage 1: Keyword Scan Tokens
         tokens: [
           { text: "아침에 눈을 뜬 서연이는 ", type: "plain" },
           { text: "부엌", type: "decoy", decoyMsg: "부엌은 음식을 만드는 평범한 장소예요! 식탁 위의 음식을 살펴볼까요?" },
@@ -727,7 +961,6 @@
           { text: "머리", type: "decoy", decoyMsg: "머리를 쓰다듬어 주신 건 다정한 행동이지만, 기념일 힌트는 아니에요!" },
           { text: "를 쓰다듬어 주었습니다.", type: "plain" }
         ],
-        // Stage 2: Memory Restoration (Fill in the Blanks)
         stage2: {
           segments: [
             "식탁 위에는 김이 모락모락 나는 ",
@@ -740,7 +973,6 @@
           ],
           cards: ["미역국", "잡채", "달력", "라면", "시계"]
         },
-        // Stage 3: Vocabulary Vault (3 Synonym/Antonym Puzzles)
         stage3: [
           {
             relation: "유의어 (비슷한 말)",
@@ -764,7 +996,6 @@
             hint: "마음이 아프고 눈물이 날 것 같은 기분을 고르세요!"
           }
         ],
-        // Stage 4: Final Boss Inference
         stage4: {
           summaryNote: "단서 보석(미역국, 잡채, 달력, 빙긋 웃으며)과 유의어(빙그레 미소 짓다)를 종합해 보면 엄마가 특별한 날을 축하해 주고 계세요!",
           question: "Q. 글에 직접 쓰여 있지는 않지만, 오늘은 서연이에게 어떤 날일까요?",
@@ -779,8 +1010,8 @@
       },
       {
         id: 1,
-        category: "학교와 우정",
-        title: "사건 2. 빈 의자와 짝꿍의 필통",
+        category: "일상 이야기",
+        title: "Ep 2. 빈 의자와 짝꿍의 필통",
         icon: "✏️",
         badgeIcon: "🤝",
         badgeName: "따뜻한 우정 탐정",
@@ -790,7 +1021,7 @@
           { text: "가 울리자마자 지훈이는 옆자리 민재의 ", type: "plain" },
           { text: "책상", type: "decoy", decoyMsg: "책상 위에 어떤 일이 일어났는지 더 자세히 찾아볼까요?" },
           { text: "을 바라보았습니다. 민재는 엎드린 채 ", type: "plain" },
-          { text: "어깨를 들썩이고", type: "clue" },
+          { text: "어깨를 들썩이며", type: "clue" },
           { text: " 있었고, ", type: "plain" },
           { text: "바닥", type: "decoy", decoyMsg: "바닥에 떨어진 물건이 무엇인지가 진짜 단서예요!" },
           { text: "에는 ", type: "plain" },
@@ -800,20 +1031,20 @@
           { text: "에서 ", type: "plain" },
           { text: "새 샤프", type: "clue" },
           { text: "를 꺼내 민재의 책상 위에 ", type: "plain" },
-          { text: "살짝", type: "clue" },
-          { text: " 올려놓았습니다.", type: "plain" }
+          { text: "살짝 올려놓았습니다", type: "clue" },
+          { text: ".", type: "plain" }
         ],
         stage2: {
           segments: [
             "민재는 엎드린 채 ",
-            { blankIdx: 0, answer: "어깨를 들썩이고" },
+            { blankIdx: 0, answer: "어깨를 들썩이며" },
             " 있었고, 바닥에는 ",
             { blankIdx: 1, answer: "부러진 샤프심" },
             "이 흩어져 있어 지훈이가 ",
             { blankIdx: 2, answer: "새 샤프" },
             "를 건네주었습니다."
           ],
-          cards: ["어깨를 들썩이고", "부러진 샤프심", "새 샤프", "지우개 가루", "크게 웃으며"]
+          cards: ["어깨를 들썩이며", "부러진 샤프심", "새 샤프", "지우개 가루", "크게 웃으며"]
         },
         stage3: [
           {
@@ -839,12 +1070,12 @@
           }
         ],
         stage4: {
-          summaryNote: "단서 보석(어깨를 들썩이고, 부러진 샤프심, 새 샤프, 살짝)과 어휘 힌트(조용히 남모르게, 배려하다)가 지훈이의 마음을 보여줘요!",
+          summaryNote: "단서 보석(어깨를 들썩이며, 부러진 샤프심, 새 샤프, 살짝 올려놓았습니다)이 지훈이의 따뜻한 마음을 보여줘요!",
           question: "Q. 지훈이가 아무 말 없이 민재 책상에 새 샤프를 올려놓은 진짜 마음은?",
           options: [
             { text: "① 필통이 너무 무거워서 버리려고", isCorrect: false, feedback: "친구 책상 위에 '살짝' 올려놓은 따뜻한 행동을 다시 생각해 봐요!" },
             { text: "② 선생님께 착한 어린이라고 칭찬받으려고", isCorrect: false, feedback: "지훈이는 아무 말 없이 조용히 친구를 도와주었어요." },
-            { text: "③ 속상해서 우는 친구를 위로하고 도와주려고", isCorrect: true },
+            { text: "③ 속상해서 우는 민재를 위로하고 도와주려는 배려", isCorrect: true },
             { text: "④ 민재에게 빌려주고 나중에 돈을 받으려고", isCorrect: false, feedback: "어깨를 들썩이며 우는 친구를 걱정하는 따뜻한 마음이에요." }
           ],
           explanation: "샤프가 부러져 어깨를 들썩이며 우는 민재를 보고, 지훈이가 말없이 새 샤프를 건넨 것은 친구를 위로하고 배려하는 마음 때문이에요."
@@ -852,79 +1083,8 @@
       },
       {
         id: 2,
-        category: "자연과 동물",
-        title: "사건 3. 다람쥐의 바쁜 가을",
-        icon: "🐿️",
-        badgeIcon: "🌰",
-        badgeName: "숲속 관찰 탐정",
-        tokens: [
-          { text: "산속의 ", type: "plain" },
-          { text: "나뭇잎", type: "decoy", decoyMsg: "나뭇잎이 어떤 색으로 변했는지가 계절을 알려주는 단서예요!" },
-          { text: "들이 ", type: "plain" },
-          { text: "빨갛고 노랗게", type: "clue" },
-          { text: " 물들기 시작했습니다. 다람쥐는 볼이 터질 정도로 ", type: "plain" },
-          { text: "도토리", type: "clue" },
-          { text: "를 가득 물고 ", type: "plain" },
-          { text: "바위틈", type: "decoy", decoyMsg: "바위틈 굴속으로 '무엇을' 옮기는지가 핵심 단서예요!" },
-          { text: " 굴속으로 ", type: "plain" },
-          { text: "부지런히", type: "clue" },
-          { text: " 들락날락했습니다. 곧 ", type: "plain" },
-          { text: "차가운 바람", type: "clue" },
-          { text: "이 불어오고 하얀 ", type: "plain" },
-          { text: "세상", type: "decoy", decoyMsg: "차가운 바람과 눈이 오는 계절을 대비하는 단어를 찾아보세요!" },
-          { text: "이 눈으로 덮일 것을 알기 때문입니다.", type: "plain" }
-        ],
-        stage2: {
-          segments: [
-            "산속 나뭇잎이 ",
-            { blankIdx: 0, answer: "빨갛고 노랗게" },
-            " 물들자, 다람쥐는 ",
-            { blankIdx: 1, answer: "도토리" },
-            "를 물고 굴속으로 ",
-            { blankIdx: 2, answer: "부지런히" },
-            " 옮겼습니다."
-          ],
-          cards: ["빨갛고 노랗게", "도토리", "부지런히", "초록색으로", "게으르게"]
-        },
-        stage3: [
-          {
-            relation: "반의어 (반대말)",
-            question: "다람쥐가 '부지런히' 움직이다에서 '부지런히'의 반대말(반의어)은?",
-            options: ["① 열심히", "② 게으르게", "③ 빠르게", "④ 씩씩하게"],
-            correctIdx: 1,
-            hint: "일하기 싫어하고 꾸물꾸물 미루는 모습을 나타내는 말이에요!"
-          },
-          {
-            relation: "유의어 (비슷한 말)",
-            question: "도토리를 굴속에 '저장하다'와 가장 비슷한 뜻을 가진 말은?",
-            options: ["① 모아 두다", "② 버리다", "③ 나누어 주다", "④ 잃어버리다"],
-            correctIdx: 0,
-            hint: "나중에 쓰기 위해 잘 간직해 두는 것을 뜻해요!"
-          },
-          {
-            relation: "반의어 (반대말)",
-            question: "곧 불어올 '차가운 바람'에서 '차갑다'의 반대말은 무엇일까요?",
-            options: ["① 시원하다", "② 서늘하다", "③ 따뜻하다", "④ 쌀쌀하다"],
-            correctIdx: 2,
-            hint: "봄날의 햇살이나 난로 곁처럼 온도가 높은 느낌이에요!"
-          }
-        ],
-        stage4: {
-          summaryNote: "단서 보석(빨갛고 노랗게, 도토리, 부지런히, 차가운 바람)과 어휘(모아 두다)를 연결해 다람쥐의 속마음을 추리해요!",
-          question: "Q. 다람쥐가 도토리를 굴속으로 부지런히 옮기는 진짜 이유는 무엇일까요?",
-          options: [
-            { text: "① 굴속을 도토리 장난감으로 예쁘게 꾸미려고", isCorrect: false, feedback: "도토리는 다람쥐의 소중한 겨울 양식이랍니다!" },
-            { text: "② 추운 겨울 동안 먹을 식량을 미리 저장하려고", isCorrect: true },
-            { text: "③ 다른 동물들이 도토리를 밟고 넘어지게 하려고", isCorrect: false, feedback: "차가운 바람과 눈이 오는 겨울을 대비하는 행동이에요." },
-            { text: "④ 도토리가 너무 무거워서 굴속에 버리려고", isCorrect: false, feedback: "볼이 터질 정도로 부지런히 모으는 이유를 생각해 봐요!" }
-          ],
-          explanation: "단풍이 '빨갛고 노랗게' 물드는 가을에 '도토리'를 모으는 이유는, 곧 '차가운 바람'과 눈이 오는 추운 겨울을 나기 위해 식량을 저장하려는 것이에요."
-        }
-      },
-      {
-        id: 3,
-        category: "관찰과 추리",
-        title: "사건 4. 현관 앞의 젖은 발자국",
+        category: "일상 이야기",
+        title: "Ep 3. 현관 앞의 젖은 발자국",
         icon: "🌂",
         badgeIcon: "👣",
         badgeName: "날씨 추리 탐정",
@@ -935,27 +1095,27 @@
           { text: "현관문", type: "decoy", decoyMsg: "현관문이 열리고 들어온 아빠가 들고 계신 물건을 찾아봐요!" },
           { text: "이 열리는 소리를 들었습니다. 들어온 아빠의 바지 아랫단은 ", type: "plain" },
           { text: "흙탕물", type: "clue" },
-          { text: "이 튀어 있었고, 손에는 ", type: "plain" },
+          { text: "이 튀어 있었고, 손에는 묵직한 ", type: "plain" },
+          { text: "장바구니", type: "clue" },
+          { text: "와 ", type: "plain" },
           { text: "접힌 우산", type: "clue" },
           { text: "이 들려 있었습니다. 아빠는 ", type: "plain" },
-          { text: "묵직한", type: "clue" },
-          { text: " ", type: "plain" },
-          { text: "장바구니", type: "clue" },
-          { text: "를 ", type: "plain" },
-          { text: "식탁", type: "decoy", decoyMsg: "식탁 위에 내려놓은 물건이 어디에 다녀오셨는지 알려줘요!" },
-          { text: "에 내려놓으며 땀을 닦았습니다.", type: "plain" }
+          { text: "식탁", type: "decoy", decoyMsg: "식탁 위에 짐을 내려놓은 뒤 하신 행동을 찾아보세요!" },
+          { text: "에 짐을 내려놓으며 ", type: "plain" },
+          { text: "땀을 닦았습니다", type: "clue" },
+          { text: ".", type: "plain" }
         ],
         stage2: {
           segments: [
             "아빠의 바지에는 ",
             { blankIdx: 0, answer: "흙탕물" },
-            "이 튀어 있었고, 한 손에는 ",
-            { blankIdx: 1, answer: "접힌 우산" },
-            ", 다른 손에는 묵직한 ",
-            { blankIdx: 2, answer: "장바구니" },
-            "가 들려 있었습니다."
+            "이 튀어 있었고, 손에는 묵직한 ",
+            { blankIdx: 1, answer: "장바구니" },
+            "와 ",
+            { blankIdx: 2, answer: "접힌 우산" },
+            "이 들려 있었습니다."
           ],
-          cards: ["흙탕물", "접힌 우산", "장바구니", "선글라스", "축구공"]
+          cards: ["흙탕물", "장바구니", "접힌 우산", "선글라스", "축구공"]
         },
         stage3: [
           {
@@ -981,7 +1141,7 @@
           }
         ],
         stage4: {
-          summaryNote: "단서 보석(흙탕물, 접힌 우산, 묵직한, 장바구니)을 조합해 바깥 날씨와 아빠의 행선지를 추리해 보세요!",
+          summaryNote: "단서 보석(흙탕물, 장바구니, 접힌 우산, 땀을 닦았습니다)을 조합해 바깥 날씨와 아빠의 행선지를 추리해 보세요!",
           question: "Q. 지문의 단서들을 종합할 때, 지금 바깥 날씨와 아빠가 다녀오신 곳은?",
           options: [
             { text: "① 맑은 날씨이고, 놀이터에 다녀오셨다.", isCorrect: false, feedback: "맑은 날이라면 '접힌 우산'과 '흙탕물'이 묻지 않았을 거예요!" },
@@ -993,9 +1153,9 @@
         }
       },
       {
-        id: 4,
-        category: "표정과 반어법",
-        title: "사건 5. 축구 경기 후의 대화",
+        id: 3,
+        category: "일상 이야기",
+        title: "Ep 4. 축구 경기 후의 대화",
         icon: "⚽",
         badgeIcon: "🎭",
         badgeName: "속마음 통역 탐정",
@@ -1003,14 +1163,14 @@
           { text: "축구 ", type: "plain" },
           { text: "시합", type: "decoy", decoyMsg: "시합이 끝난 뒤 준호의 자세와 표정이 진짜 단서예요!" },
           { text: "이 끝난 뒤, 준호는 ", type: "plain" },
-          { text: "고개를 푹 숙인", type: "clue" },
-          { text: " 채 ", type: "plain" },
+          { text: "고개를 푹 숙인 채", type: "clue" },
+          { text: " ", type: "plain" },
           { text: "벤치", type: "decoy", decoyMsg: "벤치에 앉은 준호의 표정과 친구의 말을 살펴볼까요?" },
           { text: "에 털썩 주저앉았습니다. ", type: "plain" },
           { text: "운동화", type: "decoy", decoyMsg: "운동화 끈이 풀린 것보다 더 결정적인 표정과 대화가 있어요!" },
-          { text: " 끈도 풀려 있었습니다. 다가온 친구가 '와, 오늘 우리 팀 수비 정말 ", type: "plain" },
-          { text: "철벽", type: "clue" },
-          { text: "이었지?'라고 말하자, 준호는 ", type: "plain" },
+          { text: " 끈도 풀려 있었습니다. 다가온 친구가 '와, 오늘 우리 팀 ", type: "plain" },
+          { text: "수비 정말 철벽이었지", type: "clue" },
+          { text: "?'라고 말하자, 준호는 ", type: "plain" },
           { text: "쓴웃음", type: "clue" },
           { text: "을 지으며 ", type: "plain" },
           { text: "한숨", type: "clue" },
@@ -1019,14 +1179,14 @@
         stage2: {
           segments: [
             "시합 후 준호는 ",
-            { blankIdx: 0, answer: "고개를 푹 숙인" },
-            " 채 앉아 있었고, 친구가 수비가 ",
-            { blankIdx: 1, answer: "철벽" },
-            "이었다고 말하자 ",
+            { blankIdx: 0, answer: "고개를 푹 숙인 채" },
+            " 앉아 있었고, 친구가 ",
+            { blankIdx: 1, answer: "수비 정말 철벽이었지" },
+            "라고 말하자 ",
             { blankIdx: 2, answer: "한숨" },
             "을 내쉬었습니다."
           ],
-          cards: ["고개를 푹 숙인", "철벽", "한숨", "만세를 부른", "환호성"]
+          cards: ["고개를 푹 숙인 채", "수비 정말 철벽이었지", "한숨", "만세를 부르며", "환호성"]
         },
         stage3: [
           {
@@ -1052,86 +1212,827 @@
           }
         ],
         stage4: {
-          summaryNote: "단서 보석(고개를 푹 숙인, 철벽, 쓴웃음, 한숨)과 어휘 힌트(어깨가 축 처지다, 구멍 난 수비)로 친구의 반어법을 해석해요!",
+          summaryNote: "단서 보석(고개를 푹 숙인 채, 수비 정말 철벽이었지, 쓴웃음, 한숨)으로 친구의 반어법을 해석해요!",
           question: "Q. 친구가 '오늘 우리 팀 수비 정말 철벽이었지?'라고 말한 진짜 뜻은 무엇일까요?",
           options: [
-            { text: "① 수비를 너무 잘해서 한 골도 먹히지 않았다는 칭찬", isCorrect: false, feedback: "정말 이겼다면 준호가 '고개를 푹 숙인' 채 '한숨'을 쉬지 않았을 거예요!" },
-            { text: "② 수비를 제대로 못 해서 골을 많이 먹혀 졌다는 뜻", isCorrect: true },
+            { text: "① 수비를 너무 잘해서 한 골도 먹히지 않았다는 칭찬", isCorrect: false, feedback: "정말 이겼다면 준호가 '고개를 푹 숙인 채' '한숨'을 쉬지 않았을 거예요!" },
+            { text: "② 수비를 제대로 못 해서 골을 많이 먹혀 경기에서 졌다는 뜻", isCorrect: true },
             { text: "③ 축구 골대가 진짜 철로 만들어졌다는 뜻", isCorrect: false, feedback: "속마음과 반대로 말하는 '반어법' 표현이에요!" },
             { text: "④ 다음 경기에는 수비수를 뽑지 말자는 뜻", isCorrect: false, feedback: "경기에서 져서 아쉬운 마음을 농담처럼 반대로 말한 것이에요." }
           ],
-          explanation: "'고개를 푹 숙인' 모습과 '한숨'으로 보아 시합에서 졌음을 알 수 있어요. 친구가 말한 '철벽'은 속마음과 반대로 표현하는 반어법이랍니다!"
+          explanation: "'고개를 푹 숙인 채' 앉아 '한숨'을 쉬는 모습으로 보아 시합에서 졌음을 알 수 있어요. 친구가 말한 '철벽'은 속마음과 반대로 표현하는 반어법이랍니다!"
         }
       },
+
+      // ==================== [2] 설명문 (4편) ====================
       {
-        id: 5,
-        category: "속담과 관용어",
-        title: "사건 6. 발표 전날의 밤",
-        icon: "🌙",
-        badgeIcon: "🦉",
-        badgeName: "마음 읽기 마스터",
+        id: 4,
+        category: "설명문",
+        title: "Ep 5. 다람쥐의 바쁜 가을",
+        icon: "🐿️",
+        badgeIcon: "🌰",
+        badgeName: "숲속 생태 탐정",
         tokens: [
-          { text: "내일은 ", type: "plain" },
-          { text: "전교생", type: "decoy", decoyMsg: "전교생 앞에서 발표한다는 상황은 알지만, 수아의 상태를 보여주는 단어를 찾아봐요!" },
-          { text: " 앞에서 동화 구연 대회가 열리는 날입니다. 수아는 ", type: "plain" },
-          { text: "침대", type: "decoy", decoyMsg: "침대에 누운 뒤 수아의 눈이 어땠는지 찾아보세요!" },
-          { text: "에 누웠지만 ", type: "plain" },
-          { text: "눈이 말똥말똥", type: "clue" },
-          { text: "해서 도무지 ", type: "plain" },
-          { text: "잠이 오지", type: "clue" },
-          { text: " 않았습니다. 무대 위에서 대사를 ", type: "plain" },
-          { text: "까먹을까 봐", type: "clue" },
-          { text: " 걱정되는 생각뿐이라 ", type: "plain" },
-          { text: "이불", type: "decoy", decoyMsg: "이불 속에서 수아가 밤새 어떻게 했는지가 핵심 단서예요!" },
-          { text: " 속에서 밤새도록 ", type: "plain" },
-          { text: "엎치락뒤치락", type: "clue" },
-          { text: "했습니다.", type: "plain" }
+          { text: "산속의 ", type: "plain" },
+          { text: "나뭇잎", type: "decoy", decoyMsg: "나뭇잎이 어떤 색으로 변했는지가 계절을 알려주는 단서예요!" },
+          { text: "들이 ", type: "plain" },
+          { text: "빨갛고 노랗게", type: "clue" },
+          { text: " 물들기 시작했습니다. 다람쥐는 ", type: "plain" },
+          { text: "볼이 터질 정도로", type: "clue" },
+          { text: " 도토리를 가득 물고 ", type: "plain" },
+          { text: "바위틈 굴속", type: "clue" },
+          { text: "으로 부지런히 들락날락했습니다. 곧 ", type: "plain" },
+          { text: "차가운 바람", type: "clue" },
+          { text: "이 불어오고 하얀 ", type: "plain" },
+          { text: "세상", type: "decoy", decoyMsg: "차가운 바람과 눈이 오는 계절을 대비하는 단어를 찾아보세요!" },
+          { text: "이 눈으로 덮일 것을 알기 때문입니다.", type: "plain" }
         ],
         stage2: {
           segments: [
-            "수아는 침대에 누웠지만 ",
-            { blankIdx: 0, answer: "눈이 말똥말똥" },
-            "했고, 대사를 ",
-            { blankIdx: 1, answer: "까먹을까 봐" },
-            " 걱정되어 밤새 ",
-            { blankIdx: 2, answer: "엎치락뒤치락" },
-            "했습니다."
+            "산속 나뭇잎이 ",
+            { blankIdx: 0, answer: "빨갛고 노랗게" },
+            " 물들자, 다람쥐는 ",
+            { blankIdx: 1, answer: "볼이 터질 정도로" },
+            " 도토리를 물고 ",
+            { blankIdx: 2, answer: "바위틈 굴속" },
+            "으로 옮겼습니다."
           ],
-          cards: ["눈이 말똥말똥", "까먹을까 봐", "엎치락뒤치락", "코를 드르렁", "쿨쿨 단잠을"]
+          cards: ["빨갛고 노랗게", "볼이 터질 정도로", "바위틈 굴속", "초록색으로", "나무 꼭대기"]
         },
         stage3: [
           {
             relation: "유의어 (비슷한 말)",
-            question: "대사를 '까먹다'와 뜻이 가장 비슷한 표준어 표현은 무엇일까요?",
-            options: ["① 잊어버리다", "② 기억해 내다", "③ 외우다", "④ 받아쓰다"],
+            question: "도토리를 굴속에 '저장하다'와 가장 비슷한 뜻을 가진 말은?",
+            options: ["① 모아 두다", "② 버리다", "③ 나누어 주다", "④ 잃어버리다"],
             correctIdx: 0,
-            hint: "머릿속에 있던 내용을 기억하지 못하게 되는 말이에요!"
-          },
-          {
-            relation: "유의어 (비슷한 표현)",
-            question: "이불 속에서 '엎치락뒤치락하다'와 가장 비슷한 모습은?",
-            options: ["① 몸을 이리저리 뒤척이다", "② 차렷 자세로 가만히 눕다", "③ 자리에서 벌떡 일어나다", "④ 깊고 달콤한 잠에 빠지다"],
-            correctIdx: 0,
-            hint: "잠이 오지 않아 왼쪽으로 누웠다 오른쪽으로 누웠다 하는 모습이에요!"
+            hint: "나중에 쓰기 위해 잘 간직해 두는 것을 뜻해요!"
           },
           {
             relation: "반의어 (반대말)",
-            question: "수아처럼 마음이 '긴장되다'의 반대 느낌을 나타내는 말은?",
-            options: ["① 초조하다", "② 두근거리다", "③ 편안하다(안심되다)", "④ 불안하다"],
+            question: "다람쥐가 '부지런히' 움직이다에서 '부지런히'의 반대말(반의어)은?",
+            options: ["① 열심히", "② 게으르게", "③ 빠르게", "④ 씩씩하게"],
+            correctIdx: 1,
+            hint: "일하기 싫어하고 꾸물꾸물 미루는 모습을 나타내는 말이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "곧 불어올 '차가운 바람'에서 '차갑다'의 반대말은 무엇일까요?",
+            options: ["① 시원하다", "② 서늘하다", "③ 따뜻하다", "④ 쌀쌀하다"],
             correctIdx: 2,
-            hint: "걱정이 사라지고 마음이 놓이는 기분을 골라보세요!"
+            hint: "봄날의 햇살이나 난로 곁처럼 온도가 높은 느낌이에요!"
           }
         ],
         stage4: {
-          summaryNote: "단서 보석(눈이 말똥말똥, 잠이 오지, 까먹을까 봐, 엎치락뒤치락)과 유의어(잊어버리다, 뒤척이다)로 수아의 상태를 정리해요!",
-          question: "Q. 수아의 현재 상태와 가장 잘 어울리는 관용 표현은 무엇일까요?",
+          summaryNote: "단서 보석(빨갛고 노랗게, 볼이 터질 정도로, 바위틈 굴속, 차가운 바람)을 연결해 다람쥐의 행동을 설명해요!",
+          question: "Q. 다람쥐가 도토리를 바위틈 굴속으로 부지런히 옮기는 까닭은 무엇일까요?",
           options: [
-            { text: "① 낮잠을 너무 많이 자서 - 식은 죽 먹기", isCorrect: false, feedback: "수아는 내일 발표에서 대사를 '까먹을까 봐' 걱정하고 있어요!" },
-            { text: "② 대회가 너무 신나서 - 발 뻗고 자다", isCorrect: false, feedback: "'발 뻗고 자다'는 걱정 없이 편하게 잔다는 뜻이에요!" },
-            { text: "③ 발표 실수가 걱정되어 긴장해서 - 뜬눈으로 밤을 새우다", isCorrect: true },
-            { text: "④ 방이 너무 더워서 - 눈코 뜰 새 없다", isCorrect: false, feedback: "'눈이 말똥말똥'한 채 '엎치락뒤치락'하며 잠을 못 이룬 모습을 떠올려 보세요!" }
+            { text: "① 굴속을 도토리 장난감으로 예쁘게 꾸미려고", isCorrect: false, feedback: "도토리는 다람쥐의 소중한 겨울 양식이랍니다!" },
+            { text: "② 눈이 내리는 추운 겨울을 나기 위해 식량을 미리 저장하려고", isCorrect: true },
+            { text: "③ 다른 동물들이 도토리를 밟고 넘어지게 하려고", isCorrect: false, feedback: "차가운 바람과 눈이 오는 겨울을 대비하는 행동이에요." },
+            { text: "④ 도토리가 너무 무거워서 굴속에 버리려고", isCorrect: false, feedback: "볼이 터질 정도로 부지런히 모으는 이유를 생각해 봐요!" }
           ],
-          explanation: "발표 실수를 '까먹을까 봐' 긴장한 수아는 '눈이 말똥말똥'한 채 '엎치락뒤치락'하며 잠을 못 잤어요. 이를 '뜬눈으로 밤을 새우다'라고 표현해요!"
+          explanation: "단풍이 '빨갛고 노랗게' 물드는 가을에 '바위틈 굴속'으로 도토리를 모으는 이유는, 곧 '차가운 바람'과 눈이 오는 겨울에 먹을 식량을 저장하기 위해서예요."
+        }
+      },
+      {
+        id: 5,
+        category: "설명문",
+        title: "Ep 6. 선인장의 가시 변신",
+        icon: "🌵",
+        badgeIcon: "🏜️",
+        badgeName: "사막 식물 박사",
+        tokens: [
+          { text: "사막은 낮에 무척 뜨겁고 ", type: "plain" },
+          { text: "비가 거의 내리지 않는", type: "clue" },
+          { text: " 메마른 땅입니다. 이곳에 사는 선인장은 넓은 잎 대신 ", type: "plain" },
+          { text: "뾰족한 가시", type: "clue" },
+          { text: "를 가지고 있습니다. 넓은 ", type: "plain" },
+          { text: "잎", type: "decoy", decoyMsg: "넓은 잎을 가지고 있으면 어떤 일이 일어나는지가 핵심 단서예요!" },
+          { text: "을 통해 물이 빠져나가는 ", type: "plain" },
+          { text: "수분 증발", type: "clue" },
+          { text: "을 막기 위해서입니다. 대신 선인장은 ", type: "plain" },
+          { text: "두꺼운 줄기", type: "clue" },
+          { text: " 속에 많은 ", type: "plain" },
+          { text: "물", type: "decoy", decoyMsg: "물을 어디에 저장하는지가 바로 단서랍니다!" },
+          { text: "을 저장해 두고 살아갑니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "선인장은 ",
+            { blankIdx: 0, answer: "수분 증발" },
+            "을 막기 위해 잎이 ",
+            { blankIdx: 1, answer: "뾰족한 가시" },
+            "로 변했고, ",
+            { blankIdx: 2, answer: "두꺼운 줄기" },
+            " 속에 물을 저장합니다."
+          ],
+          cards: ["수분 증발", "뾰족한 가시", "두꺼운 줄기", "커다란 꽃잎", "얇은 뿌리"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "'메마른 땅'에서 '메마르다'와 뜻이 가장 비슷한 말은?",
+            options: ["① 물기가 없이 건조하다", "② 물이 넘쳐 축축하다", "③ 기름지고 촉촉하다", "④ 꽁꽁 얼어붙다"],
+            correctIdx: 0,
+            hint: "비가 오지 않아 땅이 바짝 말라 있는 상태예요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "'두꺼운 줄기'에서 '두껍다'의 반대말(반의어)은 무엇일까요?",
+            options: ["① 굵다", "② 얇다", "③ 넓다", "④ 길다"],
+            correctIdx: 1,
+            hint: "종이처럼 두께가 작고 가느다란 느낌의 말이에요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "선인장이 사막 환경에 '적응하다'와 비슷한 뜻의 말은?",
+            options: ["① 환경에 알맞게 변하다", "② 환경에서 도망치다", "③ 환경을 파괴하다", "④ 환경을 거부하다"],
+            correctIdx: 0,
+            hint: "주변 조건에 맞추어 살아갈 수 있도록 길들여지는 것이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(비가 거의 내리지 않는, 뾰족한 가시, 수분 증발, 두꺼운 줄기)을 종합해 선인장의 비밀을 추리해요!",
+          question: "Q. 선인장의 잎이 넓은 잎 대신 뾰족한 가시로 변한 가장 큰 이유는 무엇일까요?",
+          options: [
+            { text: "① 사막에 내리는 많은 비를 빠르게 튕겨 내려고", isCorrect: false, feedback: "사막은 '비가 거의 내리지 않는' 곳이에요!" },
+            { text: "② 건조한 사막에서 몸속 물이 날아가는 것을 줄이고 살아남으려고", isCorrect: true },
+            { text: "③ 다른 식물들보다 키가 더 크게 자라려고", isCorrect: false, feedback: "가시로 변한 이유인 '수분 증발' 단서를 다시 생각해 보세요!" },
+            { text: "④ 바람을 타고 하늘 높이 날아가려고", isCorrect: false, feedback: "두꺼운 줄기에 물을 저장하는 선인장의 생존 전략이에요!" }
+          ],
+          explanation: "'비가 거의 내리지 않는' 사막에서 넓은 잎을 가지면 '수분 증발'이 심해지기 때문에, 선인장은 잎을 '뾰족한 가시'로 바꾸고 '두꺼운 줄기'에 물을 저장하며 적응했어요."
+        }
+      },
+      {
+        id: 6,
+        category: "설명문",
+        title: "Ep 7. 갯벌의 청소부 농게",
+        icon: "🦀",
+        badgeIcon: "🌊",
+        badgeName: "갯벌 수호 탐정",
+        tokens: [
+          { text: "바닷물이 빠진 갯벌에는 커다란 ", type: "plain" },
+          { text: "집게발", type: "clue" },
+          { text: "을 가진 농게가 살고 있습니다. 농게는 ", type: "plain" },
+          { text: "진흙 속 구멍", type: "clue" },
+          { text: "을 깊이 파고 드나들며 갯벌 바닥에 쌓인 ", type: "plain" },
+          { text: "유기물 찌꺼기", type: "clue" },
+          { text: "를 먹어 치웁니다. 또한 농게가 파 놓은 ", type: "plain" },
+          { text: "구멍", type: "decoy", decoyMsg: "구멍을 통해 갯벌 속에 무엇이 들어가는지가 핵심 단서예요!" },
+          { text: "을 통해 갯벌 깊은 곳까지 ", type: "plain" },
+          { text: "산소 공급", type: "clue" },
+          { text: "이 원활하게 이루어집니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "농게는 ",
+            { blankIdx: 0, answer: "진흙 속 구멍" },
+            "을 파고 갯벌의 ",
+            { blankIdx: 1, answer: "유기물 찌꺼기" },
+            "를 먹으며, 깊은 땅속까지 ",
+            { blankIdx: 2, answer: "산소 공급" },
+            "을 돕습니다."
+          ],
+          cards: ["진흙 속 구멍", "유기물 찌꺼기", "산소 공급", "플라스틱 쓰레기", "햇빛 차단"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "산소 공급이 '원활하다'에서 '원활하다'와 뜻이 가장 비슷한 말은?",
+            options: ["① 막힘없이 순조롭다", "② 꽉 막혀 답답하다", "③ 아주 느리고 어렵다", "④ 위험하고 거칠다"],
+            correctIdx: 0,
+            hint: "구멍이 뚫려 있어 공기가 술술 잘 통하는 모습이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "갯벌을 '깨끗하게 정화하다'의 반대 뜻을 나타내는 말은?",
+            options: ["① 맑게 하다", "② 오염시키다(더럽히다)", "③ 청소하다", "④ 보호하다"],
+            correctIdx: 1,
+            hint: "찌꺼기나 나쁜 물질이 쌓여 지저분해지는 것을 말해요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "바닷물이 '빠지다(썰물)'와 비슷한 뜻을 가진 표현은?",
+            options: ["① 물러나다(줄어들다)", "② 밀려오다", "③ 넘쳐흐르다", "④ 솟구치다"],
+            correctIdx: 0,
+            hint: "바닷물이 바다 쪽으로 뒤로 물러나 갯벌이 드러나는 모습이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(집게발, 진흙 속 구멍, 유기물 찌꺼기, 산소 공급)을 종합해 농게가 갯벌에서 하는 일을 추리해요!",
+          question: "Q. 글쓴이가 농게를 '갯벌의 청소부'라고 부르는 까닭으로 가장 알맞은 것은?",
+          options: [
+            { text: "① 커다란 집게발로 다른 물고기들을 모두 쫓아내기 때문에", isCorrect: false, feedback: "농게는 다른 생물과 함께 갯벌을 건강하게 만드는 역할을 해요!" },
+            { text: "② 찌꺼기를 먹어 갯벌을 깨끗이 하고 구멍을 파서 갯벌이 숨 쉬게 돕기 때문에", isCorrect: true },
+            { text: "③ 바닷물을 모두 마셔서 갯벌을 마른 땅으로 만들기 때문에", isCorrect: false, feedback: "농게는 찌꺼기를 청소하고 '산소 공급'을 도와주어요!" },
+            { text: "④ 진흙으로 높은 성을 쌓아 파도를 막아주기 때문에", isCorrect: false, feedback: "'유기물 찌꺼기'와 '산소 공급' 단서를 다시 연결해 보세요!" }
+          ],
+          explanation: "농게는 '유기물 찌꺼기'를 먹어 치워 오염을 막고, '진흙 속 구멍'을 파서 '산소 공급'을 도와 갯벌 생태계를 건강하게 지키는 청소부 역할을 해요."
+        }
+      },
+      {
+        id: 7,
+        category: "설명문",
+        title: "Ep 8. 밤하늘의 길잡이 북극성",
+        icon: "🧭",
+        badgeIcon: "⭐",
+        badgeName: "별자리 항해 탐정",
+        tokens: [
+          { text: "밤하늘의 ", type: "plain" },
+          { text: "작은곰자리", type: "clue" },
+          { text: " 꼬리 끝에 빛나는 북극성은 지구의 자전축과 거의 일직선에 놓여 있습니다. 그래서 밤새 다른 ", type: "plain" },
+          { text: "별", type: "decoy", decoyMsg: "다른 별들은 움직이지만 북극성은 어떤 특징이 있는지가 핵심 단서예요!" },
+          { text: "들이 움직여도 북극성은 ", type: "plain" },
+          { text: "방향이 바뀌지 않고", type: "clue" },
+          { text: " 늘 정북쪽 자리에 떠 있습니다. ", type: "plain" },
+          { text: "나침반이 없던 시절", type: "clue" },
+          { text: ", 북극성은 ", type: "plain" },
+          { text: "밤바다 항해", type: "clue" },
+          { text: "를 하는 ", type: "plain" },
+          { text: "뱃사람", type: "decoy", decoyMsg: "뱃사람들이 북극성을 보고 무엇을 했는지 단서를 연결해 보세요!" },
+          { text: "들에게 소중한 길잡이가 되어 주었습니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "북극성은 늘 ",
+            { blankIdx: 0, answer: "방향이 바뀌지 않고" },
+            " 북쪽에 떠 있어서, ",
+            { blankIdx: 1, answer: "나침반이 없던 시절" },
+            "에 ",
+            { blankIdx: 2, answer: "밤바다 항해" },
+            "의 길잡이가 되었습니다."
+          ],
+          cards: ["방향이 바뀌지 않고", "나침반이 없던 시절", "밤바다 항해", "낮에 구름이 낄 때", "위치가 계속 변해서"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "'소중한 길잡이'에서 '길잡이'와 뜻이 가장 비슷한 말은?",
+            options: ["① 안내자(이정표)", "② 방해꾼", "③ 구경꾼", "④ 도망자"],
+            correctIdx: 0,
+            hint: "길을 잃지 않도록 올바른 방향을 알려주는 존재를 말해요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "방향이 '바뀌다'의 반대 뜻을 나타내는 말은 무엇일까요?",
+            options: ["① 변하다", "② 고정되다(변함없다)", "③ 움직이다", "④ 흔들리다"],
+            correctIdx: 1,
+            hint: "한자리에 딱 머물러 달라지지 않는 상태를 뜻해요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "배를 타고 바다를 건너는 '항해하다'와 비슷한 표현은?",
+            options: ["① 뱃길로 나아가다", "② 산길을 걸어가다", "③ 하늘을 날아가다", "④ 땅속을 파고들다"],
+            correctIdx: 0,
+            hint: "배를 몰고 바다 위를 여행하는 말이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(작은곰자리, 방향이 바뀌지 않고, 나침반이 없던 시절, 밤바다 항해)으로 북극성의 역할을 추리해요!",
+          question: "Q. 옛날 여행자와 뱃사람들이 북극성을 보고 길을 찾을 수 있었던 핵심 까닭은?",
+          options: [
+            { text: "① 밤하늘의 모든 별 중에서 크기가 가장 거대하고 뜨겁기 때문에", isCorrect: false, feedback: "크기보다 더 중요한 특징인 '위치와 방향' 단서를 떠올려 보세요!" },
+            { text: "② 시간이 지나도 위치가 변하지 않고 항상 북쪽 방향을 알려주기 때문에", isCorrect: true },
+            { text: "③ 낮에도 태양보다 훨씬 밝게 빛나서 구름을 뚫고 보이기 때문에", isCorrect: false, feedback: "북극성은 '밤하늘'과 '밤바다 항해'에서 길잡이가 되어 주었어요!" },
+            { text: "④ 뱃사람들이 부르는 노래 소리에 맞춰 움직이기 때문에", isCorrect: false, feedback: "'방향이 바뀌지 않고' 늘 정북쪽에 떠 있는 과학적 원리 때문이에요!" }
+          ],
+          explanation: "북극성은 자전축과 일직선에 있어 밤새 '방향이 바뀌지 않고' 늘 정북쪽에 떠 있으므로, '나침반이 없던 시절'에도 뱃사람들이 정확한 방향을 찾을 수 있었어요."
+        }
+      },
+
+      // ==================== [3] 위인전 (4편) ====================
+      {
+        id: 8,
+        category: "위인전",
+        title: "Ep 9. 세종대왕과 백성을 위한 글자",
+        icon: "👑",
+        badgeIcon: "✍️",
+        badgeName: "훈민정음 수호 탐정",
+        tokens: [
+          { text: "조선 시대에는 우리말을 적을 글자가 없어 ", type: "plain" },
+          { text: "어려운 한자", type: "clue" },
+          { text: "를 빌려 썼습니다. 글을 모르는 백성들은 ", type: "plain" },
+          { text: "억울한 일", type: "clue" },
+          { text: "을 당해도 자신의 생각을 글로 적지 못해 큰 고통을 겪었습니다. 이를 안타깝게 여긴 세종대왕은 ", type: "plain" },
+          { text: "누구나 쉽게", type: "clue" },
+          { text: " 배우고 쓸 수 있는 새 글자인 ", type: "plain" },
+          { text: "훈민정음", type: "clue" },
+          { text: "을 창제하여 ", type: "plain" },
+          { text: "백성", type: "decoy", decoyMsg: "백성들을 위해 만든 새 글자의 이름과 특징이 핵심 단서예요!" },
+          { text: "들에게 널리 펴냈습니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "백성들이 ",
+            { blankIdx: 0, answer: "어려운 한자" },
+            " 때문에 ",
+            { blankIdx: 1, answer: "억울한 일" },
+            "을 겪자, 세종대왕은 누구나 쉽게 배우는 ",
+            { blankIdx: 2, answer: "훈민정음" },
+            "을 만드셨습니다."
+          ],
+          cards: ["어려운 한자", "억울한 일", "훈민정음", "복잡한 그림", "즐거운 놀이"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "새 글자를 '창제하다'에서 '창제하다'와 뜻이 가장 비슷한 말은?",
+            options: ["① 처음으로 만들어 내다", "② 남의 것을 베끼다", "③ 몰래 감추어 두다", "④ 오래된 것을 부수다"],
+            correctIdx: 0,
+            hint: "세상에 없던 새로운 제도나 글자를 독창적으로 만드는 말이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "'어려운 한자'와 '쉽게 배우다'에서 '어렵다'의 반대말은 무엇일까요?",
+            options: ["① 복잡하다", "② 쉽다", "③ 까다롭다", "④ 힘들다"],
+            correctIdx: 1,
+            hint: "힘들이지 않고 금방 익힐 수 있다는 뜻의 말이에요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "세종대왕처럼 백성을 아끼고 사랑하는 마음을 뜻하는 사자성어는?",
+            options: ["① 애민 정신(백성을 사랑함)", "② 우유부단(결정을 못 함)", "③ 일석이조(한 번에 두 가지 이득)", "④ 금상첨화(좋은 일에 더 좋은 일)"],
+            correctIdx: 0,
+            hint: "'사랑할 애(愛)'에 '백성 민(民)' 자를 쓰는 말이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(어려운 한자, 억울한 일, 누구나 쉽게, 훈민정음)과 애민 정신을 연결해 세종대왕의 깊은 뜻을 추리해요!",
+          question: "Q. 세종대왕께서 신하들의 반대에도 훈민정음을 창제하신 가장 깊은 뜻은 무엇일까요?",
+          options: [
+            { text: "① 이웃 나라에 조선의 한자 실력을 자랑하기 위해서", isCorrect: false, feedback: "한자가 너무 어려워서 고통받는 백성들을 생각하셨어요!" },
+            { text: "② 글을 몰라 억울함을 겪는 백성들을 사랑하여 누구나 쉽게 뜻을 펼치게 하려고", isCorrect: true },
+            { text: "③ 궁궐 안의 신하들끼리만 비밀 암호로 편지를 주고받으려고", isCorrect: false, feedback: "'누구나 쉽게' 배우고 쓸 수 있도록 널리 펴내셨어요!" },
+            { text: "④ 한자 책을 모두 불태워 없애 버리기 위해서", isCorrect: false, feedback: "백성들이 자신의 생각을 자유롭게 표현할 수 있게 돕는 애민 정신이에요!" }
+          ],
+          explanation: "'어려운 한자'를 몰라 '억울한 일'을 당하는 백성들을 불쌍히 여겨 '누구나 쉽게' 익힐 수 있는 '훈민정음'을 만드신 것은 깊은 백성 사랑(애민 정신) 때문이에요."
+        }
+      },
+      {
+        id: 9,
+        category: "위인전",
+        title: "Ep 10. 장영실의 물시계 자격루",
+        icon: "⏳",
+        badgeIcon: "⚙️",
+        badgeName: "조선 과학 탐정",
+        tokens: [
+          { text: "옛날에는 해시계로 시간을 재었기 때문에 흐린 날이나 밤에는 시간을 알기 어려웠습니다. 장영실은 ", type: "plain" },
+          { text: "밤낮을 가리지 않고", type: "clue" },
+          { text: " 정확한 시간을 알려주는 물시계 자격루를 만들었습니다. 물이 일정하게 차오르면 ", type: "plain" },
+          { text: "종과 북이 저절로", type: "clue" },
+          { text: " 울려 ", type: "plain" },
+          { text: "시간을 알리는", type: "clue" },
+          { text: " 장치 덕분에 ", type: "plain" },
+          { text: "백성들의 농사", type: "clue" },
+          { text: "와 생활이 훨씬 ", type: "plain" },
+          { text: "편리", type: "decoy", decoyMsg: "편리해진 이유를 설명하는 구체적인 단서 4개를 먼저 찾아보세요!" },
+          { text: "해졌습니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "자격루는 ",
+            { blankIdx: 0, answer: "밤낮을 가리지 않고" },
+            " 물이 차오르면 ",
+            { blankIdx: 1, answer: "종과 북이 저절로" },
+            " 울려 ",
+            { blankIdx: 2, answer: "백성들의 농사" },
+            "에 큰 도움을 주었습니다."
+          ],
+          cards: ["밤낮을 가리지 않고", "종과 북이 저절로", "백성들의 농사", "햇빛이 비칠 때만", "사람이 직접 쳐서"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "'종과 북이 저절로 울리다'에서 '저절로'와 뜻이 가장 비슷한 말은?",
+            options: ["① 스스로(자동으로)", "② 억지로", "③ 일부러", "④ 겨우겨우"],
+            correctIdx: 0,
+            hint: "사람이 일일이 손대지 않아도 기계의 원리로 움직이는 모습이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "생활이 '편리해지다'에서 '편리하다'의 반대말(반의어)은 무엇일까요?",
+            options: ["① 간편하다", "② 불편하다", "③ 훌륭하다", "④ 정확하다"],
+            correctIdx: 1,
+            hint: "쓰기에 거북하고 힘들어서 애를 먹는 상태를 말해요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "장영실이 새 기구를 '발명하다'와 가장 비슷한 뜻을 가진 말은?",
+            options: ["① 새로 고안해 만들다", "② 땅속에서 캐내다", "③ 외국에서 사 오다", "④ 그림으로 그려 놓다"],
+            correctIdx: 0,
+            hint: "과학 원리를 연구해 전에 없던 물건을 처음으로 만들어 내는 말이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(밤낮을 가리지 않고, 종과 북이 저절로, 시간을 알리는, 백성들의 농사)으로 자격루 발명 이유를 추리해요!",
+          question: "Q. 장영실이 해시계 대신 자동으로 소리가 나는 물시계 '자격루'를 발명한 까닭은?",
+          options: [
+            { text: "① 궁궐 잔치에서 신나는 음악을 연주하기 위해서", isCorrect: false, feedback: "종과 북 소리는 음악이 아니라 '정확한 시간'을 알려주는 신호예요!" },
+            { text: "② 날씨나 밤낮에 상관없이 백성들이 정확한 시간을 알아 농사와 생활에 쓰도록 하려고", isCorrect: true },
+            { text: "③ 해시계를 만드는 돌이 조선에 하나도 남아 있지 않아서", isCorrect: false, feedback: "해시계는 '흐린 날이나 밤'에 볼 수 없다는 한계가 있었어요!" },
+            { text: "④ 시계 지키는 사람이 낮잠을 자도 모르도록 숨기려고", isCorrect: false, feedback: "사람이 실수하지 않고 백성들에게 정확한 시간을 알려주기 위한 과학 발명품이에요!" }
+          ],
+          explanation: "해시계는 밤이나 흐린 날에 쓸 수 없었기 때문에, 장영실은 '밤낮을 가리지 않고' '종과 북이 저절로' 울려 '백성들의 농사'와 생활을 돕는 자동 물시계 자격루를 발명했어요."
+        }
+      },
+      {
+        id: 10,
+        category: "위인전",
+        title: "Ep 11. 이순신 장군과 거북선",
+        icon: "🐢",
+        badgeIcon: "⚓",
+        badgeName: "해전 전략 탐정",
+        tokens: [
+          { text: "임진왜란 당시 왜군은 배에 뛰어올라 칼싸움을 벌이는 전술을 즐겨 썼습니다. 이순신 장군은 배 위에 ", type: "plain" },
+          { text: "쇠못을 박은 덮개", type: "clue" },
+          { text: "를 씌워 ", type: "plain" },
+          { text: "적병이 뛰어오르지 못하게", type: "clue" },
+          { text: " 거북선을 만들었습니다. 또한 ", type: "plain" },
+          { text: "용머리 연기", type: "clue" },
+          { text: "를 내뿜으며 적진 속으로 ", type: "plain" },
+          { text: "앞장서서 돌진", type: "clue" },
+          { text: "하여 아군 ", type: "plain" },
+          { text: "함대", type: "decoy", decoyMsg: "아군 함대를 어떻게 지켰는지 배의 구조를 알려주는 단서를 찾아보세요!" },
+          { text: "를 승리로 이끌었습니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "거북선은 배 위에 ",
+            { blankIdx: 0, answer: "쇠못을 박은 덮개" },
+            "를 씌워 ",
+            { blankIdx: 1, answer: "적병이 뛰어오르지 못하게" },
+            " 막았고, ",
+            { blankIdx: 2, answer: "용머리 연기" },
+            "를 뿜으며 돌진했습니다."
+          ],
+          cards: ["쇠못을 박은 덮개", "적병이 뛰어오르지 못하게", "용머리 연기", "화려한 비단 돛", "뒤로 몰래 숨으며"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "적진 속으로 '앞장서서 돌진하다'에서 '돌진하다'와 비슷한 말은?",
+            options: ["① 거침없이 빠르게 내닫다", "② 슬금슬금 뒷걸음질 치다", "③ 제자리에 멈춰 서다", "④ 빙글빙글 맴돌다"],
+            correctIdx: 0,
+            hint: "용감하게 앞을 향해 힘차게 달려 나가는 모습이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "적의 '공격'을 막아내는 '방어'에서 '공격'의 반대말(반의어)은?",
+            options: ["① 침략", "② 방어(수비)", "③ 돌격", "④ 승리"],
+            correctIdx: 1,
+            hint: "상대방이 쳐들어오는 것을 튼튼하게 막아 지키는 말이에요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "이순신 장군의 뛰어난 '전술'에서 '전술'과 뜻이 비슷한 말은?",
+            options: ["① 싸움을 이기는 작전(전략)", "② 배를 젓는 노", "③ 무거운 대포알", "④ 바다의 물결"],
+            correctIdx: 0,
+            hint: "전쟁에서 승리하기 위해 미리 짜 놓은 지혜로운 계획이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(쇠못을 박은 덮개, 적병이 뛰어오르지 못하게, 용머리 연기, 앞장서서 돌진)으로 거북선의 설계 의도를 추리해요!",
+          question: "Q. 이순신 장군이 거북선 지붕에 쇠못을 박은 덮개를 씌운 가장 중요한 까닭은 무엇일까요?",
+          options: [
+            { text: "① 바다에 사는 거북이 모양을 똑같이 흉내 내어 장식하려고", isCorrect: false, feedback: "모양보다 적의 공격을 막기 위한 실전 전술이 핵심이에요!" },
+            { text: "② 배에 뛰어올라 칼싸움을 하는 적의 전술을 막고 아군 병사를 안전하게 보호하려고", isCorrect: true },
+            { text: "③ 비가 올 때 빗물을 받아서 식수로 사용하려고", isCorrect: false, feedback: "'적병이 뛰어오르지 못하게'라는 단서를 다시 확인해 보세요!" },
+            { text: "④ 배가 너무 가벼워서 파도에 흔들리는 것을 막으려고", isCorrect: false, feedback: "왜군의 근접 칼싸움 전술을 무력화하기 위해 설계한 돌격선이에요!" }
+          ],
+          explanation: "배에 뛰어올라 칼싸움을 하는 왜군의 전술을 막기 위해 '쇠못을 박은 덮개'를 씌워 '적병이 뛰어오르지 못하게' 하고, '용머리 연기'를 뿜으며 '앞장서서 돌진'할 수 있도록 만든 돌격선이에요."
+        }
+      },
+      {
+        id: 11,
+        category: "위인전",
+        title: "Ep 12. 신사임당의 풀벌레 그림",
+        icon: "🎨",
+        badgeIcon: "🦗",
+        badgeName: "예술 감상 탐정",
+        tokens: [
+          { text: "어린 시절 신사임당은 ", type: "plain" },
+          { text: "마당 풀밭", type: "clue" },
+          { text: "에 ", type: "plain" },
+          { text: "한참을 쪼그려 앉아", type: "clue" },
+          { text: " 작은 벌레와 꽃의 움직임을 유심히 살피곤 했습니다. 그녀가 그린 ", type: "plain" },
+          { text: "수박과 여치", type: "clue" },
+          { text: " 그림인 초충도는 마치 벌레가 ", type: "plain" },
+          { text: "살아 움직이는 듯", type: "clue" },
+          { text: " 생생하여, 마당에 말려 두려 내놓았다가 ", type: "plain" },
+          { text: "닭", type: "decoy", decoyMsg: "닭이 그림을 쪼았던 일화보다 그림이 얼마나 생생했는지 나타내는 단서를 찾아보세요!" },
+          { text: "이 진짜 여치인 줄 알고 쪼았다는 이야기가 전해집니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "신사임당은 ",
+            { blankIdx: 0, answer: "마당 풀밭" },
+            "에 ",
+            { blankIdx: 1, answer: "한참을 쪼그려 앉아" },
+            " 관찰한 덕분에 ",
+            { blankIdx: 2, answer: "살아 움직이는 듯" },
+            " 생생한 그림을 그렸습니다."
+          ],
+          cards: ["마당 풀밭", "한참을 쪼그려 앉아", "살아 움직이는 듯", "높은 산꼭대기", "대충 훑어보며"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "벌레의 움직임을 '유심히 살피다'에서 '유심히'와 뜻이 비슷한 말은?",
+            options: ["① 주의 깊게 꼼꼼히", "② 대충 건성으로", "③ 빠르게 스치듯", "④ 귀찮은 듯이"],
+            correctIdx: 0,
+            hint: "마음을 집중하여 아주 자세하게 들여다보는 모습이에요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "그림이 '생생하다'에서 '생생하다'와 가장 비슷한 표현은?",
+            options: ["① 살아 있는 것처럼 생동감 넘치다", "② 흐릿하고 희미하다", "③ 딱딱하고 어색하다", "④ 시들고 기운이 없다"],
+            correctIdx: 0,
+            hint: "금방이라도 풀쩍 뛰어오를 것처럼 생기가 도는 느낌이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "자연을 '세밀하게' 관찰하다에서 '세밀하다'의 반대말(반의어)은?",
+            options: ["① 꼼꼼하다", "② 엉성하다(거칠다)", "③ 자세하다", "④ 정교하다"],
+            correctIdx: 1,
+            hint: "작은 부분을 놓치고 대강대강 처리하는 느낌의 말이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(마당 풀밭, 한참을 쪼그려 앉아, 수박과 여치, 살아 움직이는 듯)으로 신사임당의 작품 세계를 추리해요!",
+          question: "Q. 신사임당이 진짜 벌레로 착각할 만큼 뛰어난 초충도를 그릴 수 있었던 비결은?",
+          options: [
+            { text: "① 중국에서 비싼 물감과 붓을 잔뜩 사 와서 그렸기 때문에", isCorrect: false, feedback: "도구보다 자연을 대하는 신사임당의 태도가 가장 큰 비결이에요!" },
+            { text: "② 작은 생명도 소중히 여기며 자연을 오랫동안 세밀하게 관찰하고 애정을 담았기 때문에", isCorrect: true },
+            { text: "③ 마당에 있는 진짜 여치를 잡아서 종이 위에 풀로 붙였기 때문에", isCorrect: false, feedback: "진짜가 아니라 '살아 움직이는 듯' 생생하게 그려 낸 그림이에요!" },
+            { text: "④ 닭에게 먹이를 주기 위해 그림을 일부러 그려 넣었기 때문에", isCorrect: false, feedback: "'한참을 쪼그려 앉아' 유심히 관찰했던 습관을 떠올려 보세요!" }
+          ],
+          explanation: "'마당 풀밭'에 '한참을 쪼그려 앉아' 작은 풀벌레들을 세심하게 관찰하고 생명을 아끼는 마음을 담았기에 '살아 움직이는 듯' 생생한 예술 작품이 탄생했어요."
+        }
+      },
+
+      // ==================== [4] 동화·우화 (4편) ====================
+      {
+        id: 12,
+        category: "동화·우화",
+        title: "Ep 13. 개미와 베짱이의 겨울 준비",
+        icon: "🐜",
+        badgeIcon: "🌾",
+        badgeName: "성실함 추리 탐정",
+        tokens: [
+          { text: "한여름 ", type: "plain" },
+          { text: "뙤약볕 아래", type: "clue" },
+          { text: "에서 개미는 ", type: "plain" },
+          { text: "땀을 뻘뻘", type: "clue" },
+          { text: " 흘리며 겨울에 먹을 곡식을 날랐습니다. 그 옆에서 ", type: "plain" },
+          { text: "노래만 부르던", type: "clue" },
+          { text: " 베짱이는 개미를 보며 콧방귀를 뀌었습니다. 하지만 ", type: "plain" },
+          { text: "매서운 북풍", type: "clue" },
+          { text: "이 불어오고 눈이 쌓이자 베짱이는 배가 고파 ", type: "plain" },
+          { text: "개미", type: "decoy", decoyMsg: "개미의 집 문을 두드리기 전, 두 친구의 다른 태도를 보여주는 단서를 찾아보세요!" },
+          { text: "의 집 문을 두드릴 수밖에 없었습니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "개미는 ",
+            { blankIdx: 0, answer: "뙤약볕 아래" },
+            "에서 ",
+            { blankIdx: 1, answer: "땀을 뻘뻘" },
+            " 흘리며 일했지만, ",
+            { blankIdx: 2, answer: "노래만 부르던" },
+            " 베짱이는 겨울에 굶주렸습니다."
+          ],
+          cards: ["뙤약볕 아래", "땀을 뻘뻘", "노래만 부르던", "시원한 그늘", "열심히 일하던"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "'매서운 북풍'에서 '매섭다'와 뜻이 가장 비슷한 말은?",
+            options: ["① 살을 에는 듯 몹시 차갑고 독하다", "② 봄바람처럼 포근하다", "③ 산들산들 부드럽다", "④ 후덥지근하고 덥다"],
+            correctIdx: 0,
+            hint: "겨울바람이 얼굴을 때릴 정도로 날카롭고 추운 느낌이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "개미처럼 '성실하다'의 반대 뜻을 나타내는 말은 무엇일까요?",
+            options: ["① 부지런하다", "② 나태하다(게으르다)", "③ 꼼꼼하다", "④ 정직하다"],
+            correctIdx: 1,
+            hint: "해야 할 일을 미루고 놀기만 하는 태도를 말해요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "미래를 '대비하다'와 가장 비슷한 뜻을 가진 표현은?",
+            options: ["① 미리 준비하여 갖추다", "② 아무 생각 없이 놀다", "③ 지나간 일을 후회하다", "④ 남에게 미루다"],
+            correctIdx: 0,
+            hint: "앞으로 닥칠 일에 어려움이 없도록 사전에 챙겨 두는 말이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(뙤약볕 아래, 땀을 뻘뻘, 노래만 부르던, 매서운 북풍)으로 이 우화가 전하는 교훈을 추리해요!",
+          question: "Q. '개미와 베짱이' 이야기가 우리에게 전하고자 하는 가장 중요한 교훈은 무엇일까요?",
+          options: [
+            { text: "① 여름에는 절대 노래를 부르거나 쉬면 안 된다.", isCorrect: false, feedback: "쉬는 것이 나쁜 게 아니라, 다가올 미래를 미리 준비하지 않은 것이 문제였어요!" },
+            { text: "② 어려움이 닥치기 전에 미리 성실하게 준비하는 태도가 중요하다.", isCorrect: true },
+            { text: "③ 겨울에는 모든 곤충이 잠을 자므로 먹을 것이 필요 없다.", isCorrect: false, feedback: "베짱이는 먹을 것이 없어 배가 고팠답니다!" },
+            { text: "④ 힘든 일은 친구에게 맡기고 즐겁게 노는 것이 지혜롭다.", isCorrect: false, feedback: "개미처럼 땀 흘려 미리 대비하는 성실함의 가치를 알려주는 우화예요!" }
+          ],
+          explanation: "'뙤약볕 아래'서 '땀을 뻘뻘' 흘리며 준비한 개미와 '노래만 부르던' 베짱이의 대비를 통해, 어려움을 미리 대비하는 성실함의 중요성을 깨달을 수 있어요."
+        }
+      },
+      {
+        id: 13,
+        category: "동화·우화",
+        title: "Ep 14. 토끼와 거북이의 낮잠",
+        icon: "🐇",
+        badgeIcon: "🏁",
+        badgeName: "꾸준함 발견 탐정",
+        tokens: [
+          { text: "달리기 경주가 시작되자 토끼는 순식간에 저만치 앞서 나갔습니다. ", type: "plain" },
+          { text: "뒤를 돌아보며", type: "clue" },
+          { text: " ", type: "plain" },
+          { text: "한참 뒤처진", type: "clue" },
+          { text: " 거북이를 비웃은 토끼는 ", type: "plain" },
+          { text: "커다란 나무 그늘", type: "clue" },
+          { text: " 아래 누워 깊은 낮잠에 빠졌습니다. 그사이 거북이는 한 걸음씩 쉬지 않고 걸어 마침내 ", type: "plain" },
+          { text: "결승선 통과", type: "clue" },
+          { text: "의 기쁨을 ", type: "plain" },
+          { text: "환호성", type: "decoy", decoyMsg: "환호성보다 거북이가 경주에서 이긴 핵심 행동을 나타내는 단어를 찾아보세요!" },
+          { text: "과 함께 누렸습니다.", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "토끼는 ",
+            { blankIdx: 0, answer: "한참 뒤처진" },
+            " 거북이를 비웃으며 ",
+            { blankIdx: 1, answer: "커다란 나무 그늘" },
+            "에서 낮잠을 잤고, 꾸준한 거북이가 ",
+            { blankIdx: 2, answer: "결승선 통과" },
+            "를 해냈습니다."
+          ],
+          cards: ["한참 뒤처진", "커다란 나무 그늘", "결승선 통과", "바로 뒤따라온", "중도 포기"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "토끼처럼 자신을 믿고 뽐내는 '자만하다'와 뜻이 가장 비슷한 말은?",
+            options: ["① 우쭐대며 방심하다", "② 겸손하게 낮추다", "③ 조심스럽게 살피다", "④ 부끄러워 숨다"],
+            correctIdx: 0,
+            hint: "내가 제일 잘났다고 생각하며 긴장을 늦추는 태도예요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "거북이처럼 '꾸준하다'의 반대 뜻을 나타내는 말은 무엇일까요?",
+            options: ["① 한결같다", "② 변덕스럽다(작심삼일)", "③ 성실하다", "④ 끈기 있다"],
+            correctIdx: 1,
+            hint: "금방 마음을 바꾸어 하던 일을 쉽게 그만두는 모습이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "경주에서 '뒤처지다'의 반대말(반의어)은 무엇일까요?",
+            options: ["① 앞서가다", "② 따라가다", "③ 멈춰 서다", "④ 넘어지다"],
+            correctIdx: 0,
+            hint: "다른 사람보다 먼저 앞으로 나아가는 것을 뜻해요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(뒤를 돌아보며, 한참 뒤처진, 커다란 나무 그늘, 결승선 통과)으로 토끼와 거북이의 승패 원인을 추리해요!",
+          question: "Q. 발 빠른 토끼가 느린 거북이에게 진 까닭과 이 이야기의 교훈으로 알맞은 것은?",
+          options: [
+            { text: "① 달리기 경주를 할 때는 중간에 낮잠을 자야 건강에 좋다.", isCorrect: false, feedback: "토끼는 낮잠 때문에 경주에서 졌답니다!" },
+            { text: "② 자신의 능력만 믿고 방심하면 실패하고, 느리더라도 꾸준히 노력하면 목표를 이룬다.", isCorrect: true },
+            { text: "③ 거북이가 토끼의 발에 걸려 넘어지도록 함정을 팠기 때문이다.", isCorrect: false, feedback: "거북이는 정직하게 한 걸음씩 쉬지 않고 걸었어요!" },
+            { text: "④ 원래 토끼보다 거북이가 달리기 속도가 훨씬 빠르기 때문이다.", isCorrect: false, feedback: "토끼가 '뒤를 돌아보며' 방심하고 낮잠을 잔 것이 패배의 원인이에요!" }
+          ],
+          explanation: "토끼는 '한참 뒤처진' 거북이를 비웃으며 '커다란 나무 그늘'에서 방심하다 패배했고, 거북이는 포기하지 않는 꾸준함으로 '결승선 통과'를 이루어 냈어요."
+        }
+      },
+      {
+        id: 14,
+        category: "동화·우화",
+        title: "Ep 15. 양치기 소년의 거짓말",
+        icon: "🐑",
+        badgeIcon: "🤥",
+        badgeName: "진실 수호 탐정",
+        tokens: [
+          { text: "심심했던 양치기 소년은 마을을 향해 ", type: "plain" },
+          { text: "\"늑대가 나타났다!\"", type: "clue" },
+          { text: "라고 외쳤습니다. ", type: "plain" },
+          { text: "헐레벌떡 달려온", type: "clue" },
+          { text: " 마을 사람들을 보며 소년은 ", type: "plain" },
+          { text: "배를 잡고 웃으며", type: "clue" },
+          { text: " 장난을 즐겼습니다. 며칠 뒤 진짜 늑대가 나타났지만, 소년이 아무리 소리쳐도 마을 사람들은 ", type: "plain" },
+          { text: "아무도 믿지 않았습니다", type: "clue" },
+          { text: ".", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "소년이 거짓으로 ",
+            { blankIdx: 0, answer: "\"늑대가 나타났다!\"" },
+            "라고 외쳐 ",
+            { blankIdx: 1, answer: "헐레벌떡 달려온" },
+            " 사람들을 속였기 때문에, 나중에 진짜 늑대가 왔을 때 ",
+            { blankIdx: 2, answer: "아무도 믿지 않았습니다" },
+            "."
+          ],
+          cards: ["\"늑대가 나타났다!\"", "헐레벌떡 달려온", "아무도 믿지 않았습니다", "\"양들이 사라졌다!\"", "모두 기쁘게 도와주었습니다"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "'헐레벌떡 달려오다'에서 '헐레벌떡'과 뜻이 가장 비슷한 표현은?",
+            options: ["① 숨이 턱에 닿을 듯 급하게", "② 여유롭게 산책하듯이", "③ 느릿느릿 걸음마하듯", "④ 화가 나서 씩씩거리며"],
+            correctIdx: 0,
+            hint: "소년과 양들을 구하려고 숨이 차도록 급히 뛰어온 모습이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "사람들 사이의 믿음인 '신뢰'의 반대 뜻을 나타내는 말은?",
+            options: ["① 믿음", "② 불신(의심)", "③ 약속", "④ 정직"],
+            correctIdx: 1,
+            hint: "상대방의 말을 믿지 못하고 의심하는 마음을 뜻해요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "'거짓말'의 반대말(반의어)은 무엇일까요?",
+            options: ["① 헛소문", "② 참말(진실)", "③ 농담", "④ 비밀"],
+            correctIdx: 1,
+            hint: "사실 그대로 꾸밈없이 바르게 하는 말이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(\"늑대가 나타났다!\", 헐레벌떡 달려온, 배를 잡고 웃으며, 아무도 믿지 않았습니다)으로 교훈을 추리해요!",
+          question: "Q. 진짜 늑대가 나타났을 때 마을 사람들이 소년을 도와주지 않은 까닭은 무엇일까요?",
+          options: [
+            { text: "① 마을 사람들이 모두 늑대를 무서워해서 도망쳤기 때문에", isCorrect: false, feedback: "처음에는 소년을 도우려고 '헐레벌떡 달려온' 고마운 이웃들이었어요!" },
+            { text: "② 소년이 재미로 거짓말을 반복하여 사람들에게 믿음(신뢰)을 잃었기 때문에", isCorrect: true },
+            { text: "③ 소년의 목소리가 너무 작아서 마을까지 들리지 않았기 때문에", isCorrect: false, feedback: "아무리 크게 소리쳐도 '아무도 믿지 않았습니다'가 결정적 이유예요!" },
+            { text: "④ 늑대가 양들을 해치지 않고 친구가 되어 주었기 때문에", isCorrect: false, feedback: "거짓말을 습관처럼 하면 정작 중요한 순간에 도움을 받을 수 없다는 교훈이에요!" }
+          ],
+          explanation: "장난으로 '배를 잡고 웃으며' 거짓말을 반복하면 사람들 사이의 신뢰가 무너져, 정작 진실을 말할 때도 '아무도 믿지 않았습니다'라는 결과를 낳게 돼요."
+        }
+      },
+      {
+        id: 15,
+        category: "동화·우화",
+        title: "Ep 16. 해와 바람의 나그네 외투 내기",
+        icon: "☀️",
+        badgeIcon: "🧥",
+        badgeName: "마음 움직임 탐정",
+        tokens: [
+          { text: "해와 바람이 나그네의 외투를 먼저 벗기는 내기를 했습니다. 먼저 바람이 ", type: "plain" },
+          { text: "세찬 강풍", type: "clue" },
+          { text: "을 불어댔지만, 나그네는 오히려 ", type: "plain" },
+          { text: "옷깃을 단단히 여미며", type: "clue" },
+          { text: " 외투를 꼭 붙잡았습니다. 다음으로 해가 구름 뒤에서 나와 ", type: "plain" },
+          { text: "따뜻한 햇살", type: "clue" },
+          { text: "을 비추자, 나그네는 더위를 느끼고 ", type: "plain" },
+          { text: "스스로 외투를 벗었습니다", type: "clue" },
+          { text: ".", type: "plain" }
+        ],
+        stage2: {
+          segments: [
+            "바람이 ",
+            { blankIdx: 0, answer: "세찬 강풍" },
+            "을 불자 나그네는 ",
+            { blankIdx: 1, answer: "옷깃을 단단히 여미며" },
+            " 버텼지만, 해가 ",
+            { blankIdx: 2, answer: "따뜻한 햇살" },
+            "을 비추자 외투를 벗었습니다."
+          ],
+          cards: ["세찬 강풍", "옷깃을 단단히 여미며", "따뜻한 햇살", "차가운 눈보라", "외투를 하나 더 입으며"]
+        },
+        stage3: [
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "'옷깃을 단단히 여미다'에서 '여미다'와 뜻이 가장 비슷한 말은?",
+            options: ["① 벌어진 옷을 단정하게 겹쳐 닫다", "② 옷의 단추를 모두 풀다", "③ 외투를 벗어 던지다", "④ 소매를 걷어 올리다"],
+            correctIdx: 0,
+            hint: "찬 바람이 들어오지 않도록 앞자락을 꽉 쥐고 합치는 동작이에요!"
+          },
+          {
+            relation: "반의어 (반대말)",
+            question: "바람의 '강압(억지로 누름)'과 반대되는 해의 태도인 '온화함'의 뜻은?",
+            options: ["① 부드럽고 따뜻함", "② 거칠고 사나움", "③ 차갑고 냉정함", "④ 급하고 조급함"],
+            correctIdx: 0,
+            hint: "봄날의 햇살처럼 표정이나 성품이 온순하고 다정한 느낌이에요!"
+          },
+          {
+            relation: "유의어 (비슷한 말)",
+            question: "나그네가 '스스로 외투를 벗다'에서 '스스로'와 비슷한 말은?",
+            options: ["① 자발적으로(제 힘으로)", "② 억지로 마지못해", "③ 남의 강요 때문에", "④ 실수로 어쩔 수 없이"],
+            correctIdx: 0,
+            hint: "누가 시키지 않아도 자기 마음에서 우러나와 행동하는 말이에요!"
+          }
+        ],
+        stage4: {
+          summaryNote: "단서 보석(세찬 강풍, 옷깃을 단단히 여미며, 따뜻한 햇살, 스스로 외투를 벗었습니다)으로 내기의 승자와 교훈을 추리해요!",
+          question: "Q. 해가 바람을 이긴 이야기를 통해 알 수 있는 가장 깊은 지혜는 무엇일까요?",
+          options: [
+            { text: "① 바람보다 해의 힘이 물리적으로 훨씬 세기 때문에 싸우면 해가 이긴다.", isCorrect: false, feedback: "힘겨루기가 아니라 '사람의 마음을 움직이는 방법'에 대한 우화예요!" },
+            { text: "② 힘으로 억지로 강요하는 것보다 따뜻한 배려와 설득이 사람의 마음을 움직인다.", isCorrect: true },
+            { text: "③ 여행을 떠날 때는 두꺼운 외투를 입지 않는 것이 가장 좋다.", isCorrect: false, feedback: "나그네는 바람이 불 때 '옷깃을 단단히 여미며' 버텼어요!" },
+            { text: "④ 날씨가 더워지면 누구나 외투를 잃어버리게 된다.", isCorrect: false, feedback: "해의 '따뜻한 햇살'이 나그네가 '스스로' 움직이게 만든 비결이에요!" }
+          ],
+          explanation: "'세찬 강풍'으로 억지를 부릴 때는 '옷깃을 단단히 여미며' 저항했지만, '따뜻한 햇살'을 비추자 나그네가 '스스로 외투를 벗었습니다'. 즉, 강압보다 따뜻한 배려가 마음을 연다는 교훈이에요!"
         }
       }
     ];
@@ -1141,158 +2042,131 @@
     // =========================================================================
     let state = {
       detectiveName: "꼬마 탐정",
+      selectedGenre: "ALL", // "ALL" or one of GENRES[i].id
       episodeIdx: 0,
-      stage: 1, // 1: Clue Scan, 2: Memory Blanks, 3: Vocab Vault, 4: Final Boss
+      stage: 1,
       foundClues: [],
-      blankSelections: [null, null, null], // Filled card words for Stage 2
-      vocabStep: 0, // 0, 1, 2 for Stage 3
+      blankSelections: [null, null, null],
+      vocabStep: 0,
       score: 0,
       combo: 0,
       hearts: 3,
-      feverCharges: 0, // From Fever Booster item or 3+ combo
+      feverCharges: 0,
       tools: {
-        xray: 2,
+        xray: 3,
         snack: 2,
-        booster: 1
+        booster: 2
       },
       solvedEpisodes: new Set(),
       chestOpened: false,
-      soundEnabled: true
+      soundEnabled: true,
+      metrics: {
+        stage1: { hits: 0, misses: 0 }, // 단서 포착력 (핵심 단어 찾기)
+        stage2: { hits: 0, misses: 0 }, // 문맥 기억력 (빈칸 채우기)
+        stage3: { hits: 0, misses: 0 }, // 어휘 관계력 (유의어·반의어)
+        stage4: { hits: 0, misses: 0 }, // 행간 추론력 (최종 추리)
+        xrayUsed: 0
+      }
     };
 
     function getRankTitle(score) {
-      if (score >= 4500) return "전설의 행간 마스터 👑";
-      if (score >= 2800) return "명탐정 🕵️‍♂️";
-      if (score >= 1200) return "주니어 탐정 🔎";
+      if (score >= 9000) return "전설의 행간 마스터 👑";
+      if (score >= 5000) return "수석 명탐정 🕵️‍♂️";
+      if (score >= 2000) return "주니어 탐정 🔎";
       return "수습 탐정 🐣";
+    }
+
+    function isGenreCompleted(genreId) {
+      const genreEps = EPISODES.filter(ep => ep.category === genreId);
+      return genreEps.length > 0 && genreEps.every(ep => state.solvedEpisodes.has(ep.id));
     }
 
     function isFeverActive() {
       return state.combo >= 3 || state.feverCharges > 0;
     }
 
-    function awardPoints(basePoints) {
-      const multiplier = isFeverActive() ? 2 : 1;
-      const total = basePoints * multiplier;
-      state.score += total;
-      if (state.feverCharges > 0) {
-        state.feverCharges -= 1;
-      }
-      return total;
+    function getScoreMultiplier() {
+      return isFeverActive() ? 2 : 1;
     }
 
     // =========================================================================
-    // 3. WEB AUDIO API ARCADE SOUND EFFECTS
+    // 3. WEB AUDIO API SOUND SYNTHESIZER
     // =========================================================================
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     let audioCtx = null;
 
-    function initAudio() {
-      if (!audioCtx) audioCtx = new AudioContextClass();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    }
-
-    function playSound(type, comboLevel = 1) {
+    function playSound(type) {
       if (!state.soundEnabled) return;
       try {
-        initAudio();
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
         const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
 
         if (type === 'click') {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(760, now + 0.07);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
           osc.start(now);
           osc.stop(now + 0.08);
-        } else if (type === 'slot') {
-          // Crisp card snap sound
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(420, now);
-          osc.frequency.exponentialRampToValueAtTime(840, now + 0.09);
-          gain.gain.setValueAtTime(0.18, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.11);
         } else if (type === 'gem') {
-          const pitchBoost = Math.min(comboLevel - 1, 5) * 60;
-          [660 + pitchBoost, 990 + pitchBoost].forEach((freq, i) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now + i * 0.065);
-            gain.gain.setValueAtTime(0.2, now + i * 0.065);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.065 + 0.22);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + i * 0.065);
-            osc.stop(now + i * 0.065 + 0.23);
-          });
-        } else if (type === 'unlock') {
-          // Metallic vault lock click + chime
-          [587.33, 880].forEach((freq, i) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + i * 0.08);
-            gain.gain.setValueAtTime(0.22, now + i * 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.08 + 0.26);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + i * 0.08);
-            osc.stop(now + i * 0.08 + 0.28);
-          });
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
         } else if (type === 'stageClear') {
-          const notes = [440, 554.37, 659.25, 880];
-          notes.forEach((freq, idx) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + idx * 0.07);
-            gain.gain.setValueAtTime(0.18, now + idx * 0.07);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.07 + 0.3);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + idx * 0.07);
-            osc.stop(now + idx * 0.07 + 0.32);
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + i * 0.08);
+            g.gain.setValueAtTime(0.16, now + i * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+            o.start(now + i * 0.08);
+            o.stop(now + i * 0.08 + 0.25);
           });
         } else if (type === 'fanfare') {
-          const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
-          notes.forEach((freq, idx) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now + idx * 0.1);
-            gain.gain.setValueAtTime(0.22, now + idx * 0.1);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.1 + 0.4);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + idx * 0.1);
-            osc.stop(now + idx * 0.1 + 0.42);
+          const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          const times = [0, 0.1, 0.2, 0.3, 0.45, 0.58];
+          notes.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + times[i]);
+            g.gain.setValueAtTime(0.2, now + times[i]);
+            g.gain.exponentialRampToValueAtTime(0.001, now + times[i] + 0.32);
+            o.start(now + times[i]);
+            o.stop(now + times[i] + 0.32);
           });
-        } else if (type === 'boing') {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.linearRampToValueAtTime(140, now + 0.2);
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.23);
         }
-      } catch (e) {}
+      } catch (e) {
+        // Ignore audio context restrictions if any
+      }
     }
 
     function toggleSound() {
@@ -1302,33 +2176,44 @@
     }
 
     // =========================================================================
-    // 4. UI HUD, STEPPER & FLOATING POPUPS
+    // 4. SCREEN NAVIGATION & HUD UPDATES
     // =========================================================================
-    function spawnFloatingText(x, y, text, colorClass = 'text-amber-500') {
-      const el = document.createElement('div');
-      el.className = `floating-popup ${colorClass}`;
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      el.textContent = text;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1000);
+    function updateDetectiveName() {
+      const input = document.getElementById('detective-name-input');
+      if (input && input.value.trim()) {
+        state.detectiveName = input.value.trim();
+      }
+    }
+
+    function hideAllScreens() {
+      ['screen-start', 'screen-map', 'screen-game', 'screen-certificate', 'screen-report', 'treasure-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    function goHome() {
+      playSound('click');
+      hideAllScreens();
+      document.getElementById('top-bar').classList.add('hidden');
+      document.getElementById('bottom-toolbar').classList.add('hidden');
+      document.body.classList.remove('fever-active');
+      document.getElementById('screen-start').classList.remove('hidden');
     }
 
     function updateHUD() {
-      document.getElementById('hud-score').textContent = state.score.toLocaleString();
       document.getElementById('hud-rank').textContent = getRankTitle(state.score);
+      document.getElementById('hud-score').textContent = state.score.toLocaleString();
 
-      // Hearts
-      const fullHearts = '❤️'.repeat(state.hearts);
-      const emptyHearts = '🤍'.repeat(3 - state.hearts);
+      // Hearts display
+      const fullHearts = '❤️'.repeat(Math.max(0, state.hearts));
+      const emptyHearts = '🤍'.repeat(Math.max(0, 3 - state.hearts));
       document.getElementById('hud-hearts').textContent = fullHearts + emptyHearts;
 
-      // Fever & Combo Visuals
-      const fever = isFeverActive();
+      // Combo & Fever badge
       const comboBadge = document.getElementById('hud-combo-badge');
       const feverBadge = document.getElementById('hud-fever-badge');
-
-      if (fever) {
+      if (isFeverActive()) {
         document.body.classList.add('fever-active');
         feverBadge.classList.remove('hidden');
         comboBadge.classList.add('hidden');
@@ -1343,72 +2228,84 @@
         }
       }
 
+      // Tool counts & disabled state
+      document.getElementById('tool-count-xray').textContent = state.tools.xray;
+      document.getElementById('tool-btn-xray').disabled = state.tools.xray <= 0;
+
+      document.getElementById('tool-count-snack').textContent = state.tools.snack;
+      document.getElementById('tool-btn-snack').disabled = state.tools.snack <= 0 || state.hearts >= 3;
+
+      document.getElementById('tool-count-booster').textContent = state.tools.booster;
+      document.getElementById('tool-btn-booster').disabled = state.tools.booster <= 0 || state.feverCharges > 0;
+
       // 4-Stage Stepper Pills
       for (let s = 1; s <= 4; s++) {
         const pill = document.getElementById(`step-pill-${s}`);
+        if (!pill) continue;
         if (s < state.stage) {
           pill.className = 'rounded-xl px-2 py-1 text-center text-[11px] sm:text-xs font-bold border-2 bg-emerald-100 border-emerald-400 text-emerald-900';
         } else if (s === state.stage) {
-          pill.className = 'rounded-xl px-2 py-1 text-center text-[11px] sm:text-xs font-bold border-2 bg-amber-300 border-amber-500 text-amber-950 scale-105 shadow-sm';
+          pill.className = 'rounded-xl px-2 py-1 text-center text-[11px] sm:text-xs font-bold border-2 bg-amber-300 border-amber-500 text-amber-950 scale-[1.03] shadow-sm';
         } else {
           pill.className = 'rounded-xl px-2 py-1 text-center text-[11px] sm:text-xs font-bold border-2 bg-slate-100 border-slate-200 text-slate-400';
         }
       }
-
-      // Bottom Tool Bag Counters
-      document.getElementById('tool-count-xray').textContent = state.tools.xray;
-      document.getElementById('tool-count-snack').textContent = state.tools.snack;
-      document.getElementById('tool-count-booster').textContent = state.tools.booster;
-
-      document.getElementById('tool-btn-xray').disabled = state.tools.xray <= 0;
-      document.getElementById('tool-btn-snack').disabled = state.tools.snack <= 0 || state.hearts >= 3;
-      document.getElementById('tool-btn-booster').disabled = state.tools.booster <= 0;
     }
 
-    function setMascotReaction(emoji, message) {
-      const box = document.getElementById('mascot-box');
+    function setMascotSpeech(emoji, htmlText) {
       document.getElementById('mascot-emoji').textContent = emoji;
-      document.getElementById('mascot-speech').innerHTML = message;
-      box.classList.remove('animate-pop');
-      void box.offsetWidth;
-      box.classList.add('animate-pop');
+      document.getElementById('mascot-speech').innerHTML = htmlText;
     }
 
-    function loseHeart(customMsg) {
-      state.combo = 0;
-      state.hearts = Math.max(0, state.hearts - 1);
-      if (state.hearts === 0) {
-        state.hearts = 3;
-        setMascotReaction(
-          '🐶💖',
-          '하트가 0개가 되었지만 멍탐정이 <strong>에너지 3개</strong>를 가득 충전해 줬어! 다시 도전하자!'
-        );
-      } else {
-        setMascotReaction('🐶💦', customMsg);
+    function spawnFloatingPopup(text, colorClass = 'text-amber-500', x = window.innerWidth / 2, y = window.innerHeight / 2) {
+      const el = document.createElement('div');
+      el.className = `floating-popup ${colorClass}`;
+      el.textContent = text;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1000);
+    }
+
+    function addScore(basePoints, eventOrEl) {
+      const gained = basePoints * getScoreMultiplier();
+      state.score += gained;
+      if (state.feverCharges > 0) {
+        state.feverCharges--;
       }
+      let x = window.innerWidth / 2;
+      let y = window.innerHeight * 0.42;
+      if (eventOrEl && typeof eventOrEl.clientX === 'number') {
+        x = eventOrEl.clientX;
+        y = eventOrEl.clientY;
+      } else if (eventOrEl && eventOrEl.getBoundingClientRect) {
+        const rect = eventOrEl.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top;
+      }
+      spawnFloatingPopup(`+${gained}점!${getScoreMultiplier() > 1 ? ' 🔥' : ''}`, 'text-amber-500', x, y);
       updateHUD();
     }
 
-    // =========================================================================
-    // 5. NAVIGATION & EPISODE INITIALIZATION
-    // =========================================================================
-    function hideAllScreens() {
-      ['screen-start', 'screen-map', 'screen-game', 'screen-certificate'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-    }
+    function handleMistake(feedbackMsg, targetEl) {
+      playSound('error');
+      state.combo = 0;
+      state.hearts = Math.max(0, state.hearts - 1);
+      if (targetEl) {
+        targetEl.classList.remove('animate-shake');
+        void targetEl.offsetWidth;
+        targetEl.classList.add('animate-shake');
+      }
 
-    function updateDetectiveName() {
-      const val = document.getElementById('detective-name-input').value.trim();
-      if (val) state.detectiveName = val;
-    }
-
-    function goHome() {
-      playSound('click');
-      hideAllScreens();
-      document.getElementById('top-bar').classList.add('hidden');
-      document.getElementById('bottom-toolbar').classList.add('hidden');
-      document.getElementById('screen-start').classList.remove('hidden');
+      if (state.hearts === 0) {
+        state.hearts = 3;
+        setMascotSpeech('🍖', `에너지가 다 떨어졌지만 멍탐정이 <strong>긴급 간식</strong>으로 하트 3개를 채워줬어! 다시 해보자!`);
+        spawnFloatingPopup('❤️ 긴급 하트 충전!', 'text-rose-500');
+      } else {
+        setMascotSpeech('💦', feedbackMsg);
+        spawnFloatingPopup('💔 앗, 함정!', 'text-rose-500');
+      }
+      updateHUD();
     }
 
     function showCaseMap() {
@@ -1419,54 +2316,141 @@
       document.getElementById('stage-stepper-bar').classList.add('hidden');
       document.getElementById('bottom-toolbar').classList.add('hidden');
       document.getElementById('screen-map').classList.remove('hidden');
-      document.getElementById('map-solved-count').textContent = state.solvedEpisodes.size;
+      updateHUD();
 
+      document.getElementById('map-solved-count').textContent = state.solvedEpisodes.size;
       const certBtn = document.getElementById('cert-shortcut-btn');
-      if (state.solvedEpisodes.size === EPISODES.length) {
+      if (state.solvedEpisodes.size > 0) {
         certBtn.classList.remove('hidden');
       } else {
         certBtn.classList.add('hidden');
       }
 
+      // Render Genre Tabs
+      const tabsBar = document.getElementById('genre-tabs-bar');
+      tabsBar.innerHTML = '';
+
+      const allSolved = state.solvedEpisodes.size;
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.onclick = () => {
+        playSound('click');
+        state.selectedGenre = 'ALL';
+        showCaseMap();
+      };
+      allBtn.className = `btn-arcade px-3 py-2 rounded-2xl border-2 font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition-all ${
+        state.selectedGenre === 'ALL'
+          ? 'bg-slate-800 border-slate-900 text-white scale-[1.02]'
+          : 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700'
+      }`;
+      allBtn.innerHTML = `<span>📚</span><span>전체 (${allSolved}/16)</span>`;
+      tabsBar.appendChild(allBtn);
+
+      GENRES.forEach(g => {
+        const genreEps = EPISODES.filter(ep => ep.category === g.id);
+        const solvedInGenre = genreEps.filter(ep => state.solvedEpisodes.has(ep.id)).length;
+        const isMaster = solvedInGenre === genreEps.length;
+        const isSelected = state.selectedGenre === g.id;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          playSound('click');
+          state.selectedGenre = g.id;
+          showCaseMap();
+        };
+        btn.className = `btn-arcade px-3 py-2 rounded-2xl border-2 font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition-all ${
+          isSelected
+            ? `${g.pillBg} ring-2 ring-offset-1 ring-slate-400 scale-[1.02]`
+            : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
+        }`;
+        btn.innerHTML = `<span>${isMaster ? g.masterBadgeIcon : g.icon}</span><span>${g.id} (${solvedInGenre}/4)</span>`;
+        tabsBar.appendChild(btn);
+      });
+
+      // Render Active Genre Banner
+      const bannerBox = document.getElementById('genre-banner-box');
+      if (state.selectedGenre === 'ALL') {
+        bannerBox.innerHTML = `
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700">
+            <span class="text-xl">🗺️</span>
+            <span>4대 글의 장르(일상 · 설명문 · 위인전 · 동화·우화) 전체 사건 목록입니다.</span>
+          </div>
+          <span class="text-xs font-bold text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full self-start sm:self-auto">
+            총 16개 에피소드
+          </span>
+        `;
+      } else {
+        const activeGenre = GENRES.find(g => g.id === state.selectedGenre);
+        const mastered = isGenreCompleted(activeGenre.id);
+        bannerBox.innerHTML = `
+          <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-slate-800">
+            <span class="text-2xl">${activeGenre.icon}</span>
+            <div>
+              <div class="text-slate-900">${activeGenre.id}</div>
+              <div class="text-xs text-slate-500 font-medium">${activeGenre.desc}</div>
+            </div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto ${
+            mastered
+              ? 'bg-purple-100 border-purple-400 text-purple-950'
+              : 'bg-white border-slate-200 text-slate-500'
+          }">
+            <span>${activeGenre.masterBadgeIcon}</span>
+            <span>${mastered ? `${activeGenre.masterBadgeName} 획득 완료!` : `4편 모두 해결 시 [${activeGenre.masterBadgeName}] 획득`}</span>
+          </div>
+        `;
+      }
+
+      // Render Episode Cards
       const grid = document.getElementById('case-grid');
       grid.innerHTML = '';
 
-      EPISODES.forEach((ep, idx) => {
+      const filteredEpisodes = state.selectedGenre === 'ALL'
+        ? EPISODES
+        : EPISODES.filter(ep => ep.category === state.selectedGenre);
+
+      filteredEpisodes.forEach(ep => {
+        const genreMeta = GENRES.find(g => g.id === ep.category) || GENRES[0];
         const isSolved = state.solvedEpisodes.has(ep.id);
+
         const card = document.createElement('button');
-        card.onclick = () => startEpisode(idx);
-        card.className = `btn-arcade text-left p-5 rounded-2xl border-2 transition-all flex flex-col justify-between ${
+        card.type = 'button';
+        card.onclick = () => startEpisode(ep.id);
+        card.className = `btn-arcade text-left rounded-2xl border-2 p-4 transition-all flex items-center justify-between gap-3 ${
           isSolved
-            ? 'bg-emerald-50 border-emerald-400 hover:bg-emerald-100'
-            : 'bg-amber-50/80 border-amber-300 hover:bg-amber-100'
+            ? 'bg-emerald-50/90 border-emerald-400 hover:bg-emerald-100'
+            : genreMeta.cardBg
         }`;
 
         card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                isSolved ? 'bg-emerald-200 text-emerald-900' : 'bg-amber-200 text-amber-900'
-              }">
-                ${ep.category}
-              </span>
-              <span class="text-xs font-bold">${isSolved ? '⭐ 4단계 완료' : '🔥 4단계 미션'}</span>
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-white border-2 border-slate-200 flex items-center justify-center text-2xl shrink-0 shadow-sm">
+              ${ep.icon}
             </div>
-            <div class="flex items-center gap-2.5 my-2">
-              <span class="text-3xl">${ep.icon}</span>
-              <h3 class="font-title text-lg sm:text-xl text-slate-800 leading-snug">${ep.title}</h3>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="${genreMeta.badgeBg} text-[11px] font-bold px-2 py-0.5 rounded-full">
+                  ${ep.category}
+                </span>
+                <span class="text-[11px] font-bold text-slate-400">#${ep.id + 1}</span>
+              </div>
+              <div class="font-title text-base sm:text-lg text-slate-800 truncate">${ep.title}</div>
+              <div class="text-xs text-slate-500 mt-0.5 truncate">
+                ${isSolved ? `🏅 배지 획득: ${ep.badgeName}` : '4단계 추리 미션 도전 가능'}
+              </div>
             </div>
           </div>
-          <div class="mt-3 pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold ${
-            isSolved ? 'text-emerald-700' : 'text-amber-700'
-          }">
-            <span>${isSolved ? `배지: ${ep.badgeIcon} ${ep.badgeName}` : '터치해서 4단계 출동!'}</span>
-            <span>▶</span>
+          <div class="shrink-0">
+            ${
+              isSolved
+                ? '<span class="inline-block bg-emerald-500 text-white font-bold text-xs px-2.5 py-1 rounded-xl">해결완료 ✅</span>'
+                : '<span class="inline-block bg-white text-slate-700 border border-slate-300 font-bold text-xs px-2.5 py-1 rounded-xl">도전 ▶</span>'
+            }
           </div>
         `;
         grid.appendChild(card);
       });
-
-      updateHUD();
     }
 
     function startEpisode(idx) {
@@ -1477,16 +2461,15 @@
       state.foundClues = [];
       state.blankSelections = [null, null, null];
       state.vocabStep = 0;
-      state.hearts = 3;
       state.chestOpened = false;
 
+      const ep = EPISODES[idx];
       hideAllScreens();
       document.getElementById('top-bar').classList.remove('hidden');
       document.getElementById('stage-stepper-bar').classList.remove('hidden');
       document.getElementById('bottom-toolbar').classList.remove('hidden');
       document.getElementById('screen-game').classList.remove('hidden');
 
-      const ep = EPISODES[idx];
       document.getElementById('case-category-badge').textContent = ep.category;
       document.getElementById('case-num-badge').textContent = `EPISODE #${idx + 1} / ${EPISODES.length}`;
       document.getElementById('case-icon').textContent = ep.icon;
@@ -1497,12 +2480,13 @@
 
     function enterStage(stageNum) {
       state.stage = stageNum;
-      [1, 2, 3, 4].forEach(s => {
-        const el = document.getElementById(`stage-view-${s}`);
-        if (s === stageNum) el.classList.remove('hidden');
-        else el.classList.add('hidden');
-      });
-
+      for (let s = 1; s <= 4; s++) {
+        const view = document.getElementById(`stage-view-${s}`);
+        if (view) {
+          if (s === stageNum) view.classList.remove('hidden');
+          else view.classList.add('hidden');
+        }
+      }
       updateHUD();
 
       if (stageNum === 1) renderStage1();
@@ -1512,182 +2496,160 @@
     }
 
     // =========================================================================
-    // 6. STAGE 1: CLUE SCAN (핵심 단어 보석 찾기)
+    // 5. STAGE 1: CLUE SCAN (핵심 단어 찾기)
     // =========================================================================
     function renderStage1() {
       const ep = EPISODES[state.episodeIdx];
       const totalClues = ep.tokens.filter(t => t.type === 'clue').length;
-
-      setMascotReaction(
-        '🐶🔍',
-        `<strong>[1단계]</strong> 점선 단어 중 숨겨진 핵심 단서 <span class="text-amber-600">${totalClues}개</span>를 찾아 눌러봐!`
-      );
+      setMascotSpeech('🐶', `점선 표시된 단어들 중에서 진짜 단서 <span class="text-amber-600">${totalClues}개</span>를 찾아 눌러봐!`);
 
       const container = document.getElementById('passage-tokens-container');
       container.innerHTML = '';
 
-      ep.tokens.forEach((token, idx) => {
-        if (token.type === 'plain') {
-          container.appendChild(document.createTextNode(token.text));
+      ep.tokens.forEach((tok, idx) => {
+        if (tok.type === 'plain') {
+          container.appendChild(document.createTextNode(tok.text));
         } else {
           const span = document.createElement('span');
           span.className = 'word-token';
-          span.textContent = token.text;
-          span.dataset.type = token.type;
-          span.onclick = () => handleStage1TokenClick(token, span);
+          span.dataset.tokenIdx = idx;
+          span.textContent = tok.text;
+          span.onclick = (e) => handleTokenClick(idx, span, e);
           container.appendChild(span);
         }
       });
 
-      renderStage1Slots();
+      updateClueTray();
     }
 
-    function renderStage1Slots() {
+    function handleTokenClick(tokenIdx, spanEl, event) {
+      const ep = EPISODES[state.episodeIdx];
+      const tok = ep.tokens[tokenIdx];
+      if (spanEl.classList.contains('found-clue') || spanEl.classList.contains('decoy-used')) return;
+
+      if (tok.type === 'clue') {
+        playSound('gem');
+        spanEl.classList.remove('hint-glow');
+        spanEl.classList.add('found-clue');
+        state.foundClues.push(tok.text);
+        state.metrics.stage1.hits += 1;
+        state.combo += 1;
+        addScore(100, event);
+        updateClueTray();
+
+        const totalClues = ep.tokens.filter(t => t.type === 'clue').length;
+        const remaining = totalClues - state.foundClues.length;
+        if (remaining > 0) {
+          setMascotSpeech('🤩', `좋았어! <strong>'${tok.text}'</strong> 보석 단서 확보! 남은 단서는 <span class="text-amber-600">${remaining}개</span>야!`);
+        } else {
+          playSound('stageClear');
+          setMascotSpeech('🎉', `완벽해! 핵심 단서 ${totalClues}개를 모두 찾았어! <strong>2단계 기억 복원</strong>으로 이동하자!`);
+          setTimeout(() => enterStage(2), 950);
+        }
+      } else {
+        spanEl.classList.add('decoy-used');
+        state.metrics.stage1.misses += 1;
+        handleMistake(tok.decoyMsg || '그 단어는 배경 설명일 뿐이야! 더 중요한 핵심 단서를 찾아보자!', spanEl);
+      }
+    }
+
+    function updateClueTray() {
       const ep = EPISODES[state.episodeIdx];
       const totalClues = ep.tokens.filter(t => t.type === 'clue').length;
       document.getElementById('clue-counter-badge').textContent = `${state.foundClues.length} / ${totalClues} 발견`;
 
       const grid = document.getElementById('clue-slots-grid');
       grid.innerHTML = '';
-
       for (let i = 0; i < totalClues; i++) {
-        const word = state.foundClues[i];
+        const clueText = state.foundClues[i];
         const slot = document.createElement('div');
-        if (word) {
-          slot.className = 'animate-pop bg-gradient-to-br from-amber-100 to-yellow-200 border-2 border-amber-400 rounded-2xl p-2.5 text-center shadow-sm flex items-center justify-center gap-1.5';
-          slot.innerHTML = `<span class="text-base">💎</span><span class="font-title text-base sm:text-lg text-amber-950">${word}</span>`;
+        if (clueText) {
+          slot.className = 'animate-pop bg-gradient-to-r from-amber-100 to-yellow-100 border-2 border-amber-400 rounded-2xl px-3 py-2.5 text-center font-bold text-amber-950 text-xs sm:text-sm shadow-sm';
+          slot.innerHTML = `💎 ${clueText}`;
         } else {
-          slot.className = 'bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-2.5 text-center text-slate-400 font-bold text-xs sm:text-sm';
-          slot.textContent = `❓ 단서 #${i + 1}`;
+          slot.className = 'bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl px-3 py-2.5 text-center font-bold text-slate-400 text-xs sm:text-sm';
+          slot.textContent = `단서 #${i + 1}`;
         }
         grid.appendChild(slot);
       }
     }
 
-    function handleStage1TokenClick(token, element) {
-      const ep = EPISODES[state.episodeIdx];
-      const totalClues = ep.tokens.filter(t => t.type === 'clue').length;
-
-      if (element.classList.contains('found-clue') || element.classList.contains('decoy-used')) return;
-      if (state.foundClues.length >= totalClues) return;
-
-      element.classList.remove('hint-glow');
-      const rect = element.getBoundingClientRect();
-      const px = rect.left + rect.width / 2;
-      const py = rect.top;
-
-      if (token.type === 'clue') {
-        state.combo += 1;
-        const pts = awardPoints(100);
-        state.foundClues.push(token.text);
-
-        playSound('gem', state.combo);
-        element.classList.add('found-clue');
-        spawnFloatingText(px, py, `💎 +${pts}점!`, 'text-amber-500');
-
-        renderStage1Slots();
-        updateHUD();
-
-        const rem = totalClues - state.foundClues.length;
-        if (rem > 0) {
-          setMascotReaction('🐶✨', `좋았어! <strong>'${token.text}'</strong> 확보! 이제 남은 단서 <span class="text-amber-600">${rem}개</span>만 더 찾자!`);
-        } else {
-          playSound('stageClear');
-          setMascotReaction('🥳🎉', '<strong>1단계 클리어!</strong> 이제 2단계 [기억 복원] 빈칸 퍼즐로 이동한다!');
-          setTimeout(() => enterStage(2), 950);
-        }
-      } else {
-        playSound('boing');
-        element.classList.add('decoy-used', 'animate-shake');
-        spawnFloatingText(px, py, '💨 함정 단어!', 'text-rose-500');
-        loseHeart(token.decoyMsg || '그건 평범한 배경 단어예요! 결정적인 단서를 찾아봐요!');
-      }
-    }
-
     // =========================================================================
-    // 7. STAGE 2: MEMORY RESTORATION (핵심 단어 빈칸 채우기)
+    // 6. STAGE 2: MEMORY RESTORATION (핵심 단어 빈칸 채우기)
     // =========================================================================
+    let stage2ShuffledCards = [];
+
     function renderStage2() {
       const ep = EPISODES[state.episodeIdx];
       state.blankSelections = [null, null, null];
-
-      setMascotReaction(
-        '🐶🧩',
-        '<strong>[2단계]</strong> 아래 단어 카드를 클릭해서 지문의 빈칸 3개를 알맞게 채워봐!'
-      );
-
-      updateStage2UI();
+      stage2ShuffledCards = [...ep.stage2.cards].sort(() => Math.random() - 0.5);
+      setMascotSpeech('🧩', `아래 <strong>단어 카드</strong>를 눌러 빈칸 3개를 알맞게 채워 넣어 봐!`);
+      drawStage2UI();
     }
 
-    function updateStage2UI() {
+    function drawStage2UI() {
       const ep = EPISODES[state.episodeIdx];
-      const container = document.getElementById('blank-passage-container');
-      container.innerHTML = '';
+      const passageBox = document.getElementById('blank-passage-container');
+      passageBox.innerHTML = '';
 
-      // Find first empty blank index for active highlight
       const firstEmptyIdx = state.blankSelections.findIndex(v => v === null);
 
       ep.stage2.segments.forEach(seg => {
         if (typeof seg === 'string') {
-          container.appendChild(document.createTextNode(seg));
+          passageBox.appendChild(document.createTextNode(seg));
         } else {
           const bIdx = seg.blankIdx;
-          const filledWord = state.blankSelections[bIdx];
+          const selectedWord = state.blankSelections[bIdx];
           const slotBtn = document.createElement('button');
           slotBtn.type = 'button';
 
-          if (filledWord) {
-            slotBtn.className = 'blank-slot filled';
-            slotBtn.textContent = filledWord;
-            slotBtn.title = '클릭하면 카드를 다시 뺄 수 있어요';
+          if (selectedWord) {
+            slotBtn.className = 'blank-slot filled text-base sm:text-xl';
+            slotBtn.textContent = selectedWord;
+            slotBtn.title = '클릭하면 카드를 다시 뺍니다';
             slotBtn.onclick = () => {
               playSound('click');
               state.blankSelections[bIdx] = null;
-              updateStage2UI();
+              drawStage2UI();
             };
           } else {
             const isTarget = bIdx === firstEmptyIdx;
-            slotBtn.className = `blank-slot empty ${isTarget ? 'active-target' : ''}`;
-            slotBtn.textContent = `[  ?  ]`;
+            slotBtn.className = `blank-slot empty text-base sm:text-xl ${isTarget ? 'active-target' : ''}`;
+            slotBtn.textContent = `(${bIdx + 1}) ?`;
             slotBtn.onclick = () => {
               playSound('click');
-              setMascotReaction('🐶💡', '아래 <strong>단어 카드 보관함</strong>에서 빈칸에 들어갈 단어를 눌러봐!');
+              setMascotSpeech('💡', `아래 단어 카드 보관함에서 <strong>${bIdx + 1}번 빈칸</strong>에 들어갈 카드를 골라줘!`);
             };
           }
-          container.appendChild(slotBtn);
+          passageBox.appendChild(slotBtn);
         }
       });
 
-      // Render Shuffled Word Bank Cards (fixed deterministic order per episode)
+      // Word bank cards
       const bankContainer = document.getElementById('word-bank-container');
       bankContainer.innerHTML = '';
 
-      // Sort cards alphabetically so answer order isn't obvious
-      const sortedCards = [...ep.stage2.cards].sort((a, b) => a.localeCompare(b, 'ko'));
-
-      sortedCards.forEach(word => {
+      stage2ShuffledCards.forEach(word => {
         const isUsed = state.blankSelections.includes(word);
         const cardBtn = document.createElement('button');
         cardBtn.type = 'button';
         cardBtn.disabled = isUsed;
-        cardBtn.className = `btn-arcade px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl font-title text-base sm:text-xl border-2 transition-all ${
+        cardBtn.className = `btn-arcade px-4 py-2.5 rounded-2xl border-2 font-bold text-sm sm:text-base transition-all ${
           isUsed
             ? 'bg-slate-100 border-slate-200 text-slate-400'
-            : 'bg-amber-100 hover:bg-amber-200 border-amber-400 text-amber-950'
+            : 'bg-indigo-100 hover:bg-indigo-200 border-indigo-400 text-indigo-950'
         }`;
         cardBtn.textContent = word;
         cardBtn.onclick = () => {
-          const targetIdx = state.blankSelections.findIndex(v => v === null);
-          if (targetIdx !== -1) {
-            playSound('slot');
-            state.blankSelections[targetIdx] = word;
-            updateStage2UI();
-          }
+          const targetSlot = state.blankSelections.findIndex(v => v === null);
+          if (targetSlot === -1) return;
+          playSound('click');
+          state.blankSelections[targetSlot] = word;
+          drawStage2UI();
         };
         bankContainer.appendChild(cardBtn);
       });
 
-      // Enable check button only when all 3 blanks are filled
       const allFilled = state.blankSelections.every(v => v !== null);
       document.getElementById('check-blanks-btn').disabled = !allFilled;
     }
@@ -1695,192 +2657,259 @@
     function resetStage2Blanks() {
       playSound('click');
       state.blankSelections = [null, null, null];
-      updateStage2UI();
+      drawStage2UI();
     }
 
     function verifyStage2Blanks() {
       const ep = EPISODES[state.episodeIdx];
-      const blankSegs = ep.stage2.segments.filter(s => typeof s === 'object');
+      const blankSegments = ep.stage2.segments.filter(s => typeof s === 'object');
       let allCorrect = true;
 
-      blankSegs.forEach(seg => {
+      blankSegments.forEach(seg => {
         if (state.blankSelections[seg.blankIdx] !== seg.answer) {
           allCorrect = false;
-          // Clear only wrong slots so child keeps the right ones!
-          state.blankSelections[seg.blankIdx] = null;
         }
       });
 
       if (allCorrect) {
-        state.combo += 1;
-        const pts = awardPoints(200);
         playSound('stageClear');
-        updateHUD();
-
-        // Turn blanks green
+        state.metrics.stage2.hits += 1;
+        state.combo += 1;
+        addScore(150, document.getElementById('check-blanks-btn'));
         document.querySelectorAll('.blank-slot').forEach(el => {
-          el.className = 'blank-slot verified';
+          el.classList.remove('filled');
+          el.classList.add('verified');
         });
-
-        setMascotReaction('🐶🌟', `<strong>기억 복원 완벽 성공! (+${pts}점)</strong> 이제 3단계 [어휘 금고]를 열어보자!`);
-        setTimeout(() => enterStage(3), 1000);
+        setMascotSpeech('🎊', `대단해! 지문의 핵심 내용을 완벽하게 복원했어! <strong>3단계 어휘 금고</strong>를 열러 가자!`);
+        setTimeout(() => enterStage(3), 950);
       } else {
-        playSound('boing');
-        updateStage2UI();
-        loseHeart('어라? 빈칸에 맞지 않는 단어가 섞여 있었어! 틀린 빈칸을 비웠으니 다시 끼워보자!');
+        state.metrics.stage2.misses += 1;
+        // Return wrong selections back to bank
+        blankSegments.forEach(seg => {
+          if (state.blankSelections[seg.blankIdx] !== seg.answer) {
+            state.blankSelections[seg.blankIdx] = null;
+          }
+        });
+        drawStage2UI();
+        handleMistake('어라, 어색한 빈칸이 있어! 틀린 카드는 돌려놓았으니 다시 알맞은 단어를 끼워 넣어 보자!', document.getElementById('blank-passage-container'));
       }
     }
 
     // =========================================================================
-    // 8. STAGE 3: VOCABULARY VAULT (유의어·반의어 3자리 디지털 금고)
+    // 7. STAGE 3: VOCABULARY VAULT (유의어·반의어 금고)
     // =========================================================================
     function renderStage3() {
       state.vocabStep = 0;
-      setMascotReaction(
-        '🐶🔐',
-        '<strong>[3단계]</strong> 비슷한 말(유의어)과 반대말(반의어)을 맞혀 금고 자물쇠 3개를 열자!'
-      );
-      updateStage3VaultUI();
+      setMascotSpeech('🔐', `유의어와 반의어 비밀번호를 맞혀 <strong>금고 자물쇠 3개</strong>를 차례로 열어 봐!`);
+      drawStage3Question();
     }
 
-    function updateStage3VaultUI() {
+    function drawStage3Question() {
       const ep = EPISODES[state.episodeIdx];
-      const qData = ep.stage3[state.vocabStep];
+      const qObj = ep.stage3[state.vocabStep];
 
-      // Update 3 Lock Icons
+      // Update 3 lock icons
       for (let i = 0; i < 3; i++) {
         const lockEl = document.getElementById(`vault-lock-${i}`);
         if (i < state.vocabStep) {
           lockEl.textContent = '🔓';
-          lockEl.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-xl sm:text-2xl scale-105';
+          lockEl.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-600 border-2 border-emerald-300 flex items-center justify-center text-xl sm:text-2xl shadow-md';
         } else if (i === state.vocabStep) {
-          lockEl.textContent = '🔒';
-          lockEl.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-xl sm:text-2xl animate-pulse';
+          lockEl.textContent = '🔑';
+          lockEl.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-500 border-2 border-amber-200 flex items-center justify-center text-xl sm:text-2xl animate-pulse';
         } else {
           lockEl.textContent = '🔒';
-          lockEl.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-800 border-2 border-slate-600 flex items-center justify-center text-xl sm:text-2xl opacity-60';
+          lockEl.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-800 border-2 border-slate-600 flex items-center justify-center text-xl sm:text-2xl';
         }
       }
 
-      document.getElementById('vocab-type-badge').textContent = qData.relation;
+      document.getElementById('vocab-type-badge').textContent = qObj.relation;
       document.getElementById('vocab-progress-text').textContent = `자물쇠 ${state.vocabStep + 1} / 3`;
-      document.getElementById('vocab-question-text').textContent = qData.question;
+      document.getElementById('vocab-question-text').textContent = qObj.question;
 
-      const optGrid = document.getElementById('vocab-options-grid');
-      optGrid.innerHTML = '';
+      const grid = document.getElementById('vocab-options-grid');
+      grid.innerHTML = '';
 
-      qData.options.forEach((optText, idx) => {
+      qObj.options.forEach((optText, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.dataset.optIdx = idx;
-        btn.className = 'vocab-opt-btn btn-arcade bg-slate-50 hover:bg-purple-50 border-2 border-slate-200 hover:border-purple-400 text-slate-800 font-bold text-left p-4 rounded-2xl text-sm sm:text-base transition-all';
+        btn.className = 'vocab-opt-btn btn-arcade text-left bg-purple-50 hover:bg-purple-100 border-2 border-purple-300 rounded-2xl p-4 font-bold text-slate-800 text-sm sm:text-base transition-all';
         btn.textContent = optText;
-        btn.onclick = () => handleStage3Answer(idx, qData, btn);
-        optGrid.appendChild(btn);
+        btn.onclick = (e) => handleVocabAnswer(idx, btn, e);
+        grid.appendChild(btn);
       });
     }
 
-    function handleStage3Answer(selectedIdx, qData, btnEl) {
-      const rect = btnEl.getBoundingClientRect();
-      const px = rect.left + rect.width / 2;
-      const py = rect.top;
+    function handleVocabAnswer(selectedIdx, btnEl, event) {
+      const ep = EPISODES[state.episodeIdx];
+      const qObj = ep.stage3[state.vocabStep];
 
-      if (selectedIdx === qData.correctIdx) {
+      if (selectedIdx === qObj.correctIdx) {
+        playSound('gem');
+        state.metrics.stage3.hits += 1;
         state.combo += 1;
-        const pts = awardPoints(120);
-        playSound('unlock');
-        spawnFloatingText(px, py, `🔓 +${pts}점!`, 'text-purple-600');
-
-        btnEl.className = 'btn-arcade bg-emerald-400 border-2 border-emerald-600 text-emerald-950 font-bold text-left p-4 rounded-2xl text-sm sm:text-base';
+        addScore(120, event);
         state.vocabStep += 1;
-        updateHUD();
 
         if (state.vocabStep < 3) {
-          setMascotReaction('🐶🔑', `찰칵! 자물쇠 해제! 다음 어휘 비밀번호도 풀어보자!`);
-          setTimeout(() => updateStage3VaultUI(), 550);
+          setMascotSpeech('🔓', `찰칵! <strong>${state.vocabStep}번 자물쇠</strong> 해제 성공! 다음 자물쇠도 열어보자!`);
+          drawStage3Question();
         } else {
-          // Unlock final lock visually
+          playSound('stageClear');
           const lastLock = document.getElementById('vault-lock-2');
           lastLock.textContent = '🔓';
-          lastLock.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-xl sm:text-2xl scale-110';
-
-          playSound('stageClear');
-          setMascotReaction('🥳🔓', '<strong>어휘 금고 완전 개방!</strong> 드디어 마지막 4단계 [최종 추리] 보스 문제야!');
+          lastLock.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-600 border-2 border-emerald-300 flex items-center justify-center text-xl sm:text-2xl shadow-md';
+          setMascotSpeech('🎊', `금고 문이 활짝 열렸어! 이제 마지막 <strong>4단계 최종 추리</strong> 보스 문제야!`);
           setTimeout(() => enterStage(4), 950);
         }
       } else {
-        playSound('boing');
         btnEl.disabled = true;
-        btnEl.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-800', 'animate-shake');
-        spawnFloatingText(px, py, '❌ 비밀번호 오류!', 'text-rose-500');
-        loseHeart(`힌트: ${qData.hint}`);
+        state.metrics.stage3.misses += 1;
+        btnEl.className = 'vocab-opt-btn bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 font-bold text-rose-400 line-through text-left text-sm sm:text-base';
+        handleMistake(`비밀번호가 틀렸어! 힌트: ${qObj.hint}`, btnEl);
       }
     }
 
     // =========================================================================
-    // 9. STAGE 4: FINAL BOSS INFERENCE (최종 속마음·의미 추론)
+    // 8. STAGE 4: FINAL BOSS INFERENCE (최종 추리)
     // =========================================================================
     function renderStage4() {
       const ep = EPISODES[state.episodeIdx];
-      setMascotReaction(
-        '🐶👑',
-        '<strong>[마지막 4단계!]</strong> 지금까지 모은 단서와 어휘 힌트로 숨겨진 진실을 맞혀봐!'
-      );
+      setMascotSpeech('👑', `지금까지 모은 단서와 어휘 힌트를 합쳐 <strong>글 속에 숨겨진 진짜 의미</strong>를 맞혀봐!`);
 
-      // Summary Pills
-      const pillsEl = document.getElementById('stage4-clue-pills');
-      pillsEl.innerHTML = ep.tokens
-        .filter(t => t.type === 'clue')
-        .map(t => `<span class="bg-amber-200/80 border border-amber-400 text-amber-950 font-bold text-xs px-2.5 py-1 rounded-full">💎 ${t.text}</span>`)
-        .join('');
+      const pillsBox = document.getElementById('stage4-clue-pills');
+      pillsBox.innerHTML = '';
+      ep.tokens.filter(t => t.type === 'clue').forEach(c => {
+        const pill = document.createElement('span');
+        pill.className = 'bg-amber-200 text-amber-950 font-bold px-2.5 py-1 rounded-full text-xs border border-amber-400';
+        pill.textContent = `💎 ${c.text}`;
+        pillsBox.appendChild(pill);
+      });
 
       document.getElementById('stage4-summary-note').textContent = ep.stage4.summaryNote;
       document.getElementById('boss-question-text').textContent = ep.stage4.question;
 
-      const optGrid = document.getElementById('boss-options-grid');
-      optGrid.innerHTML = '';
+      const grid = document.getElementById('boss-options-grid');
+      grid.innerHTML = '';
 
       ep.stage4.options.forEach((opt, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.dataset.isCorrect = opt.isCorrect ? '1' : '0';
-        btn.className = 'boss-opt-btn btn-arcade bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-400 text-slate-800 font-bold text-left p-4 rounded-2xl text-sm sm:text-base transition-all';
+        btn.dataset.isCorrect = opt.isCorrect ? 'true' : 'false';
+        btn.className = 'boss-opt-btn btn-arcade text-left bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 rounded-2xl p-4 font-bold text-slate-800 text-sm sm:text-base leading-snug transition-all';
         btn.textContent = opt.text;
-        btn.onclick = () => handleStage4Answer(opt, btn);
-        optGrid.appendChild(btn);
+        btn.onclick = (e) => handleBossAnswer(opt, btn, e);
+        grid.appendChild(btn);
       });
     }
 
-    function handleStage4Answer(opt, btnEl) {
-      const ep = EPISODES[state.episodeIdx];
-      const rect = btnEl.getBoundingClientRect();
-      const px = rect.left + rect.width / 2;
-      const py = rect.top;
-
+    function handleBossAnswer(opt, btnEl, event) {
       if (opt.isCorrect) {
         playSound('fanfare');
         launchConfetti();
-
+        state.metrics.stage4.hits += 1;
         state.combo += 1;
-        const pts = awardPoints(300);
-        state.solvedEpisodes.add(ep.id);
-        state.chestOpened = false;
-        updateHUD();
-
-        btnEl.className = 'btn-arcade bg-emerald-400 border-2 border-emerald-600 text-emerald-950 font-bold text-left p-4 rounded-2xl text-sm sm:text-base';
-        spawnFloatingText(px, py, `👑 사건 해결! +${pts}점!`, 'text-emerald-600');
-
-        // Open Treasure Chest Modal
-        setTimeout(() => {
-          openEpisodeClearModal();
-        }, 550);
+        addScore(300, event);
+        state.solvedEpisodes.add(EPISODES[state.episodeIdx].id);
+        setMascotSpeech('🏆', `정답이야!! 역시 최고의 행간 탐정이야!`);
+        setTimeout(() => openEpisodeClearModal(), 700);
       } else {
-        playSound('boing');
         btnEl.disabled = true;
-        btnEl.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-800', 'animate-shake');
-        spawnFloatingText(px, py, '💨 다시 추리해 보자!', 'text-rose-500');
-        loseHeart(opt.feedback);
+        state.metrics.stage4.misses += 1;
+        btnEl.className = 'boss-opt-btn bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 font-bold text-rose-400 line-through text-left text-sm sm:text-base';
+        handleMistake(opt.feedback || '지문 속 단서 보석들을 다시 한번 연결해 생각해 보자!', btnEl);
       }
+    }
+
+    // =========================================================================
+    // 9. BOTTOM DETECTIVE TOOL SHOP (투시 돋보기 · 에너지 간식 · 피버 부스터)
+    // =========================================================================
+    function useToolXray() {
+      if (state.tools.xray <= 0) return;
+      const ep = EPISODES[state.episodeIdx];
+
+      if (state.stage === 1) {
+        const unfound = Array.from(document.querySelectorAll('.word-token')).filter(el => {
+          const idx = Number(el.dataset.tokenIdx);
+          return ep.tokens[idx].type === 'clue' && !el.classList.contains('found-clue');
+        });
+        if (unfound.length === 0) return;
+        state.tools.xray--;
+        state.metrics.xrayUsed += 1;
+        playSound('gem');
+        const target = unfound[0];
+        target.classList.add('hint-glow');
+        setMascotSpeech('🔍', `투시 돋보기 발동! 초록색으로 반짝이는 <strong>'${target.textContent}'</strong> 단서를 눌러봐!`);
+        spawnFloatingPopup('🔍 핵심 단서 투시!', 'text-emerald-600');
+        updateHUD();
+      } else if (state.stage === 2) {
+        const emptyIdx = state.blankSelections.findIndex(v => v === null);
+        if (emptyIdx === -1) return;
+        const blankSeg = ep.stage2.segments.find(s => typeof s === 'object' && s.blankIdx === emptyIdx);
+        if (!blankSeg) return;
+        state.tools.xray--;
+        state.metrics.xrayUsed += 1;
+        playSound('gem');
+        // Free the word if used elsewhere
+        const prevIdx = state.blankSelections.indexOf(blankSeg.answer);
+        if (prevIdx !== -1) state.blankSelections[prevIdx] = null;
+        state.blankSelections[emptyIdx] = blankSeg.answer;
+        drawStage2UI();
+        setMascotSpeech('🔍', `투시 돋보기로 <strong>${emptyIdx + 1}번 빈칸</strong>의 정답 카드('${blankSeg.answer}')를 채웠어!`);
+        spawnFloatingPopup('🔍 빈칸 1개 자동 복원!', 'text-emerald-600');
+        updateHUD();
+      } else if (state.stage === 3) {
+        const wrongBtns = Array.from(document.querySelectorAll('.vocab-opt-btn')).filter(
+          btn => !btn.disabled && Number(btn.dataset.optIdx) !== ep.stage3[state.vocabStep].correctIdx
+        );
+        if (wrongBtns.length === 0) return;
+        state.tools.xray--;
+        state.metrics.xrayUsed += 1;
+        playSound('gem');
+        wrongBtns.slice(0, 2).forEach(btn => {
+          btn.disabled = true;
+          btn.className = 'vocab-opt-btn bg-slate-100 border-2 border-slate-200 rounded-2xl p-4 font-bold text-slate-400 line-through text-left text-sm sm:text-base';
+        });
+        setMascotSpeech('🔍', `투시 돋보기로 오답 보기를 지워줬어! 남은 보기 중에서 골라봐!`);
+        spawnFloatingPopup('🔍 오답 제거 완료!', 'text-emerald-600');
+        updateHUD();
+      } else if (state.stage === 4) {
+        const wrongBtns = Array.from(document.querySelectorAll('.boss-opt-btn')).filter(
+          btn => !btn.disabled && btn.dataset.isCorrect === 'false'
+        );
+        if (wrongBtns.length === 0) return;
+        state.tools.xray--;
+        state.metrics.xrayUsed += 1;
+        playSound('gem');
+        wrongBtns.slice(0, 2).forEach(btn => {
+          btn.disabled = true;
+          btn.className = 'boss-opt-btn bg-slate-100 border-2 border-slate-200 rounded-2xl p-4 font-bold text-slate-400 line-through text-left text-sm sm:text-base';
+        });
+        setMascotSpeech('🔍', `투시 돋보기로 함정 선택지 2개를 제거했어! 이제 정답이 보일 거야!`);
+        spawnFloatingPopup('🔍 오답 2개 제거!', 'text-emerald-600');
+        updateHUD();
+      }
+    }
+
+    function useToolSnack() {
+      if (state.tools.snack <= 0 || state.hearts >= 3) return;
+      state.tools.snack--;
+      state.hearts = 3;
+      playSound('gem');
+      setMascotSpeech('🍖', `맛있는 에너지 간식을 먹고 <strong>하트 에너지가 가득</strong> 찼어!`);
+      spawnFloatingPopup('❤️ 에너지 가득 충전!', 'text-rose-500');
+      updateHUD();
+    }
+
+    function useToolBooster() {
+      if (state.tools.booster <= 0 || state.feverCharges > 0) return;
+      state.tools.booster--;
+      state.feverCharges = 3;
+      playSound('stageClear');
+      setMascotSpeech('🔥', `피버 부스터 발동! 앞으로 <strong>3번 동안 점수가 2배</strong>로 올라가!`);
+      spawnFloatingPopup('🔥 FEVER 2배 모드!', 'text-amber-500');
+      updateHUD();
     }
 
     // =========================================================================
@@ -1892,16 +2921,32 @@
       document.getElementById('solved-badge-name').textContent = ep.badgeName;
       document.getElementById('solved-explanation').textContent = ep.stage4.explanation;
 
+      const genreMasterBox = document.getElementById('genre-master-unlock-box');
+      if (isGenreCompleted(ep.category)) {
+        const gMeta = GENRES.find(g => g.id === ep.category);
+        document.getElementById('genre-master-icon').textContent = gMeta.masterBadgeIcon;
+        document.getElementById('genre-master-title').textContent = `${gMeta.id} 마스터 (${gMeta.masterBadgeName})`;
+        genreMasterBox.classList.remove('hidden');
+      } else {
+        genreMasterBox.classList.add('hidden');
+      }
+
       document.getElementById('chest-prompt-title').textContent = '🎁 미스터리 보물상자 1개를 골라 열어보세요!';
       document.getElementById('chest-prompt-sub').textContent = '보너스 점수(+200점) 또는 탐정 도구가 들어있어요!';
 
       const chestsGrid = document.getElementById('treasure-chests-grid');
-      chestsGrid.innerHTML = [0, 1, 2].map(i => `
-        <button onclick="openTreasureChest(${i})" class="chest-card btn-arcade bg-gradient-to-b from-amber-200 to-amber-300 border-2 border-amber-500 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center transition-all">
+      chestsGrid.innerHTML = '';
+      [0, 1, 2].forEach(i => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => openTreasureChest(i);
+        btn.className = 'chest-card btn-arcade bg-gradient-to-b from-amber-200 to-amber-300 border-2 border-amber-500 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center transition-all';
+        btn.innerHTML = `
           <span class="text-3xl sm:text-4xl mb-1">🧰</span>
           <span class="font-title text-xs sm:text-sm text-amber-950">${i + 1}번 상자</span>
-        </button>
-      `).join('');
+        `;
+        chestsGrid.appendChild(btn);
+      });
 
       const nextBtn = document.getElementById('next-episode-btn');
       nextBtn.disabled = true;
@@ -1910,52 +2955,47 @@
       document.getElementById('treasure-modal').classList.remove('hidden');
     }
 
-    function openTreasureChest(chosenIdx) {
+    function openTreasureChest(chestIdx) {
       if (state.chestOpened) return;
       state.chestOpened = true;
-      playSound('unlock');
+      playSound('gem');
 
-      // Possible rewards pool
       const rewards = [
         { icon: '🪙', label: '보너스 +200점!', apply: () => { state.score += 200; } },
         { icon: '🔍', label: '투시 돋보기 +1!', apply: () => { state.tools.xray += 1; } },
         { icon: '⚡', label: '피버 부스터 +1!', apply: () => { state.tools.booster += 1; } }
-      ];
+      ].sort(() => Math.random() - 0.5);
 
-      // Shuffle rewards randomly
-      const shuffled = rewards.sort(() => Math.random() - 0.5);
-      const wonReward = shuffled[chosenIdx];
-      wonReward.apply();
+      const chosen = rewards[chestIdx];
+      chosen.apply();
       updateHUD();
 
       const chestsGrid = document.getElementById('treasure-chests-grid');
-      chestsGrid.innerHTML = shuffled.map((r, idx) => {
-        const isChosen = idx === chosenIdx;
-        return `
-          <div class="rounded-2xl p-3 sm:p-4 border-2 flex flex-col items-center justify-center ${
-            isChosen
-              ? 'animate-pop bg-yellow-100 border-amber-500 shadow-md scale-105'
-              : 'bg-slate-100 border-slate-200 opacity-55'
-          }">
-            <span class="text-3xl sm:text-4xl mb-1">${r.icon}</span>
-            <span class="font-title text-xs sm:text-sm ${isChosen ? 'text-amber-900' : 'text-slate-500'}">${r.label}</span>
-          </div>
+      chestsGrid.innerHTML = '';
+      rewards.forEach((rew, idx) => {
+        const isChosen = idx === chestIdx;
+        const card = document.createElement('div');
+        card.className = `rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center border-2 transition-all ${
+          isChosen
+            ? 'animate-pop bg-gradient-to-b from-yellow-200 to-amber-300 border-amber-600 scale-105 shadow-md'
+            : 'bg-slate-100 border-slate-300 opacity-55'
+        }`;
+        card.innerHTML = `
+          <span class="text-3xl sm:text-4xl mb-1">${rew.icon}</span>
+          <span class="font-title text-xs sm:text-sm ${isChosen ? 'text-amber-950' : 'text-slate-500'}">${rew.label}</span>
         `;
-      }).join('');
+        chestsGrid.appendChild(card);
+      });
 
-      document.getElementById('chest-prompt-title').textContent = `🎊 축하합니다! [${wonReward.label}] 당첨!`;
-      document.getElementById('chest-prompt-sub').textContent = '도구 가방에 안전하게 보관되었어요!';
+      document.getElementById('chest-prompt-title').textContent = `🎉 축하합니다! [${chosen.label}] 획득!`;
+      document.getElementById('chest-prompt-sub').textContent = '다음 사건으로 출동하거나 수료증을 확인하세요!';
 
       const nextBtn = document.getElementById('next-episode-btn');
       nextBtn.disabled = false;
-      const nextText = document.getElementById('next-case-btn-text');
-
       if (state.solvedEpisodes.size === EPISODES.length) {
-        nextText.textContent = '전설의 행간 탐정 수료증 받기! 🏆';
-      } else if (state.episodeIdx < EPISODES.length - 1) {
-        nextText.textContent = '다음 에피소드로 출동! ➡️';
+        document.getElementById('next-case-btn-text').textContent = '🏆 전설의 탐정 수료증 & 결과 보기!';
       } else {
-        nextText.textContent = '사건 보드로 돌아가기! 🗂️';
+        document.getElementById('next-case-btn-text').textContent = '다음 에피소드로 출동! ▶';
       }
     }
 
@@ -1968,114 +3008,72 @@
         return;
       }
 
-      if (state.episodeIdx < EPISODES.length - 1) {
-        startEpisode(state.episodeIdx + 1);
+      // Find next unsolved episode (preferring same genre first, then any unsolved)
+      const currentGenre = EPISODES[state.episodeIdx].category;
+      const nextSameGenre = EPISODES.find(ep => ep.category === currentGenre && !state.solvedEpisodes.has(ep.id));
+      if (nextSameGenre) {
+        startEpisode(nextSameGenre.id);
+        return;
+      }
+
+      const nextAny = EPISODES.find(ep => !state.solvedEpisodes.has(ep.id));
+      if (nextAny) {
+        startEpisode(nextAny.id);
       } else {
         showCaseMap();
       }
     }
 
     // =========================================================================
-    // 11. DETECTIVE TOOL SHOP ITEMS (투시 돋보기 / 에너지 간식 / 피버 부스터)
-    // =========================================================================
-    function useToolXray() {
-      if (state.tools.xray <= 0) return;
-
-      if (state.stage === 1) {
-        const unfound = document.querySelector('.word-token[data-type="clue"]:not(.found-clue)');
-        if (!unfound) return;
-        state.tools.xray -= 1;
-        playSound('click');
-        unfound.classList.add('hint-glow');
-        setMascotReaction('🔍✨', '<strong>[투시 돋보기]</strong> 초록색으로 반짝이는 핵심 단어를 눌러봐!');
-      } else if (state.stage === 2) {
-        const ep = EPISODES[state.episodeIdx];
-        const blankSegs = ep.stage2.segments.filter(s => typeof s === 'object');
-        const targetSeg = blankSegs.find(seg => state.blankSelections[seg.blankIdx] !== seg.answer);
-        if (!targetSeg) return;
-        state.tools.xray -= 1;
-        playSound('slot');
-        state.blankSelections[targetSeg.blankIdx] = targetSeg.answer;
-        updateStage2UI();
-        setMascotReaction('🔍✨', `<strong>[투시 돋보기]</strong> 빈칸에 <strong>'${targetSeg.answer}'</strong> 카드를 자동으로 채워 넣었어!`);
-      } else if (state.stage === 3) {
-        const ep = EPISODES[state.episodeIdx];
-        const qData = ep.stage3[state.vocabStep];
-        const wrongBtns = Array.from(document.querySelectorAll('.vocab-opt-btn'))
-          .filter(b => !b.disabled && Number(b.dataset.optIdx) !== qData.correctIdx);
-        if (wrongBtns.length === 0) return;
-
-        state.tools.xray -= 1;
-        playSound('click');
-        wrongBtns.slice(0, 2).forEach(b => {
-          b.disabled = true;
-          b.classList.add('opacity-35', 'line-through');
-        });
-        setMascotReaction('🔍✨', '<strong>[투시 돋보기]</strong> 어휘 금고의 오답 보기 2개를 지웠어! 남은 보기 중 골라봐!');
-      } else if (state.stage === 4) {
-        const wrongBtns = Array.from(document.querySelectorAll('.boss-opt-btn'))
-          .filter(b => !b.disabled && b.dataset.isCorrect === '0');
-        if (wrongBtns.length === 0) return;
-
-        state.tools.xray -= 1;
-        playSound('click');
-        wrongBtns.slice(0, 2).forEach(b => {
-          b.disabled = true;
-          b.classList.add('opacity-35', 'line-through');
-        });
-        setMascotReaction('🔍✨', '<strong>[투시 돋보기]</strong> 보스 문제의 함정 보기 2개를 지웠어! 이제 정답이 보일 거야!');
-      }
-
-      updateHUD();
-    }
-
-    function useToolSnack() {
-      if (state.tools.snack <= 0 || state.hearts >= 3) return;
-      state.tools.snack -= 1;
-      state.hearts = Math.min(3, state.hearts + 1);
-      playSound('gem', 2);
-      updateHUD();
-      setMascotReaction('🐶🦴', '<strong>[에너지 간식]</strong> 냠냠! 탐정 하트 1개가 뿅 하고 회복되었어!');
-    }
-
-    function useToolBooster() {
-      if (state.tools.booster <= 0) return;
-      state.tools.booster -= 1;
-      state.feverCharges += 2;
-      playSound('stageClear');
-      updateHUD();
-      setMascotReaction('⚡🔥', '<strong>[피버 부스터 발동!]</strong> 다음 2번의 정답 점수가 <strong>2배</strong>로 뻥튀기돼!');
-    }
-
-    // =========================================================================
-    // 12. FINAL CERTIFICATE & RESET
+    // 11. FINAL CERTIFICATE & RESET
     // =========================================================================
     function showCertificate() {
       playSound('fanfare');
       launchConfetti();
       hideAllScreens();
-      document.getElementById('top-bar').classList.add('hidden');
+      document.getElementById('top-bar').classList.remove('hidden');
+      document.getElementById('stage-stepper-bar').classList.add('hidden');
       document.getElementById('bottom-toolbar').classList.add('hidden');
-      document.body.classList.remove('fever-active');
       document.getElementById('screen-certificate').classList.remove('hidden');
+      updateHUD();
 
       document.getElementById('cert-detective-name').textContent = state.detectiveName;
       document.getElementById('cert-final-score').textContent = state.score.toLocaleString();
       document.getElementById('cert-final-rank').textContent = getRankTitle(state.score);
       document.getElementById('cert-score').textContent = state.solvedEpisodes.size;
 
+      // Render 4 Genre Master Medals
+      const mastersGrid = document.getElementById('cert-genre-masters-grid');
+      mastersGrid.innerHTML = '';
+      GENRES.forEach(g => {
+        const unlocked = isGenreCompleted(g.id);
+        const card = document.createElement('div');
+        card.className = `rounded-xl p-2.5 border-2 text-center ${
+          unlocked
+            ? 'bg-purple-50 border-purple-400 text-purple-950'
+            : 'bg-slate-50 border-slate-200 text-slate-400 opacity-60'
+        }`;
+        card.innerHTML = `
+          <div class="text-2xl mb-1">${unlocked ? g.masterBadgeIcon : '🔒'}</div>
+          <div class="font-bold text-xs">${g.masterBadgeName}</div>
+        `;
+        mastersGrid.appendChild(card);
+      });
+
+      // Render All 16 Episode Badges
       const badgesGrid = document.getElementById('cert-badges-grid');
       badgesGrid.innerHTML = '';
-
       EPISODES.forEach(ep => {
-        const solved = state.solvedEpisodes.has(ep.id);
+        const unlocked = state.solvedEpisodes.has(ep.id);
         const item = document.createElement('div');
-        item.className = `p-2.5 rounded-xl border-2 flex flex-col items-center justify-center ${
-          solved ? 'bg-amber-50 border-amber-300 text-slate-800' : 'bg-slate-50 border-slate-200 text-slate-400 opacity-60'
+        item.className = `rounded-xl p-2 border text-center ${
+          unlocked
+            ? 'bg-amber-50 border-amber-300 text-amber-950'
+            : 'bg-slate-50 border-slate-200 text-slate-400 opacity-50'
         }`;
         item.innerHTML = `
-          <span class="text-2xl sm:text-3xl mb-1">${solved ? ep.badgeIcon : '🔒'}</span>
-          <span class="font-bold text-xs">${ep.badgeName}</span>
+          <div class="text-xl">${unlocked ? ep.badgeIcon : '❔'}</div>
+          <div class="font-bold text-[11px] truncate mt-0.5">${unlocked ? ep.badgeName : `Ep ${ep.id + 1} 미해결`}</div>
         `;
         badgesGrid.appendChild(item);
       });
@@ -2083,70 +3081,253 @@
 
     function resetAllProgress() {
       playSound('click');
-      state.solvedEpisodes.clear();
       state.score = 0;
       state.combo = 0;
+      state.hearts = 3;
       state.feverCharges = 0;
-      state.tools = { xray: 2, snack: 2, booster: 1 };
+      state.tools = { xray: 3, snack: 2, booster: 2 };
+      state.solvedEpisodes.clear();
+      state.selectedGenre = 'ALL';
+      state.metrics = {
+        stage1: { hits: 0, misses: 0 },
+        stage2: { hits: 0, misses: 0 },
+        stage3: { hits: 0, misses: 0 },
+        stage4: { hits: 0, misses: 0 },
+        xrayUsed: 0
+      };
       startEpisode(0);
     }
 
     // =========================================================================
-    // 13. CONFETTI CELEBRATION ANIMATION
+    // 11-B. A4 ONE-PAGE PERFORMANCE REPORT & INTERPRETATION GENERATOR
     // =========================================================================
-    const canvas = document.getElementById('confetti-canvas');
-    const ctx = canvas.getContext('2d');
-    let confettiParticles = [];
-    let animationId = null;
+    function showReport() {
+      playSound('click');
+      updateDetectiveName();
+      hideAllScreens();
+      document.getElementById('top-bar').classList.remove('hidden');
+      document.getElementById('stage-stepper-bar').classList.add('hidden');
+      document.getElementById('bottom-toolbar').classList.add('hidden');
+      document.getElementById('screen-report').classList.remove('hidden');
+      updateHUD();
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일`;
+      document.getElementById('rep-name').textContent = state.detectiveName;
+      document.getElementById('rep-date').textContent = dateStr;
+      document.getElementById('rep-rank').textContent = getRankTitle(state.score);
 
-    function launchConfetti() {
-      const colors = ['#FACC15', '#34D399', '#38BDF8', '#FB7185', '#A78BFA', '#F97316'];
-      confettiParticles = [];
-      for (let i = 0; i < 95; i++) {
-        confettiParticles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height * 0.4 - canvas.height * 0.2,
-          size: Math.random() * 9 + 5,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          speedY: Math.random() * 3.5 + 2.5,
-          speedX: (Math.random() - 0.5) * 4,
-          rotation: Math.random() * 360,
-          rotSpeed: (Math.random() - 0.5) * 8
-        });
-      }
-      if (!animationId) animateConfetti();
-    }
+      const solvedCount = state.solvedEpisodes.size;
+      document.getElementById('rep-solved').textContent = solvedCount;
+      document.getElementById('rep-score').textContent = state.score.toLocaleString();
+      document.getElementById('rep-hints').textContent = state.metrics.xrayUsed;
 
-    function animateConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      confettiParticles.forEach(p => {
-        p.x += p.speedX;
-        p.y += p.speedY;
-        p.rotation += p.rotSpeed;
+      // Calculate 4 Cognitive Skill Accuracies
+      const skillDefs = [
+        {
+          key: 'stage1',
+          label: '① 단서 포착력 (핵심 어휘 변별)',
+          desc: '불필요한 배경 단어와 핵심 단서를 구분하는 능력',
+          advice: '지문을 읽을 때 육하원칙(누가, 언제, 어디서, 무엇을, 왜)에 해당하는 핵심어에 밑줄 긋는 연습이 도움이 됩니다.',
+          color: 'bg-amber-500'
+        },
+        {
+          key: 'stage2',
+          label: '② 문맥 기억력 (핵심 내용 재구성)',
+          desc: '지문의 중심 내용을 기억하고 문맥에 맞게 복원하는 능력',
+          advice: '글을 읽은 뒤 "이 글은 결국 무슨 이야기야?"라고 한 문장으로 요약해 말하는 활동을 권장합니다.',
+          color: 'bg-sky-500'
+        },
+        {
+          key: 'stage3',
+          label: '③ 어휘 관계력 (유의어·반의어 확장)',
+          desc: '단어의 비슷한 말과 반대말을 통해 어휘 폭을 넓히는 능력',
+          advice: '일상 대화에서 새로운 단어가 나올 때 "비슷한 말은 무엇일까?", "반대말은 무엇일까?" 퀴즈를 내어 보세요.',
+          color: 'bg-purple-500'
+        },
+        {
+          key: 'stage4',
+          label: '④ 행간 추론력 (숨은 의도·원인 파악)',
+          desc: '직접 드러나지 않은 인물의 속마음과 인과관계를 추리하는 능력',
+          advice: '인물의 표정·행동 단서와 나의 배경지식을 연결해 "왜 그렇게 행동했을까?" 질문하며 깊이 읽기를 이어가세요.',
+          color: 'bg-emerald-500'
+        }
+      ];
 
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rotation * Math.PI) / 180);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-        ctx.restore();
+      let totalHits = 0;
+      let totalAttempts = 0;
+
+      const skillsListEl = document.getElementById('rep-skills-list');
+      skillsListEl.innerHTML = '';
+
+      const evaluatedSkills = skillDefs.map(sk => {
+        const m = state.metrics[sk.key];
+        const attempts = m.hits + m.misses;
+        totalHits += m.hits;
+        totalAttempts += attempts;
+        const pct = attempts > 0 ? Math.round((m.hits / attempts) * 100) : null;
+
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-bold text-slate-800">${sk.label}</span>
+            <span class="font-bold ${pct === null ? 'text-slate-400' : pct >= 80 ? 'text-emerald-700' : 'text-amber-700'}">
+              ${pct === null ? '미측정' : `${pct}% (${m.hits}/${attempts})`}
+            </span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div class="${sk.color} h-full rounded-full transition-all" style="width: ${pct === null ? 0 : pct}%"></div>
+          </div>
+        `;
+        skillsListEl.appendChild(row);
+        return { ...sk, pct, attempts, misses: m.misses };
       });
 
-      confettiParticles = confettiParticles.filter(p => p.y < canvas.height + 20);
-      if (confettiParticles.length > 0) {
-        animationId = requestAnimationFrame(animateConfetti);
+      const overallAcc = totalAttempts > 0 ? Math.round((totalHits / totalAttempts) * 100) : 0;
+      document.getElementById('rep-accuracy').textContent = overallAcc;
+
+      // Render 4 Genre Performances
+      const genresListEl = document.getElementById('rep-genres-list');
+      genresListEl.innerHTML = '';
+
+      const genreStats = GENRES.map(g => {
+        const gEps = EPISODES.filter(ep => ep.category === g.id);
+        const gSolved = gEps.filter(ep => state.solvedEpisodes.has(ep.id)).length;
+        const gPct = Math.round((gSolved / gEps.length) * 100);
+
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-bold text-slate-800">${g.icon} ${g.id}</span>
+            <span class="font-bold ${gSolved === gEps.length ? 'text-purple-700' : 'text-slate-600'}">
+              ${gSolved} / ${gEps.length}편 완료 ${gSolved === gEps.length ? '🏅' : ''}
+            </span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div class="bg-indigo-500 h-full rounded-full transition-all" style="width: ${gPct}%"></div>
+          </div>
+        `;
+        genresListEl.appendChild(row);
+        return { ...g, gSolved, total: gEps.length };
+      });
+
+      // Generate Dynamic Clinical / Educational Interpretation
+      const interpBody = document.getElementById('rep-interpretation-body');
+      const measuredSkills = evaluatedSkills.filter(s => s.pct !== null);
+
+      if (measuredSkills.length === 0) {
+        interpBody.innerHTML = `
+          <p>• 현재 기록된 풀이 데이터가 없습니다. 에피소드 1편 이상을 진행한 뒤 리포트를 열면 아동의 <strong>영역별 강점과 보완점, 맞춤형 지도 가이드</strong>가 자동으로 생성됩니다.</p>
+        `;
       } else {
-        animationId = null;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const sortedByPct = [...measuredSkills].sort((a, b) => b.pct - a.pct);
+        const strongest = sortedByPct[0];
+        const weakest = sortedByPct[sortedByPct.length - 1];
+
+        let levelSummary = '';
+        if (overallAcc >= 85) {
+          levelSummary = `<strong>[종합 평가 - 우수]</strong> ${state.detectiveName} 아동은 전체 정확도 <strong>${overallAcc}%</strong>로, 글의 표면적 정보를 넘어 숨겨진 의도와 인과관계를 논리적으로 연결하는 추론적 읽기 능력이 매우 뛰어납니다.`;
+        } else if (overallAcc >= 65) {
+          levelSummary = `<strong>[종합 평가 - 양호]</strong> ${state.detectiveName} 아동은 전체 정확도 <strong>${overallAcc}%</strong>로, 핵심 단서를 찾아 전체 맥락을 이해하는 기초 추론 능력이 안정적으로 형성되어 있습니다.`;
+        } else {
+          levelSummary = `<strong>[종합 평가 - 집중 훈련 권장]</strong> ${state.detectiveName} 아동은 전체 정확도 <strong>${overallAcc}%</strong>로, 추리 과정에서 일부 함정 선택지나 어휘 변별에 어려움을 보였습니다. 단계별 단서 찾기 스캐폴딩이 효과적입니다.`;
+        }
+
+        const strengthText = `<strong>[강점 영역]</strong> <strong>${strongest.label}</strong>에서 가장 높은 수행력(<strong>${strongest.pct}%</strong>)을 보였습니다. (${strongest.desc}이 우수함)`;
+
+        let growthText = '';
+        if (weakest.pct < 85 && weakest.key !== strongest.key) {
+          growthText = `<strong>[보완 및 지도 방향]</strong> 상대적으로 <strong>${weakest.label}</strong>(<strong>${weakest.pct}%</strong>)에서 오답이 관찰되었습니다. ${weakest.advice}`;
+        } else {
+          growthText = `<strong>[보완 및 지도 방향]</strong> 4대 읽기 영역 전반에서 고른 성취를 보이고 있습니다. 다음 단계로 <strong>설명문</strong>과 <strong>위인전</strong>처럼 정보량이 많은 긴 글에서도 핵심 단서를 스스로 찾아 설명해 보는 심화 활동을 추천합니다.`;
+        }
+
+        const completedGenres = genreStats.filter(g => g.gSolved === g.total).map(g => g.id);
+        const genreNote = completedGenres.length > 0
+          ? `<strong>[장르 성취]</strong> <strong>${completedGenres.join(', ')}</strong> 장르를 완벽히 마스터했습니다!`
+          : `<strong>[장르 성취]</strong> 현재 총 <strong>${solvedCount}편</strong>의 에피소드를 해결했으며, 미완료 장르(일상·설명문·위인전·동화)를 균형 있게 탐색해 보기를 권장합니다.`;
+
+        interpBody.innerHTML = `
+          <p>• ${levelSummary}</p>
+          <p>• ${strengthText}</p>
+          <p>• ${growthText}</p>
+          <p>• ${genreNote}</p>
+        `;
+      }
+
+      // Solved Episode Chips
+      const chipsEl = document.getElementById('rep-episode-chips');
+      if (solvedCount === 0) {
+        chipsEl.textContent = '아직 완료한 에피소드가 없습니다.';
+      } else {
+        const titles = EPISODES.filter(ep => state.solvedEpisodes.has(ep.id)).map(ep => `${ep.icon} ${ep.title}`);
+        chipsEl.textContent = titles.join('  |  ');
       }
     }
+
+    // =========================================================================
+    // 12. CONFETTI CELEBRATION ANIMATION
+    // =========================================================================
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#FACC15', '#38BDF8', '#34D399', '#F472B6', '#A78BFA', '#FB923C'];
+      confettiParticles = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.5 + 2,
+        vx: (Math.random() - 0.5) * 2.5,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 8
+      }));
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      function renderConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let activeCount = 0;
+
+        confettiParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y < canvas.height + 20) activeCount++;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        if (activeCount > 0) {
+          confettiAnimId = requestAnimationFrame(renderConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      renderConfetti();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
   </script>
 </body>
 </html>
